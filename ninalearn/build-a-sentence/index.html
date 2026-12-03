@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ff">
+<meta name="description" content="Practice English sentence building with picture clues, word cards, Thai meanings and spoken pronunciation. Free NinaLearn game for kids.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ninatools.github.io/ninalearn/build-a-sentence/">
+<meta property="og:type" content="website"><meta property="og:title" content="Build a Sentence – NinaLearn">
+<meta property="og:description" content="Build simple English sentences with word cards, picture clues and pronunciation.">
+<meta property="og:url" content="https://ninatools.github.io/ninalearn/build-a-sentence/">
+<title>Build a Sentence – English Sentence Game | NinaLearn</title>
+<style>
+*{box-sizing:border-box}:root{--ink:#192033;--muted:#68738a;--purple:#6d5ce7;--dark:#5946d2;--line:#e6e5f1;--page:#f8f7fc;--green:#18845b;--red:#c14e58}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 18px}.nav{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;font-size:21px;color:var(--ink);text-decoration:none}.nav a:last-child{color:var(--purple);font-weight:750;text-decoration:none}
+main{max-width:850px;margin:auto;padding:30px 16px 55px}.intro{text-align:center;margin:8px 0 22px}.eyebrow{display:inline-block;background:#eeebff;color:var(--dark);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.5px}
+h1{font-size:clamp(29px,5vw,42px);line-height:1.2;margin:12px 0 6px}.intro p{margin:0;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 7px 24px rgba(38,32,89,.045)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}.level-wrap{display:flex;align-items:center;gap:9px;font-weight:750}
+select,button{font:inherit}select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);max-width:100%}
+.stats{color:var(--muted);font-size:14px;font-weight:700}.stats strong{color:var(--purple)}
+.scene{display:flex;align-items:center;justify-content:center;gap:14px;min-height:130px;border-radius:16px;background:linear-gradient(135deg,#f0edff,#eafaf5);margin:12px 0 16px}
+.picture{font-size:64px;line-height:1}.prompt{font-size:14px;color:var(--muted);font-weight:700;max-width:210px}
+.instruction{font-weight:750;margin:12px 0 8px}.answer{min-height:64px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;border:2px dashed #d9d4f7;border-radius:14px;background:#fcfbff}
+.answer.empty:after{content:"Tap the words below to build your sentence";color:#9aa1b1;font-size:14px}
+.word{border:1px solid #dcd7ff;background:#f1efff;color:#493bb0;border-radius:10px;padding:9px 13px;font-weight:800;cursor:pointer;min-height:43px}
+.word:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #b9afff;outline-offset:3px}
+.word.used{background:#e8e5fb;color:#8078b8;border-color:#e8e5fb}
+.word.chosen{background:#fff;border-color:#bdb5f5}
+.bank{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 18px;min-height:48px}
+.actions{display:flex;flex-wrap:wrap;gap:9px}.btn{border:0;border-radius:11px;padding:11px 16px;min-height:44px;font-weight:800;cursor:pointer}.primary{background:var(--purple);color:#fff}.secondary{background:#f0eeff;color:var(--dark)}.plain{background:#f2f4f8;color:#48536a}
+.feedback{margin-top:15px;padding:12px 14px;border-radius:12px;background:#f5f6fa;color:var(--muted);font-weight:650;min-height:48px}.feedback.good{background:#eaf8f1;color:var(--green)}.feedback.try{background:#fff2f1;color:var(--red)}
+.translation{margin-top:9px;color:#58647b;font-size:15px}.hidden{display:none!important}.progress{height:8px;background:#efedf7;border-radius:99px;overflow:hidden;margin-top:18px}.progress span{display:block;height:100%;width:0;background:var(--purple);transition:width .2s}
+footer{text-align:center;padding:20px;color:#7a8498;font-size:13px}footer a{color:var(--purple);text-decoration:none}
+@media(max-width:560px){main{padding:22px 12px 40px}.panel{padding:15px}.scene{min-height:112px}.picture{font-size:54px}.word{padding:9px 11px}.actions .btn{flex:1 1 42%}.topline{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style></head>
+<body>
+<header><div class="nav"><a class="brand" href="/ninalearn/">NinaLearn</a><a href="/ninalearn/">← All learning games</a></div></header>
+<main>
+<section class="intro"><span class="eyebrow">ENGLISH SENTENCE GAME</span><h1>Build a Sentence</h1><p>Put the words in the right order. Learn one sentence at a time!</p></section>
+<section class="panel" aria-label="Sentence building game">
+<div class="topline"><label class="level-wrap" for="level">Level <select id="level"><option value="1">1 · Easy</option><option value="2">2 · Basic</option><option value="3">3 · Intermediate</option><option value="4">4 · Advanced</option></select></label><div class="stats">Score: <strong id="score">0</strong> · Question <strong id="number">1</strong></div></div>
+<div class="scene"><div class="picture" id="picture" aria-hidden="true">😊</div><div class="prompt" id="prompt">Look at the picture and make a sentence.</div></div>
+<div class="instruction">1. Tap the word cards to build your sentence</div>
+<div class="answer empty" id="answer" aria-live="polite"></div>
+<div class="instruction">2. Choose the words in the correct order</div>
+<div class="bank" id="bank"></div>
+<div class="actions">
+<button class="btn primary" id="check" type="button">Check answer ✓</button>
+<button class="btn secondary" id="hint" type="button">Hint 💡</button>
+<button class="btn plain" id="clear" type="button">Clear ↺</button>
+<button class="btn plain" id="speak" type="button">Hear sentence 🔊</button>
+<button class="btn primary hidden" id="next" type="button">Next sentence →</button>
+</div>
+<div class="feedback" id="feedback" role="status">You can tap a word in your sentence to put it back.</div>
+<div class="translation hidden" id="translation"></div>
+<div class="progress"><span id="progress"></span></div>
+</section>
+</main>
+<footer>© 2026 NinaTools · <a href="/ninalearn/">NinaLearn</a> · <a href="/privacy/">Privacy</a></footer>
+<script>
+"use strict";
+const sentences = [
+{level:1,emoji:"😊",scene:"A happy face",words:["I","am","happy"],th:"ฉันมีความสุข"},
+{level:1,emoji:"😴",scene:"A sleepy child",words:["I","am","tired"],th:"ฉันเหนื่อย"},
+{level:1,emoji:"🐱",scene:"A cat",words:["It","is","a","cat"],th:"มันคือแมว"},
+{level:1,emoji:"🐶",scene:"A dog",words:["It","is","a","dog"],th:"มันคือสุนัข"},
+{level:1,emoji:"🍎",scene:"An apple",words:["I","like","apples"],th:"ฉันชอบแอปเปิล"},
+{level:1,emoji:"💧",scene:"A glass of water",words:["I","drink","water"],th:"ฉันดื่มน้ำ"},
+{level:1,emoji:"📚",scene:"A book",words:["This","is","a","book"],th:"นี่คือหนังสือ"},
+{level:1,emoji:"🔴",scene:"A red ball",words:["It","is","red"],th:"มันมีสีแดง"},
+{level:1,emoji:"👋",scene:"A waving child",words:["Hello","my","friend"],th:"สวัสดีเพื่อนของฉัน"},
+{level:1,emoji:"🐦",scene:"A little bird",words:["I","see","a","bird"],th:"ฉันเห็นนกหนึ่งตัว"},
+{level:1,emoji:"🍌",scene:"A banana",words:["I","eat","a","banana"],th:"ฉันกินกล้วยหนึ่งลูก"},
+{level:1,emoji:"❤️",scene:"A heart",words:["I","love","you"],th:"ฉันรักคุณ"},
+{level:2,emoji:"⚽",scene:"A child with a ball",words:["I","play","with","a","ball"],th:"ฉันเล่นลูกบอล"},
+{level:2,emoji:"🐟",scene:"A fish in water",words:["The","fish","can","swim"],th:"ปลาสามารถว่ายน้ำได้"},
+{level:2,emoji:"🐰",scene:"A rabbit eating",words:["The","rabbit","eats","a","carrot"],th:"กระต่ายกินแครอต"},
+{level:2,emoji:"🌞",scene:"A sunny day",words:["The","sun","is","hot"],th:"ดวงอาทิตย์ร้อน"},
+{level:2,emoji:"👧📖",scene:"A girl with a book",words:["I","read","a","book"],th:"ฉันอ่านหนังสือ"},
+{level:2,emoji:"🚲",scene:"A bicycle",words:["He","rides","a","bike"],th:"เขาขี่จักรยาน"},
+{level:2,emoji:"🍳",scene:"Cooking breakfast",words:["She","cooks","food"],th:"เธอทำอาหาร"},
+{level:2,emoji:"🏠",scene:"A home",words:["We","live","in","a","house"],th:"พวกเราอาศัยอยู่ในบ้าน"},
+{level:2,emoji:"🌧️",scene:"Rain falling",words:["It","is","raining","today"],th:"วันนี้ฝนกำลังตก"},
+{level:2,emoji:"🐘",scene:"A big elephant",words:["The","elephant","is","big"],th:"ช้างตัวใหญ่"},
+{level:2,emoji:"👩‍⚕️",scene:"A nurse",words:["The","nurse","helps","people"],th:"พยาบาลช่วยเหลือผู้คน"},
+{level:2,emoji:"🚌",scene:"A bus",words:["They","go","to","school"],th:"พวกเขาไปโรงเรียน"},
+{level:2,emoji:"🌸",scene:"Flowers",words:["The","flowers","are","beautiful"],th:"ดอกไม้สวยงาม"},
+{level:3,emoji:"👧📖",scene:"A girl reading",words:["She","is","reading","a","book"],th:"เธอกำลังอ่านหนังสือ"},
+{level:3,emoji:"👦⚽",scene:"A boy playing football",words:["The","boy","is","playing","football"],th:"เด็กผู้ชายกำลังเล่นฟุตบอล"},
+{level:3,emoji:"🐕🏃",scene:"A dog running",words:["The","dog","is","running","in","the","park"],th:"สุนัขกำลังวิ่งอยู่ในสวนสาธารณะ"},
+{level:3,emoji:"👩🍲",scene:"A woman making soup",words:["My","mother","is","making","soup"],th:"แม่ของฉันกำลังทำซุป"},
+{level:3,emoji:"👨🚗",scene:"A man driving",words:["My","father","drives","to","work"],th:"พ่อของฉันขับรถไปทำงาน"},
+{level:3,emoji:"🐦🌳",scene:"A bird in a tree",words:["A","small","bird","is","sitting","in","the","tree"],th:"นกตัวเล็กกำลังเกาะอยู่บนต้นไม้"},
+{level:3,emoji:"👧🎨",scene:"A girl painting",words:["The","girl","likes","to","paint"],th:"เด็กผู้หญิงชอบวาดภาพ"},
+{level:3,emoji:"🌊🏖️",scene:"Children at the beach",words:["The","children","are","playing","at","the","beach"],th:"เด็ก ๆ กำลังเล่นอยู่ที่ชายหาด"},
+{level:3,emoji:"🐈🥛",scene:"A cat drinking milk",words:["The","cat","is","drinking","some","milk"],th:"แมวกำลังดื่มนม"},
+{level:3,emoji:"👨‍🌾🌱",scene:"A farmer in a field",words:["The","farmer","works","in","the","field"],th:"ชาวนาทำงานอยู่ในทุ่งนา"},
+{level:3,emoji:"🌙⭐",scene:"The night sky",words:["The","stars","are","shining","at","night"],th:"ดวงดาวกำลังส่องแสงในเวลากลางคืน"},
+{level:3,emoji:"👭🎵",scene:"Friends singing",words:["My","friends","are","singing","a","song"],th:"เพื่อน ๆ ของฉันกำลังร้องเพลง"},
+{level:4,emoji:"👦🏞️",scene:"A little boy in a park",words:["The","little","boy","is","playing","in","the","park"],th:"เด็กผู้ชายตัวเล็กกำลังเล่นอยู่ในสวนสาธารณะ"},
+{level:4,emoji:"👩‍🍳🥗",scene:"A woman preparing food",words:["My","sister","is","preparing","a","healthy","meal"],th:"พี่สาว/น้องสาวของฉันกำลังเตรียมอาหารเพื่อสุขภาพ"},
+{level:4,emoji:"🐘🌳",scene:"An elephant near trees",words:["The","elephant","is","walking","slowly","through","the","forest"],th:"ช้างกำลังเดินอย่างช้า ๆ ผ่านป่า"},
+{level:4,emoji:"👨‍👩‍👧🏡",scene:"A family at home",words:["Our","family","usually","eats","dinner","together"],th:"ครอบครัวของเรามักจะรับประทานอาหารเย็นด้วยกัน"},
+{level:4,emoji:"🌧️☂️",scene:"A rainy morning",words:["She","takes","an","umbrella","because","it","is","raining"],th:"เธอหยิบร่มเพราะฝนกำลังตก"},
+{level:4,emoji:"👩‍⚕️🏥",scene:"A nurse at a hospital",words:["The","nurse","is","helping","a","patient","at","the","hospital"],th:"พยาบาลกำลังช่วยเหลือผู้ป่วยที่โรงพยาบาล"},
+{level:4,emoji:"🚆🌆",scene:"A train entering a city",words:["We","will","travel","to","the","city","by","train"],th:"พวกเราจะเดินทางเข้าเมืองโดยรถไฟ"},
+{level:4,emoji:"👧🎂",scene:"A girl with a cake",words:["The","little","girl","was","excited","about","her","birthday"],th:"เด็กผู้หญิงตัวเล็กตื่นเต้นกับวันเกิดของเธอ"},
+{level:4,emoji:"🌱🌼",scene:"A garden in spring",words:["Beautiful","flowers","are","growing","in","the","garden"],th:"ดอกไม้สวยงามกำลังเติบโตอยู่ในสวน"},
+{level:4,emoji:"👨‍🏫📚",scene:"A teacher in class",words:["The","teacher","explains","the","lesson","to","the","students"],th:"คุณครูอธิบายบทเรียนให้นักเรียนฟัง"},
+{level:4,emoji:"🐬🌊",scene:"Dolphins in the sea",words:["Dolphins","can","swim","quickly","under","the","water"],th:"ปลาโลมาสามารถว่ายน้ำได้อย่างรวดเร็วใต้น้ำ"},
+{level:4,emoji:"🌅🏔️",scene:"Sunrise over mountains",words:["The","sun","rises","behind","the","mountains","every","morning"],th:"ดวงอาทิตย์ขึ้นด้านหลังภูเขาทุกเช้า"}
+];
+const $=id=>document.getElementById(id);
+let level=1,queue=[],index=0,score=0,chosen=[],solved=false,current=null;
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function makeQueue(){queue=shuffle(sentences.filter(s=>s.level===level));index=0;load()}
+function load(){current=queue[index%queue.length];chosen=[];solved=false;$("picture").textContent=current.emoji;$("prompt").textContent=current.scene;$("number").textContent=String(index+1);$("feedback").className="feedback";$("feedback").textContent="Tap a word card to add it. Tap a chosen word to remove it.";$("translation").classList.add("hidden");$("next").classList.add("hidden");$("check").classList.remove("hidden");$("bank").innerHTML="";shuffle(current.words.map((word,i)=>({word,id:i}))).forEach(item=>{const b=document.createElement("button");b.type="button";b.className="word";b.textContent=item.word;b.dataset.id=item.id;b.addEventListener("click",()=>add(item.id));$("bank").appendChild(b)});render();$("progress").style.width=(index%queue.length+1)/queue.length*100+"%"}
+function render(){$("answer").innerHTML="";$("answer").classList.toggle("empty",chosen.length===0);chosen.forEach(id=>{const b=document.createElement("button");b.type="button";b.className="word chosen";b.textContent=current.words[id];b.setAttribute("aria-label","Remove "+current.words[id]);b.addEventListener("click",()=>{if(!solved){chosen=chosen.filter(x=>x!==id);const src=$("bank").querySelector('[data-id="'+id+'"]');if(src)src.classList.remove("used");render()}});$("answer").appendChild(b)});$("bank").querySelectorAll(".word").forEach(b=>b.classList.toggle("used",chosen.includes(Number(b.dataset.id))))}
+function add(id){if(solved||chosen.includes(id))return;chosen.push(id);render()}
+function check(){if(solved)return;if(chosen.length!==current.words.length){$("feedback").className="feedback try";$("feedback").textContent="Almost! Use all the word cards before checking.";return}const answer=chosen.map(i=>current.words[i]).join(" ");const target=current.words.join(" ");if(answer.toLowerCase()===target.toLowerCase()){solved=true;score+=10;$("score").textContent=String(score);$("feedback").className="feedback good";$("feedback").textContent="Excellent! That's correct. 🎉";$("translation").textContent="ภาษาไทย: "+current.th;$("translation").classList.remove("hidden");$("next").classList.remove("hidden");$("check").classList.add("hidden");speak(target)}else{$("feedback").className="feedback try";$("feedback").textContent="Not quite. Try changing the word order, or use the hint."}}
+function hint(){const next=current.words[chosen.length];if(next){$("feedback").className="feedback";$("feedback").textContent="Hint: The next word is “"+next+"”."}else{$("feedback").textContent="All words are in place. Check your sentence!"}}
+function speak(text){if(!("speechSynthesis"in window)){ $("feedback").textContent="Speech is not supported by this browser.";return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.88;window.speechSynthesis.speak(u)}
+$("level").addEventListener("change",e=>{level=Number(e.target.value);makeQueue()});
+$("check").addEventListener("click",check);$("hint").addEventListener("click",hint);
+$("clear").addEventListener("click",()=>{if(solved)return;chosen=[];render();$("feedback").className="feedback";$("feedback").textContent="Cleared. Try building the sentence again."});
+$("speak").addEventListener("click",()=>speak(current.words.join(" ")));
+$("next").addEventListener("click",()=>{index++;load()});
+makeQueue();
+</script>
+</body></html>
