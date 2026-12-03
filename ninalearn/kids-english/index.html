@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ff">
+  <meta name="description" content="Play a free English picture vocabulary game for kids. Learn animal, fruit and colour words with picture quizzes, scores and optional pronunciation.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ninatools.github.io/ninalearn/kids-english/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kids English Picture Game – Free Vocabulary Quiz | NinaLearn">
+  <meta property="og:description" content="Learn English words with pictures, simple quizzes and optional pronunciation. Free for kids, no sign-up needed.">
+  <meta property="og:url" content="https://ninatools.github.io/ninalearn/kids-english/">
+  <title>Kids English Picture Game – Free Vocabulary Quiz | NinaLearn</title>
+  <style>
+    *{box-sizing:border-box}:root{--ink:#192033;--muted:#69748a;--purple:#6d5ce7;--purple-dark:#5946d2;--line:#e5e6f0;--page:#f7f8fc;--green:#168653;--red:#bd4052}
+    body{margin:0;background:linear-gradient(180deg,#f3f0ff 0,#f8f9fd 340px);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+    header{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);padding:14px 18px}.nav{max-width:820px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-size:21px;font-weight:850}.logo{width:38px;height:38px;border-radius:12px;background:var(--purple);color:#fff;display:grid;place-items:center}
+    nav a{color:var(--purple);font-weight:750;text-decoration:none;font-size:14px}
+    main{width:min(760px,100%);margin:0 auto;padding:30px 16px 60px}.intro{text-align:center;margin:0 auto 20px}.eyebrow{display:inline-block;padding:5px 11px;background:#ebe8ff;color:var(--purple-dark);border-radius:999px;font-size:12px;font-weight:850;letter-spacing:.6px}
+    h1{font-size:clamp(29px,5vw,39px);line-height:1.15;letter-spacing:-.7px;margin:12px 0 6px}.intro p{margin:0;color:var(--muted);font-size:16px}
+    .game{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(16px,4vw,27px);box-shadow:0 12px 34px rgba(39,34,91,.07)}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.round{font-size:14px;color:var(--muted);font-weight:750}.score{padding:7px 12px;border-radius:999px;background:#f0edff;color:var(--purple-dark);font-size:14px;font-weight:850}
+    .progress{height:9px;background:#eeedf5;border-radius:99px;overflow:hidden;margin-bottom:19px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#806bf0,#45c9b8);border-radius:99px;transition:width .2s}
+    .categories{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 19px}.category{border:1px solid #e4e1f4;background:#fff;color:#5d6477;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.category[aria-pressed="true"]{background:#eeeaff;border-color:#cfc7ff;color:var(--purple-dark)}
+    .question{text-align:center}.picture{width:min(100%,230px);height:170px;margin:0 auto 10px;border-radius:22px;background:linear-gradient(145deg,#f0edff,#e7faf5);display:grid;place-items:center;font-size:105px;line-height:1;user-select:none}
+    .prompt{font-size:17px;font-weight:800;margin:8px 0 4px}.hint{font-size:13px;color:var(--muted);margin:0 0 16px}
+    .speak{border:1px solid #ded9ff;background:#f4f1ff;color:var(--purple-dark);border-radius:11px;padding:9px 14px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:16px}
+    .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;max-width:540px;margin:0 auto}.answer{min-height:56px;padding:12px;border:2px solid #e7e8f0;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:800;cursor:pointer;transition:border-color .15s,background .15s}.answer:hover:not(:disabled){border-color:#b9adff;background:#faf9ff}.answer:focus-visible,.category:focus-visible,.speak:focus-visible,.next:focus-visible,.restart:focus-visible{outline:3px solid #b8adff;outline-offset:3px}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:#75cba4;background:#edfaf3;color:#126b43}.answer.wrong{border-color:#e4a0aa;background:#fff1f2;color:#a52e40}
+    .feedback{min-height:32px;margin:14px 0 4px;text-align:center;font-size:15px;font-weight:800}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}
+    .next-row{display:flex;justify-content:center;margin-top:8px}.next,.restart{border:0;border-radius:12px;padding:12px 23px;background:var(--purple);color:#fff;font:inherit;font-weight:850;cursor:pointer}.next:disabled{opacity:.4;cursor:not-allowed}.restart{background:#eeeaff;color:var(--purple-dark)}
+    .finish{text-align:center;padding:24px 10px}.finish-emoji{font-size:65px}.finish h2{margin:7px 0;font-size:28px}.finish p{color:var(--muted)}
+    .note{text-align:center;color:#7b8498;font-size:12px;margin:15px auto 0;max-width:620px}
+    footer{text-align:center;padding:24px 15px;color:#7a8498;font-size:13px}footer a{color:var(--purple);text-decoration:none;margin:0 8px}
+    @media(max-width:480px){main{padding:22px 12px 45px}.game{padding:15px 12px;border-radius:19px}.picture{height:145px;font-size:88px}.answer{font-size:15px;min-height:53px;padding:10px 6px}.category{padding:8px 11px}.intro p{font-size:14px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="/ninalearn/"><span class="logo">N</span>NinaLearn</a><nav><a href="/ninalearn/">Learning games</a><a href="/">NinaTools Home</a></nav></div></header>
+<main>
+  <section class="intro"><span class="eyebrow">ENGLISH FOR BEGINNERS</span><h1>Kids English Picture Game</h1><p>Look at the picture, choose the correct word and have fun learning English!</p></section>
+  <section class="game" aria-label="English picture vocabulary quiz">
+    <div class="topline"><span class="round" id="roundLabel">Question 1 of 10</span><span class="score" id="scoreLabel">⭐ Score: 0</span></div>
+    <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress"><span id="progressFill"></span></div>
+    <div class="categories" aria-label="Choose a word category">
+      <button class="category" type="button" data-category="all" aria-pressed="true">All words</button>
+      <button class="category" type="button" data-category="animals" aria-pressed="false">🐾 Animals</button>
+      <button class="category" type="button" data-category="food" aria-pressed="false">🍎 Food</button>
+      <button class="category" type="button" data-category="colors" aria-pressed="false">🎨 Colors</button>
+    </div>
+    <div id="playArea">
+      <div class="question">
+        <div class="picture" id="picture" role="img" aria-label="Picture clue">🐶</div>
+        <p class="prompt">What is this?</p>
+        <p class="hint">Choose the correct English word.</p>
+        <button class="speak" id="speakButton" type="button">🔊 Hear the word</button>
+        <div class="answers" id="answers">
+          <button class="answer" type="button">Dog</button><button class="answer" type="button">Cat</button><button class="answer" type="button">Bird</button><button class="answer" type="button">Fish</button>
+        </div>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        <div class="next-row"><button class="next" id="nextButton" type="button" disabled>Next question →</button></div>
+      </div>
+    </div>
+  </section>
+  <p class="note">Pronunciation uses your device's built-in speech feature when available. No account is needed, and quiz scores stay on this page only.</p>
+</main>
+<footer>© 2026 NinaTools · NinaLearn <div style="margin-top:8px"><a href="/ninalearn/">NinaLearn</a><a href="/privacy/">Privacy</a><a href="/">Home</a></div></footer>
+<script>
+(() => {
+  const words = [
+    {word:'Dog',emoji:'🐶',category:'animals'},{word:'Cat',emoji:'🐱',category:'animals'},
+    {word:'Bird',emoji:'🐦',category:'animals'},{word:'Fish',emoji:'🐠',category:'animals'},
+    {word:'Rabbit',emoji:'🐰',category:'animals'},{word:'Elephant',emoji:'🐘',category:'animals'},
+    {word:'Lion',emoji:'🦁',category:'animals'},{word:'Butterfly',emoji:'🦋',category:'animals'},
+    {word:'Apple',emoji:'🍎',category:'food'},{word:'Banana',emoji:'🍌',category:'food'},
+    {word:'Orange',emoji:'🍊',category:'food'},{word:'Grapes',emoji:'🍇',category:'food'},
+    {word:'Strawberry',emoji:'🍓',category:'food'},{word:'Watermelon',emoji:'🍉',category:'food'},
+    {word:'Carrot',emoji:'🥕',category:'food'},{word:'Pizza',emoji:'🍕',category:'food'},
+    {word:'Red',emoji:'🟥',category:'colors'},{word:'Blue',emoji:'🟦',category:'colors'},
+    {word:'Yellow',emoji:'🟨',category:'colors'},{word:'Green',emoji:'🟩',category:'colors'},
+    {word:'Purple',emoji:'🟪',category:'colors'},{word:'Orange',emoji:'🟧',category:'colors'},
+    {word:'Black',emoji:'⬛',category:'colors'},{word:'White',emoji:'⬜',category:'colors'}
+  ];
+  const $ = id => document.getElementById(id);
+  const roundLabel=$('roundLabel'),scoreLabel=$('scoreLabel'),progress=$('progress'),progressFill=$('progressFill');
+  const picture=$('picture'),answers=$('answers'),feedback=$('feedback'),nextButton=$('nextButton'),speakButton=$('speakButton');
+  const ROUND_SIZE=10;
+  let category='all',round=[],index=0,score=0,answered=false,correctWord=null;
+  const shuffle = arr => [...arr].sort(() => Math.random() - .5);
+  function say(text) {
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      feedback.textContent='Audio is not available in this browser. You can still read the word.';
+      feedback.className='feedback';
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang='en-US';utterance.rate=.82;utterance.pitch=1;
+    window.speechSynthesis.speak(utterance);
+  }
+  function makeRound() {
+    const pool=words.filter(w=>category==='all'||w.category===category);
+    round=shuffle(pool).slice(0,Math.min(ROUND_SIZE,pool.length));
+    index=0;score=0;answered=false;
+    scoreLabel.textContent='⭐ Score: 0';
+    $('playArea').innerHTML='';
+    $('playArea').appendChild(document.querySelector('.question-template')?.content.cloneNode(true) || buildQuestion());
+    bindQuestion();
+    render();
+  }
+  function buildQuestion() {
+    const wrap=document.createElement('div');wrap.className='question';
+    const img=document.createElement('div');img.className='picture';img.id='picture';img.setAttribute('role','img');
+    const prompt=document.createElement('p');prompt.className='prompt';prompt.textContent='What is this?';
+    const hint=document.createElement('p');hint.className='hint';hint.textContent='Choose the correct English word.';
+    const speak=document.createElement('button');speak.className='speak';speak.id='speakButton';speak.type='button';speak.textContent='🔊 Hear the word';
+    const choices=document.createElement('div');choices.className='answers';choices.id='answers';
+    const msg=document.createElement('p');msg.className='feedback';msg.id='feedback';msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
+    const row=document.createElement('div');row.className='next-row';const next=document.createElement('button');next.className='next';next.id='nextButton';next.type='button';next.disabled=true;next.textContent='Next question →';row.appendChild(next);
+    wrap.append(img,prompt,hint,speak,choices,msg,row);return wrap;
+  }
+  function bindQuestion() {
+    const s=$('speakButton'),n=$('nextButton');
+    s.addEventListener('click',()=>say(correctWord?.word||''));
+    n.addEventListener('click',nextQuestion);
+  }
+  function render() {
+    if(index>=round.length){showFinish();return;}
+    answered=false;correctWord=round[index];
+    roundLabel.textContent='Question '+(index+1)+' of '+round.length;
+    progress.setAttribute('aria-valuemax',String(round.length));progress.setAttribute('aria-valuenow',String(index));
+    progressFill.style.width=(index/round.length*100)+'%';
+    picture.textContent=correctWord.emoji;picture.setAttribute('aria-label','Picture clue for '+correctWord.word);
+    feedback.textContent='';feedback.className='feedback';nextButton.disabled=true;
+    const distractors=shuffle(words.filter(w=>w.word!==correctWord.word)).slice(0,3);
+    const choices=shuffle([correctWord,...distractors]);
+    answers.replaceChildren();
+    choices.forEach(choice=>{
+      const button=document.createElement('button');button.type='button';button.className='answer';button.textContent=choice.word;
+      button.addEventListener('click',()=>chooseAnswer(button,choice));answers.appendChild(button);
+    });
+  }
+  function chooseAnswer(button,choice) {
+    if(answered)return;answered=true;
+    const correct=choice.word===correctWord.word;
+    if(correct){score++;scoreLabel.textContent='⭐ Score: '+score;feedback.textContent='🎉 Great job! That is '+correctWord.word+'.';feedback.className='feedback good';}
+    else{feedback.textContent='💡 Good try! The answer is '+correctWord.word+'.';feedback.className='feedback bad';}
+    [...answers.children].forEach(b=>{b.disabled=true;if(b.textContent===correctWord.word)b.classList.add('correct');});
+    if(!correct)button.classList.add('wrong');
+    nextButton.disabled=false;nextButton.textContent=index===round.length-1?'See my score →':'Next question →';
+    say(correctWord.word);
+  }
+  function nextQuestion(){if(!answered)return;index++;render();}
+  function showFinish() {
+    progress.setAttribute('aria-valuenow',String(round.length));progressFill.style.width='100%';
+    roundLabel.textContent='Round complete';scoreLabel.textContent='⭐ Score: '+score+' / '+round.length;
+    $('playArea').innerHTML='<div class="finish"><div class="finish-emoji">'+(score>=8?'🏆':score>=5?'🌟':'🌱')+'</div><h2>Well done!</h2><p>You got <strong>'+score+'</strong> out of '+round.length+' answers correct.</p><p>'+ (score>=8?'Amazing work! Keep learning new words.':score>=5?'Nice effort! Practice makes progress.':'Every try helps you learn. Let’s play again!')+'</p><button class="restart" id="restartButton" type="button">Play again ↻</button></div>';
+    $('restartButton').addEventListener('click',makeRound);
+    if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  }
+  document.querySelectorAll('.category').forEach(button=>button.addEventListener('click',()=>{
+    category=button.dataset.category;
+    document.querySelectorAll('.category').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    makeRound();
+  }));
+  makeRound();
+})();
+</script>
+</body>
+</html>
