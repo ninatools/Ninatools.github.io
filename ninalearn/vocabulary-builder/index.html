@@ -55,7 +55,7 @@ const entries=[{"word":"Anchor","emoji":"⚓","thai":"สมอเรือ","ca
 const $=id=>document.getElementById(id);const categories=[...new Set(entries.map(x=>x.category))];let spread=-1,busy=false;
 function speak(w){if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.88;window.speechSynthesis.speak(u)}
 function page(side,items,n){return '<section class="page '+side+'"><div class="label">'+items[0].category+'</div>'+items.map(x=>'<article class="entry"><div class="emoji" aria-hidden="true">'+x.emoji+'</div><div class="word">'+x.word+'</div><div class="thai">'+x.thai+'</div><button class="listen" data-word="'+x.word.replace(/"/g,"&quot;")+'" type="button">🔊 Listen</button></article>').join("")+'<div class="pageno">'+n+'</div></section>'}
-function render(){const b=$("book");b.className="book";if(spread<0){b.innerHTML='<div class="cover"><div class="cover-scene" aria-hidden="true">
+function render(){const b=$("book");b.className="book";if(spread<0){b.innerHTML=`<div class="cover"><div class="cover-scene" aria-hidden="true">
 <svg viewBox="0 0 760 370" role="img" aria-label="An enchanted open storybook surrounded by leaves and golden magic">
 <defs>
 <linearGradient id="bookCover" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b77b45"/><stop offset="1" stop-color="#54301f"/></linearGradient>
@@ -83,7 +83,7 @@ function render(){const b=$("book");b.className="book";if(spread<0){b.innerHTML=
 <path d="M365 235 Q300 165 365 115 Q435 65 490 115 Q540 160 475 210 Q430 245 460 270" fill="none" stroke="#ffdb72" stroke-width="8" opacity=".8" filter="url(#glow)"/>
 <path d="M365 235 Q300 165 365 115 Q435 65 490 115 Q540 160 475 210 Q430 245 460 270" fill="none" stroke="url(#goldTrail)" stroke-width="3" stroke-linecap="round"/>
 <g fill="#fff0a5" filter="url(#glow)"><path d="M365 55l8 20 20 8-20 8-8 20-8-20-20-8 20-8z"/><path d="M520 75l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><circle cx="285" cy="145" r="5"/><circle cx="540" cy="205" r="4"/><circle cx="250" cy="215" r="3"/></g>
-</svg></div><h2>My English<br>Vocabulary Book</h2><p>100 New Words with Pictures & Thai Meanings</p><small>LEARN · READ · DISCOVER</small><span class="cover-caption">A little magic on every page</span></div>';$("counter").textContent="Cover · Tap the wand to open";$("prev").disabled=true;$("next").disabled=false;return}
+</svg></div><h2>My English<br>Vocabulary Book</h2><p>100 New Words with Pictures & Thai Meanings</p><small>LEARN · READ · DISCOVER</small><span class="cover-caption">A little magic on every page</span></div>`; $("counter").textContent="Cover · Tap the wand to open";$("prev").disabled=true;$("next").disabled=false;return}
 const left=entries.slice(spread*4,spread*4+2),right=entries.slice(spread*4+2,spread*4+4);b.innerHTML=page("left",left,spread*2+1)+page("right",right,spread*2+2);b.querySelectorAll(".listen").forEach(x=>x.addEventListener("click",()=>speak(x.dataset.word)));$("counter").textContent="Pages "+(spread*2+1)+"–"+(spread*2+2)+" / 50";$("prev").disabled=false;$("next").disabled=false}
 function burst(){const b=document.createElement("span");b.className="magic-burst";$("book").append(b);setTimeout(()=>b.remove(),600)}
 function turn(d){if(busy)return;const n=spread+d;if(n< -1||n>24)return;busy=true;burst();const b=$("book");b.classList.add(d>0?"turn-next":"turn-prev");setTimeout(()=>{spread=n;render();busy=false},300)}
