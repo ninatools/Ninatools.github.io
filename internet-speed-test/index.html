@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6d5ce7">
+  <meta name="description" content="Test your internet connection with NinaTools. Measure download speed, upload speed, ping and jitter for free using Cloudflare's global network.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ninatools.github.io/internet-speed-test/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Internet Speed Test | NinaTools">
+  <meta property="og:description" content="Measure download, upload, ping and jitter with this free online internet speed test.">
+  <meta property="og:url" content="https://ninatools.github.io/internet-speed-test/">
+  <meta name="twitter:card" content="summary">
+  <title>Free Internet Speed Test – Download, Upload, Ping &amp; Jitter | NinaTools</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2973770254249032" crossorigin="anonymous"></script>
+  <style>
+    :root{--purple:#6d5ce7;--purple-dark:#5847ce;--bg:#f7f8fc;--ink:#172033;--muted:#626e82;--line:#e3e6ef;--green:#168653;--red:#c0394b}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+    header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px}
+    .nav{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-size:23px;font-weight:800;color:var(--purple);text-decoration:none}
+    nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--purple-dark);font-weight:650;text-decoration:none}
+    main{width:min(920px,100%);margin:34px auto;padding:0 18px 54px}
+    .hero{text-align:center;margin:0 auto 25px}.eyebrow{display:inline-block;padding:6px 13px;border-radius:999px;background:#eeecff;color:var(--purple-dark);font-size:13px;font-weight:800}
+    h1{font-size:clamp(30px,5vw,43px);line-height:1.2;letter-spacing:-.8px;margin:13px 0 10px}
+    .hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:17px}
+    .panel,.content{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 25px rgba(31,35,70,.045)}
+    .panel{padding:26px}
+    .meter-wrap{display:flex;justify-content:center;margin:4px 0 20px}
+    .meter{width:210px;height:210px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--purple) var(--progress,0deg),#eceaf8 0);transition:background .2s}
+    .meter:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#fff}
+    .meter-inner{position:relative;text-align:center;z-index:1}
+    #currentValue{display:block;font-size:43px;line-height:1.1;font-weight:850;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+    #currentUnit{display:block;color:var(--muted);font-size:14px;font-weight:700;margin-top:5px}
+    #phase{display:block;color:var(--purple-dark);font-size:13px;font-weight:800;margin-top:9px}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .metric{padding:16px 12px;border:1px solid var(--line);border-radius:14px;background:#fbfbff;min-width:0}
+    .metric-label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;font-weight:700}
+    .metric-value{font-size:clamp(20px,3vw,27px);font-weight:850;line-height:1.3;margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    .metric-unit{font-size:12px;color:var(--muted);font-weight:650}
+    .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+    button{min-height:48px;border:0;border-radius:11px;padding:12px 22px;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .primary{background:var(--purple);color:#fff}.primary:hover:not(:disabled){background:var(--purple-dark)}
+    .secondary{background:#f0edff;color:var(--purple-dark)}
+    #status{min-height:25px;margin:14px 0 0;text-align:center;color:var(--muted);font-size:14px}
+    #status.success{color:var(--green)}#status.error{color:var(--red)}
+    .notice{margin:18px 0 0;padding:13px 15px;border-radius:12px;background:#f7f6ff;color:#55516f;font-size:13px}
+    .content{margin-top:20px;padding:24px}
+    h2{font-size:23px;line-height:1.3;margin:0 0 12px}h3{font-size:17px;margin:18px 0 5px}
+    .content p,.content li{color:var(--muted)}.content p:last-child{margin-bottom:0}
+    .content a{color:var(--purple-dark);font-weight:650}
+    footer{text-align:center;padding:24px 16px;color:var(--muted);font-size:14px}
+    footer a{color:var(--purple-dark);margin:0 7px;text-decoration:none}
+    button:focus-visible,a:focus-visible{outline:3px solid #b9afff;outline-offset:3px}
+    @media(max-width:680px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:20px 15px}.content{padding:20px 17px}.nav{align-items:flex-start;flex-direction:column}nav{gap:14px}main{margin-top:25px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="/">NinaTools</a>
+  <nav aria-label="Main navigation"><a href="/">Home</a><a href="/tools/">All Tools</a></nav>
+</div></header>
+<main>
+  <section class="hero">
+    <span class="eyebrow">FREE INTERNET TOOL</span>
+    <h1>Internet Speed Test</h1>
+    <p>Check how fast your internet connection is. Measure download speed, upload speed, ping and jitter in one simple test.</p>
+  </section>
+
+  <section class="panel" aria-label="Internet speed test">
+    <div class="meter-wrap">
+      <div class="meter" id="meter" role="img" aria-label="Speed test progress">
+        <div class="meter-inner">
+          <span id="currentValue">—</span>
+          <span id="currentUnit">Mbps</span>
+          <span id="phase">READY TO TEST</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics" aria-live="polite">
+      <div class="metric"><div class="metric-label">↓ Download</div><div class="metric-value" id="downloadValue">—</div><div class="metric-unit">Mbps</div></div>
+      <div class="metric"><div class="metric-label">↑ Upload</div><div class="metric-value" id="uploadValue">—</div><div class="metric-unit">Mbps</div></div>
+      <div class="metric"><div class="metric-label">◷ Ping</div><div class="metric-value" id="pingValue">—</div><div class="metric-unit">ms</div></div>
+      <div class="metric"><div class="metric-label">⌁ Jitter</div><div class="metric-value" id="jitterValue">—</div><div class="metric-unit">ms</div></div>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="startButton" type="button">Start Test</button>
+      <button class="secondary" id="stopButton" type="button" disabled>Stop Test</button>
+      <button class="secondary" id="copyButton" type="button" disabled>Copy Results</button>
+    </div>
+    <p id="status" role="status" aria-live="polite">Ready. Close other downloads for a more consistent result.</p>
+    <div class="notice">
+      <strong>Data use:</strong> A test transfers data to Cloudflare's network. The amount varies with your connection and test progress. Cloudflare says completed measurement results are collected to calculate aggregated internet-quality insights. Do not run repeated tests on a limited mobile-data plan.
+    </div>
+  </section>
+
+  <section class="content">
+    <h2>How to use the Internet Speed Test</h2>
+    <ol>
+      <li>Connect to the Wi-Fi or mobile network you want to check.</li>
+      <li>Pause downloads, streaming and other heavy internet activity.</li>
+      <li>Tap <strong>Start Test</strong> and wait for the measurements to finish.</li>
+      <li>Review your download, upload, ping and jitter results. You can copy the results for reference.</li>
+    </ol>
+    <h2>What do the results mean?</h2>
+    <h3>Download speed (Mbps)</h3><p>How quickly data is received by your device. It affects web browsing, streaming and downloading files.</p>
+    <h3>Upload speed (Mbps)</h3><p>How quickly your device sends data to the internet. It matters for video calls, sending files and live streaming.</p>
+    <h3>Ping or latency (ms)</h3><p>How long a small request takes to travel to the test network and receive a response. Lower latency is generally better for gaming and real-time calls.</p>
+    <h3>Jitter (ms)</h3><p>How much latency varies between measurements. Lower jitter generally means a more consistent connection.</p>
+    <h2>Frequently asked questions</h2>
+    <h3>Is this speed test free?</h3><p>Yes. NinaTools does not charge a fee or require an account to run this test. The test uses Cloudflare's public measurement network, subject to its service availability and terms.</p>
+    <h3>Why can my result change?</h3><p>Wi-Fi signal strength, network congestion, your internet provider, device performance and other active downloads can all affect the result. Run another test later if you need to compare conditions.</p>
+    <h3>Does this test measure my provider's maximum advertised speed?</h3><p>No. It measures the connection between your device and Cloudflare's test network at that moment. Results can differ from tests using your provider's own server or another speed-test service.</p>
+    <h3>Does the test use my mobile data?</h3><p>Yes. Download and upload measurements transfer data over your active connection. The test is designed to limit unnecessary transfers, but data use is not zero.</p>
+    <h3>Is my connection data private?</h3><p>The measurements are made between your browser and Cloudflare's network. Cloudflare states that it collects completed measurement results to calculate aggregated insights about internet connection quality. Read the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a> for details.</p>
+  </section>
+</main>
+<footer>
+  <div>© 2026 NinaTools</div>
+  <div style="margin-top:10px"><a href="/">Home</a><a href="/tools/">All Tools</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div>
+</footer>
+
+<script type="module">
+const startButton = document.getElementById('startButton');
+const stopButton = document.getElementById('stopButton');
+const copyButton = document.getElementById('copyButton');
+const statusEl = document.getElementById('status');
+const phaseEl = document.getElementById('phase');
+const currentValueEl = document.getElementById('currentValue');
+const meter = document.getElementById('meter');
+const fields = {
+  download: document.getElementById('downloadValue'),
+  upload: document.getElementById('uploadValue'),
+  ping: document.getElementById('pingValue'),
+  jitter: document.getElementById('jitterValue')
+};
+let engine = null;
+let finalText = '';
+let currentPhase = 'Ready';
+
+function setStatus(message, type = '') {
+  statusEl.textContent = message;
+  statusEl.className = type;
+}
+function asNumber(value) {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+function format(value, digits = 1) {
+  const number = asNumber(value);
+  return number === null ? '—' : number.toFixed(digits);
+}
+function readResults(results) {
+  if (!results) return;
+  try {
+    const down = asNumber(results.getDownloadBandwidth?.());
+    const up = asNumber(results.getUploadBandwidth?.());
+    const ping = asNumber(results.getUnloadedLatency?.());
+    const jitter = asNumber(results.getUnloadedJitter?.());
+    if (down !== null) fields.download.textContent = format(down / 1e6);
+    if (up !== null) fields.upload.textContent = format(up / 1e6);
+    if (ping !== null) fields.ping.textContent = format(ping, 0);
+    if (jitter !== null) fields.jitter.textContent = format(jitter, 1);
+    if (currentPhase === 'Download' && down !== null) currentValueEl.textContent = format(down / 1e6);
+    if (currentPhase === 'Upload' && up !== null) currentValueEl.textContent = format(up / 1e6);
+  } catch (error) {
+    console.warn('Could not read a partial speed-test result.', error);
+  }
+}
+function resetResults() {
+  Object.values(fields).forEach(field => field.textContent = '—');
+  currentValueEl.textContent = '—';
+  meter.style.setProperty('--progress', '0deg');
+  finalText = '';
+  copyButton.disabled = true;
+}
+function finish(results) {
+  readResults(results);
+  currentPhase = 'Complete';
+  phaseEl.textContent = 'COMPLETE';
+  currentValueEl.textContent = fields.download.textContent === '—' ? '✓' : fields.download.textContent;
+  meter.style.setProperty('--progress', '360deg');
+  startButton.disabled = false;
+  stopButton.disabled = true;
+  const lines = [
+    'NinaTools Internet Speed Test',
+    'Download: ' + fields.download.textContent + ' Mbps',
+    'Upload: ' + fields.upload.textContent + ' Mbps',
+    'Ping: ' + fields.ping.textContent + ' ms',
+    'Jitter: ' + fields.jitter.textContent + ' ms',
+    'Tested: ' + new Date().toLocaleString()
+  ];
+  finalText = lines.join('\n');
+  copyButton.disabled = false;
+  setStatus('Test finished. Results are ready.', 'success');
+}
+async function startTest() {
+  if (engine?.isRunning) return;
+  resetResults();
+  currentPhase = 'Latency';
+  phaseEl.textContent = 'CONNECTING';
+  currentValueEl.textContent = '…';
+  startButton.disabled = true;
+  stopButton.disabled = false;
+  setStatus('Connecting to Cloudflare and measuring your connection…');
+  try {
+    const { default: SpeedTest } = await import('https://cdn.jsdelivr.net/npm/@cloudflare/speedtest@1.17.0/dist/speedtest.js');
+    engine = new SpeedTest({
+      autoStart: false,
+      bandwidthFinishRequestDuration: 450,
+      abortRequestDuration: 12000,
+      abortTestDuration: 45000,
+      measurements: [
+        { type: 'latency', numPackets: 1 },
+        { type: 'download', bytes: 100000, count: 1, bypassMinDuration: true },
+        { type: 'latency', numPackets: 10 },
+        { type: 'download', bytes: 1000000, count: 3 },
+        { type: 'download', bytes: 5000000, count: 2 },
+        { type: 'upload', bytes: 100000, count: 2 },
+        { type: 'upload', bytes: 1000000, count: 2 },
+        { type: 'upload', bytes: 2000000, count: 2 }
+      ]
+    });
+    engine.onResultsChange = info => {
+      if (info?.type === 'download') {
+        currentPhase = 'Download';
+        phaseEl.textContent = 'DOWNLOAD';
+      } else if (info?.type === 'upload') {
+        currentPhase = 'Upload';
+        phaseEl.textContent = 'UPLOAD';
+      } else if (info?.type === 'latency') {
+        currentPhase = 'Latency';
+        phaseEl.textContent = 'PING';
+      }
+      readResults(engine.results);
+    };
+    engine.onError = (message, code) => {
+      console.warn('Speed-test measurement issue:', message, code);
+      setStatus('A measurement could not be completed. The test will continue where possible.');
+    };
+    engine.onFinish = results => finish(results);
+    engine.play();
+    phaseEl.textContent = 'PING';
+    currentPhase = 'Latency';
+    setStatus('Testing your internet connection. This may take a little while…');
+  } catch (error) {
+    console.error('Speed test could not start:', error);
+    engine = null;
+    startButton.disabled = false;
+    stopButton.disabled = true;
+    phaseEl.textContent = 'NOT AVAILABLE';
+    currentValueEl.textContent = '—';
+    setStatus('The speed-test service could not be loaded. Please check your connection and try again.', 'error');
+  }
+}
+startButton.addEventListener('click', startTest);
+stopButton.addEventListener('click', () => {
+  if (engine?.isRunning) engine.pause();
+  readResults(engine?.results);
+  currentPhase = 'Stopped';
+  phaseEl.textContent = 'STOPPED';
+  startButton.disabled = false;
+  stopButton.disabled = true;
+  setStatus('Test stopped. Partial results may be shown.');
+});
+copyButton.addEventListener('click', async () => {
+  if (!finalText) return;
+  try {
+    await navigator.clipboard.writeText(finalText);
+    setStatus('Results copied to clipboard.', 'success');
+  } catch {
+    setStatus('Clipboard access is unavailable in this browser. You can select and copy the results manually.', 'error');
+  }
+});
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"80b34a467198469e92e3636312d38b9f"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
