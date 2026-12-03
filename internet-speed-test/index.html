@@ -137,7 +137,6 @@
     </div>
     <div class="actions">
       <button class="primary" id="startButton" type="button">Start Test</button>
-      <button class="secondary" id="stopButton" type="button" disabled>Stop Test</button>
       <button class="copy" id="copyButton" type="button" disabled>Copy Results</button>
     </div>
     <p id="status" role="status" aria-live="polite">Ready. Close other downloads for a more consistent result.</p>
@@ -172,7 +171,6 @@
 
 <script type="module">
 const startButton = document.getElementById('startButton');
-const stopButton = document.getElementById('stopButton');
 const copyButton = document.getElementById('copyButton');
 const statusEl = document.getElementById('status');
 const phaseEl = document.getElementById('phase');
@@ -338,7 +336,6 @@ function finish(results) {
   // The main speedometer always represents the final download result, not the last upload sample.
   setGauge(Number(fields.download.textContent) || 0);
   startButton.disabled = false;
-  stopButton.disabled = true;
   const lines = [
     'NinaTools Internet Speed Test',
     'Download: ' + fields.download.textContent + ' Mbps',
@@ -358,7 +355,6 @@ async function startTest() {
   phaseEl.textContent = 'CONNECTING';
   currentValueEl.textContent = '…';
   startButton.disabled = true;
-  stopButton.disabled = false;
   testStartedAt = Date.now();
   setStatus('Connecting to Cloudflare and measuring your connection…');
   try {
@@ -405,22 +401,12 @@ async function startTest() {
     console.error('Speed test could not start:', error);
     engine = null;
     startButton.disabled = false;
-    stopButton.disabled = true;
-    phaseEl.textContent = 'NOT AVAILABLE';
+      phaseEl.textContent = 'NOT AVAILABLE';
     currentValueEl.textContent = '—';
     setStatus('The speed-test service could not be loaded. Please check your connection and try again.', 'error');
   }
 }
 startButton.addEventListener('click', startTest);
-stopButton.addEventListener('click', () => {
-  if (engine?.isRunning) engine.pause();
-  readResults(engine?.results);
-  currentPhase = 'Stopped';
-  phaseEl.textContent = 'STOPPED';
-  startButton.disabled = false;
-  stopButton.disabled = true;
-  setStatus('Test stopped. Partial results may be shown.');
-});
 copyButton.addEventListener('click', async () => {
   if (!finalText) return;
   try {
