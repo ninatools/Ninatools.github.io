@@ -85,7 +85,7 @@
   ];
   const $ = id => document.getElementById(id);
   const roundLabel=$('roundLabel'),scoreLabel=$('scoreLabel'),progress=$('progress'),progressFill=$('progressFill');
-  const picture=$('picture'),answers=$('answers'),feedback=$('feedback'),nextButton=$('nextButton'),speakButton=$('speakButton');
+  let picture,answers,feedback,nextButton;
   const ROUND_SIZE=10;
   let category='all',round=[],index=0,score=0,answered=false,correctWord=null;
   const shuffle = arr => [...arr].sort(() => Math.random() - .5);
@@ -122,6 +122,7 @@
     wrap.append(img,prompt,hint,speak,choices,msg,row);return wrap;
   }
   function bindQuestion() {
+    picture=$('picture');answers=$('answers');feedback=$('feedback');nextButton=$('nextButton');
     const s=$('speakButton'),n=$('nextButton');
     s.addEventListener('click',()=>say(correctWord?.word||''));
     n.addEventListener('click',nextQuestion);
@@ -134,7 +135,7 @@
     progressFill.style.width=(index/round.length*100)+'%';
     picture.textContent=correctWord.emoji;picture.setAttribute('aria-label','Picture clue for '+correctWord.word);
     feedback.textContent='';feedback.className='feedback';nextButton.disabled=true;
-    const distractors=shuffle(words.filter(w=>w.word!==correctWord.word)).slice(0,3);
+    const distractors=shuffle(words.filter(w=>w.category===correctWord.category && w.word!==correctWord.word)).slice(0,3);
     const choices=shuffle([correctWord,...distractors]);
     answers.replaceChildren();
     choices.forEach(choice=>{
