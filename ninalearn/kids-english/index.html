@@ -40,7 +40,7 @@
 <body>
 <header><div class="nav"><a class="brand" href="/ninalearn/"><span class="logo">N</span>NinaLearn</a><nav><a href="/ninalearn/">Learning games</a><a href="/">NinaTools Home</a></nav></div></header>
 <main>
-  <section class="intro"><span class="eyebrow">ENGLISH FOR BEGINNERS</span><h1>Kids English Picture Game</h1><p>Learn 160+ everyday English words with pictures, sound and endless fun!</p></section>
+  <section class="intro"><span class="eyebrow">ENGLISH FOR BEGINNERS</span><h1>Kids English Picture Game</h1><p>Learn 210+ everyday English words with pictures, sound and endless fun!</p></section>
   <section class="game" aria-label="English picture vocabulary quiz">
     <div class="topline"><span class="round" id="roundLabel">Question 1</span><span class="score" id="scoreLabel">⭐ Score: 0</span></div>
     <div class="progress" role="progressbar" aria-label="Learning progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progress"><span id="progressFill"></span></div>
@@ -56,6 +56,11 @@
       <button class="category" type="button" data-category="clothes" aria-pressed="false">👗 Clothes</button>
       <button class="category" type="button" data-category="fruits" aria-pressed="false">🍓 Fruits</button>
       <button class="category" type="button" data-category="vegetables" aria-pressed="false">🥦 Vegetables</button>
+      <button class="category" type="button" data-category="sea-life" aria-pressed="false">🐙 Sea Life</button>
+      <button class="category" type="button" data-category="school" aria-pressed="false">🎒 School</button>
+      <button class="category" type="button" data-category="actions" aria-pressed="false">🏃 Actions</button>
+      <button class="category" type="button" data-category="weather" aria-pressed="false">🌦️ Weather</button>
+      <button class="category" type="button" data-category="transport" aria-pressed="false">🚕 Transport</button>
     </div>
     <div id="playArea">
       <div class="question">
@@ -236,9 +241,59 @@
     {word:"Peas",emoji:"🫛",category:"vegetables",thai:"ถั่วลันเตา"},
     {word:"Green Beans",emoji:"🫛",category:"vegetables",thai:"ถั่วแขก"},
     {word:"Cauliflower",emoji:"🥬",category:"vegetables",thai:"กะหล่ำดอก"},
-    {word:"Beetroot",emoji:"🫜",category:"vegetables",thai:"บีตรูต"}
-  ];
-  const translations = {"Dog":"สุนัข","Cat":"แมว","Bird":"นก","Fish":"ปลา","Rabbit":"กระต่าย","Elephant":"ช้าง","Lion":"สิงโต","Butterfly":"ผีเสื้อ","Horse":"ม้า","Cow":"วัว","Sheep":"แกะ","Duck":"เป็ด","Frog":"กบ","Turtle":"เต่า","Monkey":"ลิง","Bear":"หมี","Fox":"สุนัขจิ้งจอก","Bee":"ผึ้ง","Dolphin":"โลมา","Giraffe":"ยีราฟ","Apple":"แอปเปิล","Banana":"กล้วย","Orange":"ส้ม","Grapes":"องุ่น","Strawberry":"สตรอว์เบอร์รี","Watermelon":"แตงโม","Carrot":"แครอท","Pizza":"พิซซ่า","Bread":"ขนมปัง","Cheese":"ชีส","Egg":"ไข่","Milk":"นม","Rice":"ข้าว","Cake":"เค้ก","Cookie":"คุกกี้","Ice Cream":"ไอศกรีม","Sandwich":"แซนด์วิช","Pineapple":"สับปะรด","Corn":"ข้าวโพด","Tomato":"มะเขือเทศ","Red":"สีแดง","Blue":"สีน้ำเงิน","Yellow":"สีเหลือง","Green":"สีเขียว","Purple":"สีม่วง","Orange (colour)":"สีส้ม","Black":"สีดำ","White":"สีขาว","Pink":"สีชมพู","Brown":"สีน้ำตาล","Flower":"ดอกไม้","Rose":"ดอกกุหลาบ","Sunflower":"ดอกทานตะวัน","Tulip":"ดอกทิวลิป","Tree":"ต้นไม้","Pine Tree":"ต้นสน","Leaf":"ใบไม้","Grass":"หญ้า","Cactus":"กระบองเพชร","Mushroom":"เห็ด","Seed":"เมล็ดพืช","Sun":"ดวงอาทิตย์","Moon":"ดวงจันทร์","Star":"ดาว","Cloud":"เมฆ","Rainbow":"รุ้งกินน้ำ","Mountain":"ภูเขา","River":"แม่น้ำ","Ocean":"มหาสมุทร","Beach":"ชายหาด","House":"บ้าน","Door":"ประตู","Window":"หน้าต่าง","Roof":"หลังคา","Bed":"เตียง","Chair":"เก้าอี้","Table":"โต๊ะ","Sofa":"โซฟา","Lamp":"โคมไฟ","Clock":"นาฬิกา","Book":"หนังสือ","Pencil":"ดินสอ","Bag":"กระเป๋า","Cup":"ถ้วย","Plate":"จาน","Spoon":"ช้อน","Toothbrush":"แปรงสีฟัน","Phone":"โทรศัพท์","Key":"กุญแจ","Bicycle":"จักรยาน","Road":"ถนน","Street":"ถนน/ถนนในเมือง","Car":"รถยนต์","Bus":"รถโดยสาร","Train":"รถไฟ","Airplane":"เครื่องบิน","School":"โรงเรียน","Library":"ห้องสมุด","Park":"สวนสาธารณะ","Shop":"ร้านค้า","Hospital":"โรงพยาบาล","Bridge":"สะพาน","Farm":"ฟาร์ม","Garden":"สวน","Playground":"สนามเด็กเล่น","Princess":"เจ้าหญิง","Prince":"เจ้าชาย","Crown":"มงกุฎ","Queen":"ราชินี","King":"พระราชา","Baby":"ทารก","Child":"เด็ก","Family":"ครอบครัว","Mother":"แม่","Father":"พ่อ","Friend":"เพื่อน","Teacher":"ครู","Doctor":"หมอ","Chef":"พ่อครัว/แม่ครัว","Artist":"ศิลปิน","Dress":"ชุดกระโปรง","Shirt":"เสื้อเชิ้ต","Trousers":"กางเกงขายาว","Shoes":"รองเท้า","Hat":"หมวก","Socks":"ถุงเท้า","Coat":"เสื้อโค้ต","Glasses":"แว่นตา","Umbrella":"ร่ม"};
+    {word:"Beetroot",emoji:"🫜",category:"vegetables",thai:"บีตรูต"},
+    {word:"Shark",emoji:"🦈",category:"sea-life"},
+    {word:"Whale",emoji:"🐋",category:"sea-life"},
+    {word:"Octopus",emoji:"🐙",category:"sea-life"},
+    {word:"Crab",emoji:"🦀",category:"sea-life"},
+    {word:"Jellyfish",emoji:"🪼",category:"sea-life"},
+    {word:"Seahorse",emoji:"🐴",category:"sea-life"},
+    {word:"Starfish",emoji:"⭐",category:"sea-life"},
+    {word:"Seal",emoji:"🦭",category:"sea-life"},
+    {word:"Lobster",emoji:"🦞",category:"sea-life"},
+    {word:"Penguin",emoji:"🐧",category:"sea-life"},
+    {word:"Backpack",emoji:"🎒",category:"school"},
+    {word:"Notebook",emoji:"📓",category:"school"},
+    {word:"Eraser",emoji:"🧽",category:"school"},
+    {word:"Ruler",emoji:"📏",category:"school"},
+    {word:"Scissors",emoji:"✂️",category:"school"},
+    {word:"Crayon",emoji:"🖍️",category:"school"},
+    {word:"Blackboard",emoji:"🧑‍🏫",category:"school"},
+    {word:"Desk",emoji:"🪑",category:"school"},
+    {word:"Glue",emoji:"🧴",category:"school"},
+    {word:"Map",emoji:"🗺️",category:"school"},
+    {word:"Run",emoji:"🏃",category:"actions"},
+    {word:"Jump",emoji:"🤸",category:"actions"},
+    {word:"Walk",emoji:"🚶",category:"actions"},
+    {word:"Swim",emoji:"🏊",category:"actions"},
+    {word:"Dance",emoji:"💃",category:"actions"},
+    {word:"Sing",emoji:"🎤",category:"actions"},
+    {word:"Read",emoji:"📖",category:"actions"},
+    {word:"Write",emoji:"✍️",category:"actions"},
+    {word:"Draw",emoji:"🎨",category:"actions"},
+    {word:"Cook",emoji:"🧑‍🍳",category:"actions"},
+    {word:"Wash",emoji:"🧼",category:"actions"},
+    {word:"Sleep",emoji:"😴",category:"actions"},
+    {word:"Climb",emoji:"🧗",category:"actions"},
+    {word:"Laugh",emoji:"😄",category:"actions"},
+    {word:"Cry",emoji:"😢",category:"actions"},
+    {word:"Rainy",emoji:"🌧️",category:"weather"},
+    {word:"Sunny",emoji:"☀️",category:"weather"},
+    {word:"Windy",emoji:"💨",category:"weather"},
+    {word:"Snowy",emoji:"❄️",category:"weather"},
+    {word:"Storm",emoji:"⛈️",category:"weather"},
+    {word:"Foggy",emoji:"🌫️",category:"weather"},
+    {word:"Hot",emoji:"🥵",category:"weather"},
+    {word:"Cold",emoji:"🥶",category:"weather"},
+    {word:"Motorcycle",emoji:"🏍️",category:"transport"},
+    {word:"Truck",emoji:"🚚",category:"transport"},
+    {word:"Boat",emoji:"⛵",category:"transport"},
+    {word:"Helicopter",emoji:"🚁",category:"transport"},
+    {word:"Taxi",emoji:"🚕",category:"transport"},
+    {word:"Scooter",emoji:"🛴",category:"transport"},
+    {word:"Subway",emoji:"🚇",category:"transport"}
+];
+  const translations = {"Dog":"สุนัข","Cat":"แมว","Bird":"นก","Fish":"ปลา","Rabbit":"กระต่าย","Elephant":"ช้าง","Lion":"สิงโต","Butterfly":"ผีเสื้อ","Horse":"ม้า","Cow":"วัว","Sheep":"แกะ","Duck":"เป็ด","Frog":"กบ","Turtle":"เต่า","Monkey":"ลิง","Bear":"หมี","Fox":"สุนัขจิ้งจอก","Bee":"ผึ้ง","Dolphin":"โลมา","Giraffe":"ยีราฟ","Apple":"แอปเปิล","Banana":"กล้วย","Orange":"ส้ม","Grapes":"องุ่น","Strawberry":"สตรอว์เบอร์รี","Watermelon":"แตงโม","Carrot":"แครอท","Pizza":"พิซซ่า","Bread":"ขนมปัง","Cheese":"ชีส","Egg":"ไข่","Milk":"นม","Rice":"ข้าว","Cake":"เค้ก","Cookie":"คุกกี้","Ice Cream":"ไอศกรีม","Sandwich":"แซนด์วิช","Pineapple":"สับปะรด","Corn":"ข้าวโพด","Tomato":"มะเขือเทศ","Red":"สีแดง","Blue":"สีน้ำเงิน","Yellow":"สีเหลือง","Green":"สีเขียว","Purple":"สีม่วง","Orange (colour)":"สีส้ม","Black":"สีดำ","White":"สีขาว","Pink":"สีชมพู","Brown":"สีน้ำตาล","Flower":"ดอกไม้","Rose":"ดอกกุหลาบ","Sunflower":"ดอกทานตะวัน","Tulip":"ดอกทิวลิป","Tree":"ต้นไม้","Pine Tree":"ต้นสน","Leaf":"ใบไม้","Grass":"หญ้า","Cactus":"กระบองเพชร","Mushroom":"เห็ด","Seed":"เมล็ดพืช","Sun":"ดวงอาทิตย์","Moon":"ดวงจันทร์","Star":"ดาว","Cloud":"เมฆ","Rainbow":"รุ้งกินน้ำ","Mountain":"ภูเขา","River":"แม่น้ำ","Ocean":"มหาสมุทร","Beach":"ชายหาด","House":"บ้าน","Door":"ประตู","Window":"หน้าต่าง","Roof":"หลังคา","Bed":"เตียง","Chair":"เก้าอี้","Table":"โต๊ะ","Sofa":"โซฟา","Lamp":"โคมไฟ","Clock":"นาฬิกา","Book":"หนังสือ","Pencil":"ดินสอ","Bag":"กระเป๋า","Cup":"ถ้วย","Plate":"จาน","Spoon":"ช้อน","Toothbrush":"แปรงสีฟัน","Phone":"โทรศัพท์","Key":"กุญแจ","Bicycle":"จักรยาน","Road":"ถนน","Street":"ถนน/ถนนในเมือง","Car":"รถยนต์","Bus":"รถโดยสาร","Train":"รถไฟ","Airplane":"เครื่องบิน","School":"โรงเรียน","Library":"ห้องสมุด","Park":"สวนสาธารณะ","Shop":"ร้านค้า","Hospital":"โรงพยาบาล","Bridge":"สะพาน","Farm":"ฟาร์ม","Garden":"สวน","Playground":"สนามเด็กเล่น","Princess":"เจ้าหญิง","Prince":"เจ้าชาย","Crown":"มงกุฎ","Queen":"ราชินี","King":"พระราชา","Baby":"ทารก","Child":"เด็ก","Family":"ครอบครัว","Mother":"แม่","Father":"พ่อ","Friend":"เพื่อน","Teacher":"ครู","Doctor":"หมอ","Chef":"พ่อครัว/แม่ครัว","Artist":"ศิลปิน","Dress":"ชุดกระโปรง","Shirt":"เสื้อเชิ้ต","Trousers":"กางเกงขายาว","Shoes":"รองเท้า","Hat":"หมวก","Socks":"ถุงเท้า","Coat":"เสื้อโค้ต","Glasses":"แว่นตา","Umbrella":"ร่ม","Shark":"ฉลาม","Whale":"วาฬ","Octopus":"ปลาหมึกยักษ์","Crab":"ปู","Jellyfish":"แมงกะพรุน","Seahorse":"ม้าน้ำ","Starfish":"ปลาดาว","Seal":"แมวน้ำ","Lobster":"กุ้งมังกร","Penguin":"เพนกวิน","Backpack":"กระเป๋านักเรียน","Notebook":"สมุดบันทึก","Eraser":"ยางลบ","Ruler":"ไม้บรรทัด","Scissors":"กรรไกร","Crayon":"สีเทียน","Blackboard":"กระดานดำ","Desk":"โต๊ะเรียน","Glue":"กาว","Map":"แผนที่","Run":"วิ่ง","Jump":"กระโดด","Walk":"เดิน","Swim":"ว่ายน้ำ","Dance":"เต้นรำ","Sing":"ร้องเพลง","Read":"อ่าน","Write":"เขียน","Draw":"วาดรูป","Cook":"ทำอาหาร","Wash":"ล้าง","Sleep":"นอนหลับ","Climb":"ปีน","Laugh":"หัวเราะ","Cry":"ร้องไห้","Rainy":"ฝนตก","Sunny":"แดดออก","Windy":"ลมแรง","Snowy":"หิมะตก","Storm":"พายุ","Foggy":"มีหมอก","Hot":"ร้อน","Cold":"หนาว","Motorcycle":"รถจักรยานยนต์","Truck":"รถบรรทุก","Boat":"เรือ","Helicopter":"เฮลิคอปเตอร์","Taxi":"แท็กซี่","Scooter":"สกู๊ตเตอร์","Subway":"รถไฟใต้ดิน"};
   words.forEach(item => { if (!item.thai) item.thai = translations[item.word] || ""; });
   const $ = id => document.getElementById(id);
   const roundLabel=$('roundLabel'),scoreLabel=$('scoreLabel'),progress=$('progress'),progressFill=$('progressFill');
