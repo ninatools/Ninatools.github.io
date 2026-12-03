@@ -40,15 +40,20 @@
 <body>
 <header><div class="nav"><a class="brand" href="/ninalearn/"><span class="logo">N</span>NinaLearn</a><nav><a href="/ninalearn/">Learning games</a><a href="/">NinaTools Home</a></nav></div></header>
 <main>
-  <section class="intro"><span class="eyebrow">ENGLISH FOR BEGINNERS</span><h1>Kids English Picture Game</h1><p>Look at the picture, choose the correct word and have fun learning English!</p></section>
+  <section class="intro"><span class="eyebrow">ENGLISH FOR BEGINNERS</span><h1>Kids English Picture Game</h1><p>Learn 130+ everyday English words with pictures, sound and endless fun!</p></section>
   <section class="game" aria-label="English picture vocabulary quiz">
-    <div class="topline"><span class="round" id="roundLabel">Question 1 of 10</span><span class="score" id="scoreLabel">⭐ Score: 0</span></div>
-    <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress"><span id="progressFill"></span></div>
+    <div class="topline"><span class="round" id="roundLabel">Question 1</span><span class="score" id="scoreLabel">⭐ Score: 0</span></div>
+    <div class="progress" role="progressbar" aria-label="Learning progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progress"><span id="progressFill"></span></div>
     <div class="categories" aria-label="Choose a word category">
       <button class="category" type="button" data-category="all" aria-pressed="true">All words</button>
       <button class="category" type="button" data-category="animals" aria-pressed="false">🐾 Animals</button>
       <button class="category" type="button" data-category="food" aria-pressed="false">🍎 Food</button>
       <button class="category" type="button" data-category="colors" aria-pressed="false">🎨 Colors</button>
+      <button class="category" type="button" data-category="nature" aria-pressed="false">🌷 Nature</button>
+      <button class="category" type="button" data-category="home" aria-pressed="false">🏠 Home</button>
+      <button class="category" type="button" data-category="places" aria-pressed="false">🚗 Places</button>
+      <button class="category" type="button" data-category="people" aria-pressed="false">👑 People</button>
+      <button class="category" type="button" data-category="clothes" aria-pressed="false">👗 Clothes</button>
     </div>
     <div id="playArea">
       <div class="question">
@@ -64,30 +69,148 @@
       </div>
     </div>
   </section>
-  <p class="note">Pronunciation uses your device's built-in speech feature when available. No account is needed, and quiz scores stay on this page only.</p>
+  <p class="note">Keep playing for as long as you like! Your score stays on this page. Pronunciation uses your device's built-in speech feature when available.</p>
 </main>
 <footer>© 2026 NinaTools · NinaLearn <div style="margin-top:8px"><a href="/ninalearn/">NinaLearn</a><a href="/privacy/">Privacy</a><a href="/">Home</a></div></footer>
 <script>
 (() => {
   const words = [
-    {word:'Dog',emoji:'🐶',category:'animals'},{word:'Cat',emoji:'🐱',category:'animals'},
-    {word:'Bird',emoji:'🐦',category:'animals'},{word:'Fish',emoji:'🐠',category:'animals'},
-    {word:'Rabbit',emoji:'🐰',category:'animals'},{word:'Elephant',emoji:'🐘',category:'animals'},
-    {word:'Lion',emoji:'🦁',category:'animals'},{word:'Butterfly',emoji:'🦋',category:'animals'},
-    {word:'Apple',emoji:'🍎',category:'food'},{word:'Banana',emoji:'🍌',category:'food'},
-    {word:'Orange',emoji:'🍊',category:'food'},{word:'Grapes',emoji:'🍇',category:'food'},
-    {word:'Strawberry',emoji:'🍓',category:'food'},{word:'Watermelon',emoji:'🍉',category:'food'},
-    {word:'Carrot',emoji:'🥕',category:'food'},{word:'Pizza',emoji:'🍕',category:'food'},
-    {word:'Red',emoji:'🟥',category:'colors'},{word:'Blue',emoji:'🟦',category:'colors'},
-    {word:'Yellow',emoji:'🟨',category:'colors'},{word:'Green',emoji:'🟩',category:'colors'},
-    {word:'Purple',emoji:'🟪',category:'colors'},{word:'Orange',emoji:'🟧',category:'colors'},
-    {word:'Black',emoji:'⬛',category:'colors'},{word:'White',emoji:'⬜',category:'colors'}
+    {word:"Dog",emoji:"🐶",category:"animals"},
+    {word:"Cat",emoji:"🐱",category:"animals"},
+    {word:"Bird",emoji:"🐦",category:"animals"},
+    {word:"Fish",emoji:"🐠",category:"animals"},
+    {word:"Rabbit",emoji:"🐰",category:"animals"},
+    {word:"Elephant",emoji:"🐘",category:"animals"},
+    {word:"Lion",emoji:"🦁",category:"animals"},
+    {word:"Butterfly",emoji:"🦋",category:"animals"},
+    {word:"Horse",emoji:"🐴",category:"animals"},
+    {word:"Cow",emoji:"🐮",category:"animals"},
+    {word:"Sheep",emoji:"🐑",category:"animals"},
+    {word:"Duck",emoji:"🦆",category:"animals"},
+    {word:"Frog",emoji:"🐸",category:"animals"},
+    {word:"Turtle",emoji:"🐢",category:"animals"},
+    {word:"Monkey",emoji:"🐵",category:"animals"},
+    {word:"Bear",emoji:"🐻",category:"animals"},
+    {word:"Fox",emoji:"🦊",category:"animals"},
+    {word:"Bee",emoji:"🐝",category:"animals"},
+    {word:"Dolphin",emoji:"🐬",category:"animals"},
+    {word:"Giraffe",emoji:"🦒",category:"animals"},
+    {word:"Apple",emoji:"🍎",category:"food"},
+    {word:"Banana",emoji:"🍌",category:"food"},
+    {word:"Orange",emoji:"🍊",category:"food"},
+    {word:"Grapes",emoji:"🍇",category:"food"},
+    {word:"Strawberry",emoji:"🍓",category:"food"},
+    {word:"Watermelon",emoji:"🍉",category:"food"},
+    {word:"Carrot",emoji:"🥕",category:"food"},
+    {word:"Pizza",emoji:"🍕",category:"food"},
+    {word:"Bread",emoji:"🍞",category:"food"},
+    {word:"Cheese",emoji:"🧀",category:"food"},
+    {word:"Egg",emoji:"🥚",category:"food"},
+    {word:"Milk",emoji:"🥛",category:"food"},
+    {word:"Rice",emoji:"🍚",category:"food"},
+    {word:"Cake",emoji:"🍰",category:"food"},
+    {word:"Cookie",emoji:"🍪",category:"food"},
+    {word:"Ice Cream",emoji:"🍦",category:"food"},
+    {word:"Sandwich",emoji:"🥪",category:"food"},
+    {word:"Pineapple",emoji:"🍍",category:"food"},
+    {word:"Corn",emoji:"🌽",category:"food"},
+    {word:"Tomato",emoji:"🍅",category:"food"},
+    {word:"Red",emoji:"🟥",category:"colors"},
+    {word:"Blue",emoji:"🟦",category:"colors"},
+    {word:"Yellow",emoji:"🟨",category:"colors"},
+    {word:"Green",emoji:"🟩",category:"colors"},
+    {word:"Purple",emoji:"🟪",category:"colors"},
+    {word:"Orange (colour)",emoji:"🟧",category:"colors"},
+    {word:"Black",emoji:"⬛",category:"colors"},
+    {word:"White",emoji:"⬜",category:"colors"},
+    {word:"Pink",emoji:"🩷",category:"colors"},
+    {word:"Brown",emoji:"🟫",category:"colors"},
+    {word:"Flower",emoji:"🌸",category:"nature"},
+    {word:"Rose",emoji:"🌹",category:"nature"},
+    {word:"Sunflower",emoji:"🌻",category:"nature"},
+    {word:"Tulip",emoji:"🌷",category:"nature"},
+    {word:"Tree",emoji:"🌳",category:"nature"},
+    {word:"Pine Tree",emoji:"🌲",category:"nature"},
+    {word:"Leaf",emoji:"🍃",category:"nature"},
+    {word:"Grass",emoji:"🌱",category:"nature"},
+    {word:"Cactus",emoji:"🌵",category:"nature"},
+    {word:"Mushroom",emoji:"🍄",category:"nature"},
+    {word:"Seed",emoji:"🌰",category:"nature"},
+    {word:"Sun",emoji:"☀️",category:"nature"},
+    {word:"Moon",emoji:"🌙",category:"nature"},
+    {word:"Star",emoji:"⭐",category:"nature"},
+    {word:"Cloud",emoji:"☁️",category:"nature"},
+    {word:"Rainbow",emoji:"🌈",category:"nature"},
+    {word:"Mountain",emoji:"⛰️",category:"nature"},
+    {word:"River",emoji:"🏞️",category:"nature"},
+    {word:"Ocean",emoji:"🌊",category:"nature"},
+    {word:"Beach",emoji:"🏖️",category:"nature"},
+    {word:"House",emoji:"🏠",category:"home"},
+    {word:"Door",emoji:"🚪",category:"home"},
+    {word:"Window",emoji:"🪟",category:"home"},
+    {word:"Roof",emoji:"🏘️",category:"home"},
+    {word:"Bed",emoji:"🛏️",category:"home"},
+    {word:"Chair",emoji:"🪑",category:"home"},
+    {word:"Table",emoji:"🪵",category:"home"},
+    {word:"Sofa",emoji:"🛋️",category:"home"},
+    {word:"Lamp",emoji:"💡",category:"home"},
+    {word:"Clock",emoji:"🕒",category:"home"},
+    {word:"Book",emoji:"📘",category:"home"},
+    {word:"Pencil",emoji:"✏️",category:"home"},
+    {word:"Bag",emoji:"🎒",category:"home"},
+    {word:"Cup",emoji:"☕",category:"home"},
+    {word:"Plate",emoji:"🍽️",category:"home"},
+    {word:"Spoon",emoji:"🥄",category:"home"},
+    {word:"Toothbrush",emoji:"🪥",category:"home"},
+    {word:"Phone",emoji:"📱",category:"home"},
+    {word:"Key",emoji:"🔑",category:"home"},
+    {word:"Bicycle",emoji:"🚲",category:"home"},
+    {word:"Road",emoji:"🛣️",category:"places"},
+    {word:"Street",emoji:"🏙️",category:"places"},
+    {word:"Car",emoji:"🚗",category:"places"},
+    {word:"Bus",emoji:"🚌",category:"places"},
+    {word:"Train",emoji:"🚆",category:"places"},
+    {word:"Airplane",emoji:"✈️",category:"places"},
+    {word:"School",emoji:"🏫",category:"places"},
+    {word:"Library",emoji:"📚",category:"places"},
+    {word:"Park",emoji:"🏞️",category:"places"},
+    {word:"Shop",emoji:"🏪",category:"places"},
+    {word:"Hospital",emoji:"🏥",category:"places"},
+    {word:"Bridge",emoji:"🌉",category:"places"},
+    {word:"Farm",emoji:"🚜",category:"places"},
+    {word:"Garden",emoji:"🪴",category:"places"},
+    {word:"Playground",emoji:"🛝",category:"places"},
+    {word:"Princess",emoji:"👸",category:"people"},
+    {word:"Prince",emoji:"🤴",category:"people"},
+    {word:"Crown",emoji:"👑",category:"people"},
+    {word:"Queen",emoji:"👑",category:"people"},
+    {word:"King",emoji:"🤴",category:"people"},
+    {word:"Baby",emoji:"👶",category:"people"},
+    {word:"Child",emoji:"🧒",category:"people"},
+    {word:"Family",emoji:"👨‍👩‍👧‍👦",category:"people"},
+    {word:"Mother",emoji:"👩",category:"people"},
+    {word:"Father",emoji:"👨",category:"people"},
+    {word:"Friend",emoji:"🧑‍🤝‍🧑",category:"people"},
+    {word:"Teacher",emoji:"🧑‍🏫",category:"people"},
+    {word:"Doctor",emoji:"🧑‍⚕️",category:"people"},
+    {word:"Chef",emoji:"👩‍🍳",category:"people"},
+    {word:"Artist",emoji:"🎨",category:"people"},
+    {word:"Dress",emoji:"👗",category:"clothes"},
+    {word:"Shirt",emoji:"👕",category:"clothes"},
+    {word:"Trousers",emoji:"👖",category:"clothes"},
+    {word:"Shoes",emoji:"👟",category:"clothes"},
+    {word:"Hat",emoji:"👒",category:"clothes"},
+    {word:"Socks",emoji:"🧦",category:"clothes"},
+    {word:"Coat",emoji:"🧥",category:"clothes"},
+    {word:"Glasses",emoji:"👓",category:"clothes"},
+    {word:"Umbrella",emoji:"☂️",category:"clothes"},
+    {word:"Crown",emoji:"👑",category:"clothes"}
   ];
   const $ = id => document.getElementById(id);
   const roundLabel=$('roundLabel'),scoreLabel=$('scoreLabel'),progress=$('progress'),progressFill=$('progressFill');
   let picture,answers,feedback,nextButton;
-  const ROUND_SIZE=10;
-  let category='all',round=[],index=0,score=0,answered=false,correctWord=null;
+  const BATCH_SIZE=20;
+  let category='all',round=[],index=0,score=0,answered=false,correctWord=null,questionsPlayed=0;
   const shuffle = arr => [...arr].sort(() => Math.random() - .5);
   function say(text) {
     if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
@@ -100,13 +223,13 @@
     utterance.lang='en-US';utterance.rate=.82;utterance.pitch=1;
     window.speechSynthesis.speak(utterance);
   }
-  function makeRound() {
+  function makeRound(resetScore=true) {
     const pool=words.filter(w=>category==='all'||w.category===category);
-    round=shuffle(pool).slice(0,Math.min(ROUND_SIZE,pool.length));
-    index=0;score=0;answered=false;
-    scoreLabel.textContent='⭐ Score: 0';
+    round=shuffle(pool);
+    index=0;answered=false;
+    if(resetScore){score=0;questionsPlayed=0;scoreLabel.textContent='⭐ Score: 0';}
     $('playArea').innerHTML='';
-    $('playArea').appendChild(document.querySelector('.question-template')?.content.cloneNode(true) || buildQuestion());
+    $('playArea').appendChild(buildQuestion());
     bindQuestion();
     render();
   }
@@ -128,13 +251,13 @@
     n.addEventListener('click',nextQuestion);
   }
   function render() {
-    if(index>=round.length){showFinish();return;}
+    if(index>=round.length){round=shuffle(words.filter(w=>category==='all'||w.category===category));index=0;}
     answered=false;correctWord=round[index];
-    roundLabel.textContent='Question '+(index+1)+' of '+round.length;
-    progress.setAttribute('aria-valuemax',String(round.length));progress.setAttribute('aria-valuenow',String(index));
-    progressFill.style.width=(index/round.length*100)+'%';
+    roundLabel.textContent='Question '+(questionsPlayed+1);
+    progress.setAttribute('aria-valuemax',String(BATCH_SIZE));progress.setAttribute('aria-valuenow',String(questionsPlayed%BATCH_SIZE));
+    progressFill.style.width=((questionsPlayed%BATCH_SIZE)/BATCH_SIZE*100)+'%';
     picture.textContent=correctWord.emoji;picture.setAttribute('aria-label','Picture clue for '+correctWord.word);
-    feedback.textContent='';feedback.className='feedback';nextButton.disabled=true;
+    feedback.textContent='';feedback.className='feedback';nextButton.disabled=true;nextButton.textContent='Next question →';
     const distractors=shuffle(words.filter(w=>w.category===correctWord.category && w.word!==correctWord.word)).slice(0,3);
     const choices=shuffle([correctWord,...distractors]);
     answers.replaceChildren();
@@ -146,21 +269,15 @@
   function chooseAnswer(button,choice) {
     if(answered)return;answered=true;
     const correct=choice.word===correctWord.word;
+    questionsPlayed++;
     if(correct){score++;scoreLabel.textContent='⭐ Score: '+score;feedback.textContent='🎉 Great job! That is '+correctWord.word+'.';feedback.className='feedback good';}
     else{feedback.textContent='💡 Good try! The answer is '+correctWord.word+'.';feedback.className='feedback bad';}
     [...answers.children].forEach(b=>{b.disabled=true;if(b.textContent===correctWord.word)b.classList.add('correct');});
     if(!correct)button.classList.add('wrong');
-    nextButton.disabled=false;nextButton.textContent=index===round.length-1?'See my score →':'Next question →';
+    nextButton.disabled=false;nextButton.textContent='Next question →';
     say(correctWord.word);
   }
   function nextQuestion(){if(!answered)return;index++;render();}
-  function showFinish() {
-    progress.setAttribute('aria-valuenow',String(round.length));progressFill.style.width='100%';
-    roundLabel.textContent='Round complete';scoreLabel.textContent='⭐ Score: '+score+' / '+round.length;
-    $('playArea').innerHTML='<div class="finish"><div class="finish-emoji">'+(score>=8?'🏆':score>=5?'🌟':'🌱')+'</div><h2>Well done!</h2><p>You got <strong>'+score+'</strong> out of '+round.length+' answers correct.</p><p>'+ (score>=8?'Amazing work! Keep learning new words.':score>=5?'Nice effort! Practice makes progress.':'Every try helps you learn. Let’s play again!')+'</p><button class="restart" id="restartButton" type="button">Play again ↻</button></div>';
-    $('restartButton').addEventListener('click',makeRound);
-    if('speechSynthesis' in window)window.speechSynthesis.cancel();
-  }
   document.querySelectorAll('.category').forEach(button=>button.addEventListener('click',()=>{
     category=button.dataset.category;
     document.querySelectorAll('.category').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
