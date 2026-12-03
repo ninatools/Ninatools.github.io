@@ -37,7 +37,7 @@
     .gauge-tick{stroke:#7081a8;stroke-width:2;opacity:.65}
     .gauge-tick.major{stroke:#dbe5ff;stroke-width:3;opacity:.95}
     .gauge-label{fill:#b8c5e2;font-size:13px;font-weight:650}
-    .needle{stroke:#f2f7ff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(67,205,255,.75));transform-origin:200px 190px;transform:rotate(-130deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+    .needle{transform-box:view-box;stroke:#f2f7ff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(67,205,255,.75));transform-origin:200px 190px;transform:rotate(-130deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
     .needle-hub{fill:#0c1530;stroke:#55d9e8;stroke-width:4}
     .gauge-readout{margin-top:-10px;position:relative}
     #currentValue{display:block;font-size:clamp(42px,7vw,65px);font-weight:900;line-height:1.05;letter-spacing:-2px;font-variant-numeric:tabular-nums;background:linear-gradient(100deg,#fff 10%,#a9dcff 60%,#70e8df);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -281,8 +281,8 @@ function readResults(results) {
     if (up !== null) fields.upload.textContent = format(up / 1e6);
     if (ping !== null) fields.ping.textContent = format(ping, 0);
     if (jitter !== null) fields.jitter.textContent = format(jitter, 1);
-    if (currentPhase === 'Download' && down !== null) currentValueEl.textContent = format(down / 1e6);
-    if (currentPhase === 'Upload' && up !== null) currentValueEl.textContent = format(up / 1e6);
+    if (currentPhase === 'Download' && down !== null) { currentValueEl.textContent = format(down / 1e6); setGauge(down / 1e6); }
+    if (currentPhase === 'Upload' && up !== null) { currentValueEl.textContent = format(up / 1e6); setGauge(up / 1e6); }
     addHistory(down, up);
   } catch (error) {
     console.warn('Could not read a partial speed-test result.', error);
