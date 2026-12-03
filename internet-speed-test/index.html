@@ -228,11 +228,11 @@ function gaugePosition(value) {
     }
   }
   const fraction = (speed - lower.value) / (upper.value - lower.value || 1);
-  return {
-    x: lower.x + fraction * (upper.x - lower.x),
-    y: lower.y + fraction * (upper.y - lower.y),
-    progress: (ticks.indexOf(lower) + fraction) / (ticks.length - 1)
-  };
+  const x = lower.x + fraction * (upper.x - lower.x);
+  const y = lower.y + fraction * (upper.y - lower.y);
+  const angle = Math.atan2(y - 190, x - 200) * 180 / Math.PI;
+  const normalizedAngle = angle < 0 ? angle + 360 : angle;
+  return { x, y, progress: Math.max(0, Math.min(1, (normalizedAngle - 180) / 180)) };
 }
 function setGauge(value) {
   const position = gaugePosition(value);
@@ -335,6 +335,7 @@ function finish(results) {
   currentPhase = 'Complete';
   phaseEl.textContent = 'COMPLETE';
   currentValueEl.textContent = fields.download.textContent === '—' ? '✓' : fields.download.textContent;
+  // The main speedometer always represents the final download result, not the last upload sample.
   setGauge(Number(fields.download.textContent) || 0);
   startButton.disabled = false;
   stopButton.disabled = true;
