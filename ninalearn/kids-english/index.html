@@ -25,7 +25,7 @@
     .progress{height:9px;background:#eeedf5;border-radius:99px;overflow:hidden;margin-bottom:19px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#806bf0,#45c9b8);border-radius:99px;transition:width .2s}
     .categories{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 19px}.category{border:1px solid #e4e1f4;background:#fff;color:#5d6477;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.category[aria-pressed="true"]{background:#eeeaff;border-color:#cfc7ff;color:var(--purple-dark)}
     .question{text-align:center}.picture{width:min(100%,230px);height:170px;margin:0 auto 10px;border-radius:22px;background:linear-gradient(145deg,#f0edff,#e7faf5);display:grid;place-items:center;font-size:105px;line-height:1;user-select:none}
-    .prompt{font-size:17px;font-weight:800;margin:8px 0 4px}.hint{font-size:13px;color:var(--muted);margin:0 0 16px}
+    .thai-word{font-size:19px;font-weight:850;color:var(--purple-dark);margin:2px 0 10px}.prompt{font-size:17px;font-weight:800;margin:8px 0 4px}.hint{font-size:13px;color:var(--muted);margin:0 0 16px}
     .speak{border:1px solid #ded9ff;background:#f4f1ff;color:var(--purple-dark);border-radius:11px;padding:9px 14px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:16px}
     .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;max-width:540px;margin:0 auto}.answer{min-height:56px;padding:12px;border:2px solid #e7e8f0;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:800;cursor:pointer;transition:border-color .15s,background .15s}.answer:hover:not(:disabled){border-color:#b9adff;background:#faf9ff}.answer:focus-visible,.category:focus-visible,.speak:focus-visible,.next:focus-visible,.restart:focus-visible{outline:3px solid #b8adff;outline-offset:3px}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:#75cba4;background:#edfaf3;color:#126b43}.answer.wrong{border-color:#e4a0aa;background:#fff1f2;color:#a52e40}
     .feedback{min-height:32px;margin:14px 0 4px;text-align:center;font-size:15px;font-weight:800}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}
@@ -40,7 +40,7 @@
 <body>
 <header><div class="nav"><a class="brand" href="/ninalearn/"><span class="logo">N</span>NinaLearn</a><nav><a href="/ninalearn/">Learning games</a><a href="/">NinaTools Home</a></nav></div></header>
 <main>
-  <section class="intro"><span class="eyebrow">ENGLISH FOR BEGINNERS</span><h1>Kids English Picture Game</h1><p>Learn 130+ everyday English words with pictures, sound and endless fun!</p></section>
+  <section class="intro"><span class="eyebrow">ENGLISH FOR BEGINNERS</span><h1>Kids English Picture Game</h1><p>Learn 160+ everyday English words with pictures, sound and endless fun!</p></section>
   <section class="game" aria-label="English picture vocabulary quiz">
     <div class="topline"><span class="round" id="roundLabel">Question 1</span><span class="score" id="scoreLabel">⭐ Score: 0</span></div>
     <div class="progress" role="progressbar" aria-label="Learning progress" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progress"><span id="progressFill"></span></div>
@@ -54,6 +54,8 @@
       <button class="category" type="button" data-category="places" aria-pressed="false">🚗 Places</button>
       <button class="category" type="button" data-category="people" aria-pressed="false">👑 People</button>
       <button class="category" type="button" data-category="clothes" aria-pressed="false">👗 Clothes</button>
+      <button class="category" type="button" data-category="fruits" aria-pressed="false">🍓 Fruits</button>
+      <button class="category" type="button" data-category="vegetables" aria-pressed="false">🥦 Vegetables</button>
     </div>
     <div id="playArea">
       <div class="question">
@@ -69,7 +71,7 @@
       </div>
     </div>
   </section>
-  <p class="note">Keep playing for as long as you like! Your score stays on this page. Pronunciation uses your device's built-in speech feature when available.</p>
+  <p class="note">คำแปลภาษาไทยช่วยให้เรียนรู้ความหมายของคำศัพท์ · Keep playing for as long as you like! Your score stays on this page. Pronunciation uses your device's built-in speech feature when available.</p>
 </main>
 <footer>© 2026 NinaTools · NinaLearn <div style="margin-top:8px"><a href="/ninalearn/">NinaLearn</a><a href="/privacy/">Privacy</a><a href="/">Home</a></div></footer>
 <script>
@@ -204,8 +206,40 @@
     {word:"Coat",emoji:"🧥",category:"clothes"},
     {word:"Glasses",emoji:"👓",category:"clothes"},
     {word:"Umbrella",emoji:"☂️",category:"clothes"},
-    {word:"Crown",emoji:"👑",category:"clothes"}
+    {word:"Crown",emoji:"👑",category:"clothes"},
+    {word:"Mango",emoji:"🥭",category:"fruits",thai:"มะม่วง"},
+    {word:"Papaya",emoji:"🍈",category:"fruits",thai:"มะละกอ"},
+    {word:"Kiwi",emoji:"🥝",category:"fruits",thai:"กีวี"},
+    {word:"Pear",emoji:"🍐",category:"fruits",thai:"ลูกแพร์"},
+    {word:"Peach",emoji:"🍑",category:"fruits",thai:"ลูกพีช"},
+    {word:"Cherry",emoji:"🍒",category:"fruits",thai:"เชอร์รี"},
+    {word:"Lemon",emoji:"🍋",category:"fruits",thai:"มะนาวเหลือง"},
+    {word:"Lime",emoji:"🍋",category:"fruits",thai:"มะนาว"},
+    {word:"Coconut",emoji:"🥥",category:"fruits",thai:"มะพร้าว"},
+    {word:"Avocado",emoji:"🥑",category:"fruits",thai:"อะโวคาโด"},
+    {word:"Blueberry",emoji:"🫐",category:"fruits",thai:"บลูเบอร์รี"},
+    {word:"Raspberry",emoji:"🍇",category:"fruits",thai:"ราสป์เบอร์รี"},
+    {word:"Melon",emoji:"🍈",category:"fruits",thai:"เมลอน"},
+    {word:"Guava",emoji:"🍈",category:"fruits",thai:"ฝรั่ง"},
+    {word:"Dragon Fruit",emoji:"🐉",category:"fruits",thai:"แก้วมังกร"},
+    {word:"Broccoli",emoji:"🥦",category:"vegetables",thai:"บรอกโคลี"},
+    {word:"Cucumber",emoji:"🥒",category:"vegetables",thai:"แตงกวา"},
+    {word:"Potato",emoji:"🥔",category:"vegetables",thai:"มันฝรั่ง"},
+    {word:"Onion",emoji:"🧅",category:"vegetables",thai:"หัวหอม"},
+    {word:"Garlic",emoji:"🧄",category:"vegetables",thai:"กระเทียม"},
+    {word:"Lettuce",emoji:"🥬",category:"vegetables",thai:"ผักกาดหอม"},
+    {word:"Cabbage",emoji:"🥬",category:"vegetables",thai:"กะหล่ำปลี"},
+    {word:"Spinach",emoji:"🥬",category:"vegetables",thai:"ผักโขม"},
+    {word:"Pumpkin",emoji:"🎃",category:"vegetables",thai:"ฟักทอง"},
+    {word:"Bell Pepper",emoji:"🫑",category:"vegetables",thai:"พริกหวาน"},
+    {word:"Eggplant",emoji:"🍆",category:"vegetables",thai:"มะเขือยาว"},
+    {word:"Peas",emoji:"🫛",category:"vegetables",thai:"ถั่วลันเตา"},
+    {word:"Green Beans",emoji:"🫛",category:"vegetables",thai:"ถั่วแขก"},
+    {word:"Cauliflower",emoji:"🥦",category:"vegetables",thai:"กะหล่ำดอก"},
+    {word:"Beetroot",emoji:"🫜",category:"vegetables",thai:"บีตรูต"}
   ];
+  const translations = {"Dog":"สุนัข","Cat":"แมว","Bird":"นก","Fish":"ปลา","Rabbit":"กระต่าย","Elephant":"ช้าง","Lion":"สิงโต","Butterfly":"ผีเสื้อ","Horse":"ม้า","Cow":"วัว","Sheep":"แกะ","Duck":"เป็ด","Frog":"กบ","Turtle":"เต่า","Monkey":"ลิง","Bear":"หมี","Fox":"สุนัขจิ้งจอก","Bee":"ผึ้ง","Dolphin":"โลมา","Giraffe":"ยีราฟ","Apple":"แอปเปิล","Banana":"กล้วย","Orange":"ส้ม","Grapes":"องุ่น","Strawberry":"สตรอว์เบอร์รี","Watermelon":"แตงโม","Carrot":"แครอท","Pizza":"พิซซ่า","Bread":"ขนมปัง","Cheese":"ชีส","Egg":"ไข่","Milk":"นม","Rice":"ข้าว","Cake":"เค้ก","Cookie":"คุกกี้","Ice Cream":"ไอศกรีม","Sandwich":"แซนด์วิช","Pineapple":"สับปะรด","Corn":"ข้าวโพด","Tomato":"มะเขือเทศ","Red":"สีแดง","Blue":"สีน้ำเงิน","Yellow":"สีเหลือง","Green":"สีเขียว","Purple":"สีม่วง","Orange (colour)":"สีส้ม","Black":"สีดำ","White":"สีขาว","Pink":"สีชมพู","Brown":"สีน้ำตาล","Flower":"ดอกไม้","Rose":"ดอกกุหลาบ","Sunflower":"ดอกทานตะวัน","Tulip":"ดอกทิวลิป","Tree":"ต้นไม้","Pine Tree":"ต้นสน","Leaf":"ใบไม้","Grass":"หญ้า","Cactus":"กระบองเพชร","Mushroom":"เห็ด","Seed":"เมล็ดพืช","Sun":"ดวงอาทิตย์","Moon":"ดวงจันทร์","Star":"ดาว","Cloud":"เมฆ","Rainbow":"รุ้งกินน้ำ","Mountain":"ภูเขา","River":"แม่น้ำ","Ocean":"มหาสมุทร","Beach":"ชายหาด","House":"บ้าน","Door":"ประตู","Window":"หน้าต่าง","Roof":"หลังคา","Bed":"เตียง","Chair":"เก้าอี้","Table":"โต๊ะ","Sofa":"โซฟา","Lamp":"โคมไฟ","Clock":"นาฬิกา","Book":"หนังสือ","Pencil":"ดินสอ","Bag":"กระเป๋า","Cup":"ถ้วย","Plate":"จาน","Spoon":"ช้อน","Toothbrush":"แปรงสีฟัน","Phone":"โทรศัพท์","Key":"กุญแจ","Bicycle":"จักรยาน","Road":"ถนน","Street":"ถนน/ถนนในเมือง","Car":"รถยนต์","Bus":"รถโดยสาร","Train":"รถไฟ","Airplane":"เครื่องบิน","School":"โรงเรียน","Library":"ห้องสมุด","Park":"สวนสาธารณะ","Shop":"ร้านค้า","Hospital":"โรงพยาบาล","Bridge":"สะพาน","Farm":"ฟาร์ม","Garden":"สวน","Playground":"สนามเด็กเล่น","Princess":"เจ้าหญิง","Prince":"เจ้าชาย","Crown":"มงกุฎ","Queen":"ราชินี","King":"พระราชา","Baby":"ทารก","Child":"เด็ก","Family":"ครอบครัว","Mother":"แม่","Father":"พ่อ","Friend":"เพื่อน","Teacher":"ครู","Doctor":"หมอ","Chef":"พ่อครัว/แม่ครัว","Artist":"ศิลปิน","Dress":"ชุดกระโปรง","Shirt":"เสื้อเชิ้ต","Trousers":"กางเกงขายาว","Shoes":"รองเท้า","Hat":"หมวก","Socks":"ถุงเท้า","Coat":"เสื้อโค้ต","Glasses":"แว่นตา","Umbrella":"ร่ม"};
+  words.forEach(item => { if (!item.thai) item.thai = translations[item.word] || ""; });
   const $ = id => document.getElementById(id);
   const roundLabel=$('roundLabel'),scoreLabel=$('scoreLabel'),progress=$('progress'),progressFill=$('progressFill');
   let picture,answers,feedback,nextButton;
@@ -236,13 +270,14 @@
   function buildQuestion() {
     const wrap=document.createElement('div');wrap.className='question';
     const img=document.createElement('div');img.className='picture';img.id='picture';img.setAttribute('role','img');
+    const thai=document.createElement('p');thai.className='thai-word';thai.id='thaiWord';thai.lang='th';
     const prompt=document.createElement('p');prompt.className='prompt';prompt.textContent='What is this?';
     const hint=document.createElement('p');hint.className='hint';hint.textContent='Choose the correct English word.';
     const speak=document.createElement('button');speak.className='speak';speak.id='speakButton';speak.type='button';speak.textContent='🔊 Hear the word';
     const choices=document.createElement('div');choices.className='answers';choices.id='answers';
     const msg=document.createElement('p');msg.className='feedback';msg.id='feedback';msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
     const row=document.createElement('div');row.className='next-row';const next=document.createElement('button');next.className='next';next.id='nextButton';next.type='button';next.disabled=true;next.textContent='Next question →';row.appendChild(next);
-    wrap.append(img,prompt,hint,speak,choices,msg,row);return wrap;
+    wrap.append(img,thai,prompt,hint,speak,choices,msg,row);return wrap;
   }
   function bindQuestion() {
     picture=$('picture');answers=$('answers');feedback=$('feedback');nextButton=$('nextButton');
@@ -256,7 +291,7 @@
     roundLabel.textContent='Question '+(questionsPlayed+1);
     progress.setAttribute('aria-valuemax',String(BATCH_SIZE));progress.setAttribute('aria-valuenow',String(questionsPlayed%BATCH_SIZE));
     progressFill.style.width=((questionsPlayed%BATCH_SIZE)/BATCH_SIZE*100)+'%';
-    picture.textContent=correctWord.emoji;picture.setAttribute('aria-label','Picture clue for '+correctWord.word);
+    picture.textContent=correctWord.emoji;picture.setAttribute('aria-label','Picture clue for '+correctWord.word);$('thaiWord').textContent=correctWord.thai||'';
     feedback.textContent='';feedback.className='feedback';nextButton.disabled=true;nextButton.textContent='Next question →';
     const distractors=shuffle(words.filter(w=>w.category===correctWord.category && w.word!==correctWord.word)).slice(0,3);
     const choices=shuffle([correctWord,...distractors]);
