@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ff">
+<meta name="description" content="Challenge your thinking with free brain games for children, adults and seniors. Practice patterns, memory, logic and observation with NinaLearn.">
+<meta name="robots" content="index, follow"><link rel="canonical" href="https://ninatools.github.io/ninalearn/brain-challenge/">
+<meta property="og:type" content="website"><meta property="og:title" content="Brain Challenge – NinaLearn">
+<meta property="og:description" content="Free brain training puzzles for memory, logic, patterns and observation.">
+<meta property="og:url" content="https://ninatools.github.io/ninalearn/brain-challenge/">
+<title>Brain Challenge – Memory & Logic Games | NinaLearn</title>
+<style>
+*{box-sizing:border-box}:root{--ink:#192033;--muted:#68738a;--purple:#6d5ce7;--dark:#5946d2;--line:#e6e5f1;--page:#f8f7fc;--green:#18845b;--red:#c14e58}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 18px}.nav{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;font-size:21px;color:var(--ink);text-decoration:none}.nav a:last-child{color:var(--purple);font-weight:750;text-decoration:none}
+main{max-width:850px;margin:auto;padding:28px 16px 55px}.intro{text-align:center;margin:8px 0 22px}.eyebrow{display:inline-block;background:#eeebff;color:var(--dark);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.5px}
+h1{font-size:clamp(29px,5vw,42px);line-height:1.2;margin:12px 0 6px}.intro p{margin:0;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 7px 24px rgba(38,32,89,.045)}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.difficulty{display:flex;align-items:center;gap:8px;font-weight:750}
+select,button{font:inherit}select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);max-width:100%}.stats{color:var(--muted);font-size:14px;font-weight:700}.stats strong{color:var(--purple)}
+.category{display:inline-block;padding:5px 11px;background:#f0eeff;color:var(--dark);border-radius:99px;font-size:12px;font-weight:800}
+.puzzle{margin:14px 0 18px;padding:24px 16px;text-align:center;border-radius:17px;background:linear-gradient(135deg,#f0edff,#eafaf5)}
+.icon{font-size:54px;line-height:1.25}.question{font-size:clamp(19px,3vw,24px);font-weight:850;margin:10px auto 4px;max-width:650px}.sub{color:var(--muted);font-size:14px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:15px 0}
+.option{min-height:58px;padding:12px;border:2px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);font-weight:800;cursor:pointer}
+.option:hover{border-color:#c8c0ff}.option:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #b9afff;outline-offset:3px}
+.option.correct{border-color:#81cfaa;background:#ecf9f1;color:#176b49}.option.wrong{border-color:#efb0b4;background:#fff1f1;color:#a33d48}.option:disabled{cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:9px}.btn{border:0;border-radius:11px;padding:11px 16px;min-height:44px;font-weight:800;cursor:pointer}.primary{background:var(--purple);color:#fff}.secondary{background:#f0eeff;color:var(--dark)}.plain{background:#f2f4f8;color:#48536a}
+.feedback{margin-top:15px;padding:12px 14px;border-radius:12px;background:#f5f6fa;color:var(--muted);font-weight:650;min-height:48px}.feedback.good{background:#eaf8f1;color:var(--green)}.feedback.try{background:#fff2f1;color:var(--red)}
+.explanation{margin-top:8px;color:#58647b;font-size:15px}.progress{height:8px;background:#efedf7;border-radius:99px;overflow:hidden;margin-top:18px}.progress span{display:block;height:100%;width:0;background:var(--purple);transition:width .2s}
+.hidden{display:none!important}.tips{margin:18px 0 0;padding:14px 16px;background:#faf9ff;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:14px}.tips strong{color:var(--ink)}
+footer{text-align:center;padding:20px;color:#7a8498;font-size:13px}footer a{color:var(--purple);text-decoration:none}
+@media(max-width:560px){main{padding:22px 12px 40px}.panel{padding:15px}.puzzle{padding:20px 12px}.options{gap:8px}.option{min-height:55px;padding:10px 7px;font-size:15px}.actions .btn{flex:1 1 40%}.topline{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style></head>
+<body><header><div class="nav"><a class="brand" href="/ninalearn/">NinaLearn</a><a href="/ninalearn/">← All learning games</a></div></header>
+<main><section class="intro"><span class="eyebrow">BRAIN GAMES</span><h1>Brain Challenge</h1><p>Think, notice patterns and give your brain a fun little workout!</p></section>
+<section class="panel" aria-label="Brain challenge game">
+<div class="topline"><label class="difficulty" for="level">Difficulty <select id="level"><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option></select></label><div class="stats">Score: <strong id="score">0</strong> · Streak: <strong id="streak">0</strong></div></div>
+<div><span class="category" id="category">PATTERN</span></div>
+<div class="puzzle"><div class="icon" id="icon" aria-hidden="true">🔢</div><div class="question" id="question">What comes next?</div><div class="sub" id="sub">Choose the best answer.</div></div>
+<div class="options" id="options"></div>
+<div class="actions"><button class="btn secondary" id="hint" type="button">Hint 💡</button><button class="btn primary hidden" id="next" type="button">Next challenge →</button><button class="btn plain" id="restart" type="button">Restart ↺</button></div>
+<div class="feedback" id="feedback" role="status">Take your time. There is no timer!</div><div class="explanation hidden" id="explanation"></div>
+<div class="progress"><span id="progress"></span></div>
+</section>
+<div class="tips"><strong>Brain training tip:</strong> Look carefully, compare the choices and think about why an answer makes sense. You can change difficulty at any time.</div>
+</main><footer>© 2026 NinaTools · <a href="/ninalearn/">NinaLearn</a> · <a href="/privacy/">Privacy</a></footer>
+<script>
+"use strict";
+const puzzles=[
+{level:1,type:"PATTERN",icon:"🔢",q:"What number comes next? 2, 4, 6, 8, …",opts:["9","10","11","12"],a:1,h:"The numbers go up by 2 each time.",why:"Add 2 each time: 2, 4, 6, 8, 10."},
+{level:1,type:"ODD ONE OUT",icon:"🍎",q:"Which one is different?",opts:["🍎 Apple","🍌 Banana","🥕 Carrot","🍇 Grapes"],a:2,h:"Three are fruits.",why:"Carrot is a vegetable. The others are fruits."},
+{level:1,type:"OBSERVATION",icon:"🔺",q:"Which shape has 3 sides?",opts:["Circle","Square","Triangle","Rectangle"],a:2,h:"Think of a simple shape with three corners.",why:"A triangle has 3 sides and 3 corners."},
+{level:1,type:"LOGIC",icon:"🐟",q:"Fish live in water. Where do birds usually live?",opts:["In the sky","Under the ground","In a fridge","In a pond"],a:0,h:"Birds fly using their wings.",why:"Birds usually fly in the sky and build nests in trees or other safe places."},
+{level:1,type:"PATTERN",icon:"⭐",q:"What comes next? ⭐ 🌙 ⭐ 🌙 ⭐ …",opts:["🌙","☀️","⭐","🌧️"],a:0,h:"The two pictures take turns.",why:"The pattern alternates star, moon, star, moon, star, moon."},
+{level:1,type:"MATH",icon:"🍪",q:"You have 3 cookies and get 2 more. How many?",opts:["4","5","6","7"],a:1,h:"Count on two more from three.",why:"3 + 2 = 5 cookies."},
+{level:1,type:"ODD ONE OUT",icon:"🚗",q:"Which one is not a way to travel?",opts:["🚲 Bicycle","🚌 Bus","🍞 Bread","🚂 Train"],a:2,h:"Three can take you from one place to another.",why:"Bread is food, not a means of transport."},
+{level:1,type:"MEMORY",icon:"🎨",q:"Remember this order: red, blue, green. What is second?",opts:["Red","Blue","Green","Yellow"],a:1,h:"It is the colour between red and green.",why:"The second colour in the sequence is blue."},
+{level:2,type:"PATTERN",icon:"🔢",q:"What number comes next? 3, 6, 12, 24, …",opts:["30","36","48","54"],a:2,h:"Each number is multiplied by 2.",why:"3 × 2 = 6, 6 × 2 = 12, 12 × 2 = 24, then 48."},
+{level:2,type:"LOGIC",icon:"🐶",q:"Mia is taller than Ben. Ben is taller than Sam. Who is shortest?",opts:["Mia","Ben","Sam","Cannot tell"],a:2,h:"Put them in order from tallest to shortest.",why:"Mia is taller than Ben, and Ben is taller than Sam. Sam is shortest."},
+{level:2,type:"ODD ONE OUT",icon:"🧊",q:"Which does not belong?",opts:["Winter","Summer","Monday","Spring"],a:2,h:"Three are seasons.",why:"Monday is a day of the week. The others are seasons."},
+{level:2,type:"MATH",icon:"🧁",q:"Four friends each have 2 cupcakes. How many cupcakes altogether?",opts:["6","8","10","12"],a:1,h:"Add 2 four times, or multiply 4 by 2.",why:"4 × 2 = 8 cupcakes."},
+{level:2,type:"PATTERN",icon:"🔺",q:"What comes next? 🔺 🔺 ⚪ 🔺 🔺 ⚪ …",opts:["⚪","🔺","⬛","⭐"],a:1,h:"Look for a repeating group of three.",why:"The repeating group is triangle, triangle, circle. The next shape is a triangle."},
+{level:2,type:"WORD LOGIC",icon:"📚",q:"Book is to reading as fork is to …",opts:["Writing","Eating","Sleeping","Running"],a:1,h:"Think about what you do with a fork.",why:"You use a book for reading and a fork for eating."},
+{level:2,type:"OBSERVATION",icon:"🕒",q:"A clock shows 3:00. Where does the minute hand point?",opts:["At 3","At 6","At 9","At 12"],a:3,h:"At the start of an hour, the minute hand is at the top.",why:"At 3:00, the minute hand points to 12."},
+{level:2,type:"LOGIC",icon:"🌧️",q:"The ground is wet and the sky is cloudy. What may have happened?",opts:["It snowed indoors","It rained","The sun is a star","A tree moved"],a:1,h:"Think about the weather that makes roads wet.",why:"Rain is a likely reason for wet ground and cloudy skies."},
+{level:3,type:"PATTERN",icon:"🔢",q:"What number comes next? 1, 4, 9, 16, 25, …",opts:["30","32","36","49"],a:2,h:"These are square numbers: 1×1, 2×2, 3×3…",why:"The next square is 6 × 6 = 36."},
+{level:3,type:"LOGIC",icon:"🧩",q:"All roses are flowers. Some flowers fade quickly. Which statement must be true?",opts:["All roses fade quickly","All flowers are roses","Roses are flowers","No roses fade"],a:2,h:"Choose the statement repeated directly in the first sentence.",why:"The only guaranteed fact is that roses are flowers. We are not told how quickly roses fade."},
+{level:3,type:"MATH",icon:"🧮",q:"A number is doubled, then 6 is added. The result is 20. What was the number?",opts:["5","6","7","8"],a:2,h:"Work backwards: subtract 6, then divide by 2.",why:"20 − 6 = 14, and 14 ÷ 2 = 7."},
+{level:3,type:"WORD LOGIC",icon:"🧤",q:"Hand is to glove as foot is to …",opts:["Hat","Sock","Scarf","Shirt"],a:1,h:"What do you wear on your foot?",why:"A glove covers a hand; a sock covers a foot."},
+{level:3,type:"PATTERN",icon:"🔤",q:"What letter comes next? A, C, F, J, O, …",opts:["S","T","U","V"],a:2,h:"The gaps grow: +2, +3, +4, +5.",why:"The next gap is +6. O plus six letters is U."},
+{level:3,type:"LOGIC",icon:"🚪",q:"You pass the person in second place in a race. What place are you in now?",opts:["First","Second","Third","Fourth"],a:1,h:"You take the place of the person you passed.",why:"You are now in second place, not first."},
+{level:3,type:"MATH",icon:"⏰",q:"A train leaves at 14:35 and the trip takes 50 minutes. When does it arrive?",opts:["15:15","15:20","15:25","15:35"],a:2,h:"Add 25 minutes to reach 15:00, then add the remaining 25.",why:"14:35 + 50 minutes = 15:25."},
+{level:3,type:"OBSERVATION",icon:"📦",q:"A box has 6 faces. If you paint the outside, how many faces are painted?",opts:["4","5","6","8"],a:2,h:"Think about every outside side of the box.",why:"A cube-shaped box has 6 outside faces, so all 6 are painted."}
+];
+const $=id=>document.getElementById(id);let level=1,deck=[],pos=0,score=0,streak=0,answered=false,current=null;
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function start(){deck=shuffle(puzzles.filter(p=>p.level===level));pos=0;score=0;streak=0;$("score").textContent=score;$("streak").textContent=streak;load()}
+function load(){current=deck[pos%deck.length];answered=false;$("category").textContent=current.type;$("icon").textContent=current.icon;$("question").textContent=current.q;$("sub").textContent="Choose the best answer."; $("options").innerHTML="";current.opts.forEach((v,i)=>{const b=document.createElement("button");b.type="button";b.className="option";b.textContent=v;b.addEventListener("click",()=>answer(i));$("options").appendChild(b)});$("feedback").className="feedback";$("feedback").textContent="Take your time. There is no timer!";$("explanation").classList.add("hidden");$("hint").classList.remove("hidden");$("next").classList.add("hidden");$("progress").style.width=(pos+1)/deck.length*100+"%"}
+function answer(i){if(answered)return;answered=true;const buttons=[...$("options").children];buttons.forEach((b,n)=>{b.disabled=true;if(n===current.a)b.classList.add("correct");else if(n===i)b.classList.add("wrong")});if(i===current.a){score+=10;streak++;$("feedback").className="feedback good";$("feedback").textContent="Correct! Great thinking. 🎉"}else{streak=0;$("feedback").className="feedback try";$("feedback").textContent="Good try! Keep learning and try the next one."} $("score").textContent=score;$("streak").textContent=streak;$("explanation").textContent=current.why;$("explanation").classList.remove("hidden");$("hint").classList.add("hidden");$("next").classList.remove("hidden")}
+$("hint").addEventListener("click",()=>{$("feedback").textContent="Hint: "+current.h});
+$("next").addEventListener("click",()=>{pos++;if(pos>=deck.length){$("question").textContent="Round complete!";$("icon").textContent="🏆";$("category").textContent="WELL DONE";$("sub").textContent="You finished all "+deck.length+" challenges."; $("options").innerHTML="";$("feedback").className="feedback good";$("feedback").textContent="Your score: "+score+" out of "+deck.length*10+". Try another round or choose a new difficulty."; $("next").classList.add("hidden");$("hint").classList.add("hidden");$("progress").style.width="100%";return}load()});
+$("level").addEventListener("change",e=>{level=Number(e.target.value);start()});$("restart").addEventListener("click",start);start();
+</script></body></html>
