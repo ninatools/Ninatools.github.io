@@ -37,7 +37,7 @@
     .gauge-tick{stroke:#7081a8;stroke-width:2;opacity:.65}
     .gauge-tick.major{stroke:#dbe5ff;stroke-width:3;opacity:.95}
     .gauge-label{fill:#b8c5e2;font-size:13px;font-weight:650}
-    .needle{transform-box:view-box;stroke:#f2f7ff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(67,205,255,.75));transform-origin:50% 77.55%;transform:rotate(-90deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+    .needle{stroke:#f2f7ff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(67,205,255,.75));transition:x2 .35s ease,y2 .35s ease}
     .needle-hub{fill:#0c1530;stroke:#55d9e8;stroke-width:4}
     .gauge-readout{margin-top:-10px;position:relative}
     #currentValue{display:block;font-size:clamp(42px,7vw,65px);font-weight:900;line-height:1.05;letter-spacing:-2px;font-variant-numeric:tabular-nums;background:linear-gradient(100deg,#fff 10%,#a9dcff 60%,#70e8df);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -206,12 +206,42 @@ function format(value, digits = 1) {
   const number = asNumber(value);
   return number === null ? '—' : number.toFixed(digits);
 }
+function gaugePosition(value) {
+  const speed = Math.max(0, Math.min(1000, Number(value) || 0));
+  // Match the dial's printed tick positions rather than assuming a linear scale.
+  const ticks = [
+    { value: 0, angle: 180 },
+    { value: 50, angle: 195 },
+    { value: 100, angle: 225 },
+    { value: 250, angle: 270 },
+    { value: 500, angle: 315 },
+    { value: 750, angle: 345 },
+    { value: 1000, angle: 360 }
+  ];
+  let lower = ticks[0];
+  let upper = ticks[ticks.length - 1];
+  for (let i = 1; i < ticks.length; i++) {
+    if (speed <= ticks[i].value) {
+      lower = ticks[i - 1];
+      upper = ticks[i];
+      break;
+    }
+  }
+  const span = upper.value - lower.value || 1;
+  const fraction = (speed - lower.value) / span;
+  const angle = lower.angle + fraction * (upper.angle - lower.angle);
+  return { angle, progress: (angle - 180) / 180 };
+}
 function setGauge(value) {
-  const speed = Math.max(0, Math.min(1000, value || 0));
-  const progress = speed / 1000;
+  const position = gaugePosition(value);
+  const radians = position.angle * Math.PI / 180;
+  const radius = 128;
+  const tipX = 200 + Math.cos(radians) * radius;
+  const tipY = 190 + Math.sin(radians) * radius;
+  needle.setAttribute('x2', tipX.toFixed(2));
+  needle.setAttribute('y2', tipY.toFixed(2));
   gaugeArc.style.strokeDasharray = '100';
-  gaugeArc.style.strokeDashoffset = String(100 - progress * 100);
-  needle.style.transform = 'rotate(' + (-90 + progress * 180) + 'deg)';
+  gaugeArc.style.strokeDashoffset = String(100 - position.progress * 100);
 }
 function drawChart() {
   const rect = chart.getBoundingClientRect();
