@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6d5ce7">
+  <meta name="theme-color" content="#080b18">
   <meta name="description" content="Test your internet connection with NinaTools. Measure download speed, upload speed, ping and jitter for free using Cloudflare's global network.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://ninatools.github.io/internet-speed-test/">
@@ -15,48 +15,70 @@
   <title>Free Internet Speed Test – Download, Upload, Ping &amp; Jitter | NinaTools</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2973770254249032" crossorigin="anonymous"></script>
   <style>
-    :root{--purple:#6d5ce7;--purple-dark:#5847ce;--bg:#f7f8fc;--ink:#172033;--muted:#626e82;--line:#e3e6ef;--green:#168653;--red:#c0394b}
+    :root{color-scheme:dark;--bg:#070a15;--surface:#0d1224;--surface2:#111a31;--line:#202b48;--ink:#f4f6ff;--muted:#9ba8c4;--purple:#765cff;--blue:#397dff;--cyan:#26e0d0;--green:#48d69a;--red:#ff6b7b}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
-    header{background:#fff;border-bottom:1px solid var(--line);padding:16px 20px}
-    .nav{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{font-size:23px;font-weight:800;color:var(--purple);text-decoration:none}
-    nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--purple-dark);font-weight:650;text-decoration:none}
-    main{width:min(920px,100%);margin:34px auto;padding:0 18px 54px}
-    .hero{text-align:center;margin:0 auto 25px}.eyebrow{display:inline-block;padding:6px 13px;border-radius:999px;background:#eeecff;color:var(--purple-dark);font-size:13px;font-weight:800}
-    h1{font-size:clamp(30px,5vw,43px);line-height:1.2;letter-spacing:-.8px;margin:13px 0 10px}
-    .hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:17px}
-    .panel,.content{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 25px rgba(31,35,70,.045)}
-    .panel{padding:26px}
-    .meter-wrap{display:flex;justify-content:center;margin:4px 0 20px}
-    .meter{width:210px;height:210px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--purple) var(--progress,0deg),#eceaf8 0);transition:background .2s}
-    .meter:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#fff}
-    .meter-inner{position:relative;text-align:center;z-index:1}
-    #currentValue{display:block;font-size:43px;line-height:1.1;font-weight:850;letter-spacing:-1px;font-variant-numeric:tabular-nums}
-    #currentUnit{display:block;color:var(--muted);font-size:14px;font-weight:700;margin-top:5px}
-    #phase{display:block;color:var(--purple-dark);font-size:13px;font-weight:800;margin-top:9px}
-    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .metric{padding:16px 12px;border:1px solid var(--line);border-radius:14px;background:#fbfbff;min-width:0}
-    .metric-label{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;font-weight:700}
-    .metric-value{font-size:clamp(20px,3vw,27px);font-weight:850;line-height:1.3;margin-top:6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-    .metric-unit{font-size:12px;color:var(--muted);font-weight:650}
-    .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
-    button{min-height:48px;border:0;border-radius:11px;padding:12px 22px;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
-    button:disabled{opacity:.55;cursor:not-allowed}
-    .primary{background:var(--purple);color:#fff}.primary:hover:not(:disabled){background:var(--purple-dark)}
-    .secondary{background:#f0edff;color:var(--purple-dark)}
-    #status{min-height:25px;margin:14px 0 0;text-align:center;color:var(--muted);font-size:14px}
-    #status.success{color:var(--green)}#status.error{color:var(--red)}
-    .notice{margin:18px 0 0;padding:13px 15px;border-radius:12px;background:#f7f6ff;color:#55516f;font-size:13px}
-    .content{margin-top:20px;padding:24px}
-    h2{font-size:23px;line-height:1.3;margin:0 0 12px}h3{font-size:17px;margin:18px 0 5px}
-    .content p,.content li{color:var(--muted)}.content p:last-child{margin-bottom:0}
-    .content a{color:var(--purple-dark);font-weight:650}
-    footer{text-align:center;padding:24px 16px;color:var(--muted);font-size:14px}
-    footer a{color:var(--purple-dark);margin:0 7px;text-decoration:none}
-    button:focus-visible,a:focus-visible{outline:3px solid #b9afff;outline-offset:3px}
-    @media(max-width:680px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:20px 15px}.content{padding:20px 17px}.nav{align-items:flex-start;flex-direction:column}nav{gap:14px}main{margin-top:25px}}
-    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+    body{margin:0;background:radial-gradient(ellipse at 50% -18%,#1b2450 0%,#0b1021 42%,var(--bg) 78%);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;min-height:100vh}
+    header{background:rgba(7,10,21,.82);border-bottom:1px solid rgba(126,148,204,.16);padding:15px 20px;backdrop-filter:blur(14px)}
+    .nav{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{font-size:23px;font-weight:850;letter-spacing:-.5px;background:linear-gradient(100deg,#a18bff,#54d8e9);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+    nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#c3cbea;font-weight:650;text-decoration:none}nav a:hover{color:#fff}
+    main{width:min(980px,100%);margin:38px auto;padding:0 18px 56px}
+    .hero{text-align:center;margin:0 auto 26px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid rgba(118,92,255,.35);border-radius:999px;background:rgba(118,92,255,.12);color:#c5baff;font-size:12px;font-weight:850;letter-spacing:1.3px}
+    .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+    h1{font-size:clamp(32px,5vw,48px);line-height:1.15;letter-spacing:-1.3px;margin:14px 0 9px}
+    .hero p{max-width:700px;margin:0 auto;color:var(--muted);font-size:16px}
+    .test-panel{position:relative;overflow:hidden;padding:clamp(18px,4vw,34px);border:1px solid rgba(117,143,207,.24);border-radius:26px;background:linear-gradient(145deg,rgba(17,26,51,.97),rgba(8,13,28,.98));box-shadow:0 24px 70px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.04)}
+    .test-panel:before{content:"";position:absolute;width:380px;height:250px;top:-180px;left:50%;transform:translateX(-50%);background:rgba(94,94,255,.22);filter:blur(85px);pointer-events:none}
+    .gauge-layout{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(270px,.95fr);align-items:center;gap:12px}
+    .gauge-side{min-width:0;text-align:center}
+    .gauge{display:block;width:min(100%,440px);height:auto;margin:0 auto;overflow:visible}
+    .gauge-track{fill:none;stroke:#1b2947;stroke-width:17;stroke-linecap:round}
+    .gauge-arc{fill:none;stroke:url(#gaugeGradient);stroke-width:17;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 7px rgba(60,202,255,.35));transition:stroke-dashoffset .35s ease}
+    .gauge-tick{stroke:#7081a8;stroke-width:2;opacity:.65}
+    .gauge-tick.major{stroke:#dbe5ff;stroke-width:3;opacity:.95}
+    .gauge-label{fill:#b8c5e2;font-size:13px;font-weight:650}
+    .needle{stroke:#f2f7ff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(67,205,255,.75));transform-origin:200px 190px;transform:rotate(-130deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+    .needle-hub{fill:#0c1530;stroke:#55d9e8;stroke-width:4}
+    .gauge-readout{margin-top:-10px;position:relative}
+    #currentValue{display:block;font-size:clamp(42px,7vw,65px);font-weight:900;line-height:1.05;letter-spacing:-2px;font-variant-numeric:tabular-nums;background:linear-gradient(100deg,#fff 10%,#a9dcff 60%,#70e8df);-webkit-background-clip:text;background-clip:text;color:transparent}
+    #currentUnit{display:block;margin-top:5px;color:#aab8d5;font-size:17px;font-weight:700}
+    #phase{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:999px;background:rgba(118,92,255,.16);color:#c4b8ff;font-size:12px;font-weight:850;letter-spacing:1.2px}
+    .right-side{min-width:0}
+    .speed-caption{font-size:13px;color:#91a1c3;font-weight:750;letter-spacing:1.1px;text-transform:uppercase;margin:0 0 12px}
+    .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .metric{min-width:0;padding:17px 15px;border:1px solid rgba(132,154,207,.2);border-radius:17px;background:linear-gradient(145deg,rgba(24,36,67,.88),rgba(13,20,39,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+    .metric-label{display:flex;align-items:center;gap:8px;color:#aab8d2;font-size:13px;font-weight:750}
+    .metric-icon{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:8px;background:rgba(118,92,255,.15);color:#a998ff;font-size:15px}
+    .metric:nth-child(2) .metric-icon{background:rgba(38,224,208,.12);color:var(--cyan)}
+    .metric:nth-child(3) .metric-icon{background:rgba(57,125,255,.15);color:#79aaff}
+    .metric:nth-child(4) .metric-icon{background:rgba(255,174,88,.12);color:#ffbd75}
+    .metric-value{font-size:clamp(23px,3vw,31px);font-weight:850;line-height:1.25;margin-top:9px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:#f5f7ff}
+    .metric-unit{font-size:12px;color:#8e9dbb;font-weight:650}
+    .chart-card{position:relative;margin-top:22px;padding:14px 16px 9px;border:1px solid rgba(132,154,207,.17);border-radius:16px;background:rgba(5,10,24,.55)}
+    .chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#9eacc9;font-size:12px;font-weight:750}
+    .chart-legend{display:flex;gap:15px}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#6c7dff}.legend-dot.upload{background:#26e0d0}
+    #speedChart{display:block;width:100%;height:100px}
+    .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:23px}
+    button{min-height:49px;border:1px solid transparent;border-radius:12px;padding:12px 24px;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation;transition:transform .15s,filter .15s,background .15s}
+    button:active:not(:disabled){transform:translateY(1px)}
+    button:disabled{opacity:.42;cursor:not-allowed}
+    .primary{color:#fff;background:linear-gradient(105deg,#6954ec,#367eea);box-shadow:0 8px 24px rgba(91,91,235,.27)}.primary:hover:not(:disabled){filter:brightness(1.12)}
+    .secondary{color:#d4dafa;background:#1a2542;border-color:#2b3a60}.secondary:hover:not(:disabled){background:#233253}
+    .copy{color:#c9c0ff;background:rgba(118,92,255,.15);border-color:rgba(118,92,255,.22)}
+    #status{min-height:25px;margin:14px 0 0;text-align:center;color:#a4b1cc;font-size:14px}
+    #status.success{color:#68e0ae}#status.error{color:#ff8793}
+    .notice{position:relative;margin:18px 0 0;padding:13px 15px;border:1px solid rgba(132,154,207,.13);border-radius:12px;background:rgba(8,13,28,.58);color:#98a7c4;font-size:12px}
+    .notice strong{color:#d4def5}
+    .content{margin-top:20px;padding:25px 26px;border:1px solid rgba(117,143,207,.18);border-radius:20px;background:#0d1325}
+    h2{font-size:22px;line-height:1.3;margin:0 0 12px;color:#f0f3ff}h3{font-size:16px;margin:18px 0 5px;color:#dfe6fb}
+    .content p,.content li{color:#a3afc9}.content p:last-child{margin-bottom:0}
+    .content a{color:#a99aff;font-weight:650}
+    footer{text-align:center;padding:24px 16px;color:#8290ad;font-size:14px}
+    footer a{color:#a99aff;margin:0 7px;text-decoration:none}
+    button:focus-visible,a:focus-visible{outline:3px solid #8e80ff;outline-offset:3px}
+    @media(max-width:720px){main{margin-top:26px}.gauge-layout{grid-template-columns:1fr;gap:4px}.gauge{width:min(100%,390px)}.gauge-side{max-width:440px;margin:auto}.right-side{width:100%;max-width:600px;margin:0 auto}.speed-caption{text-align:center;margin-top:2px}.metric{padding:15px 13px}.chart-card{margin-top:17px}}
+    @media(max-width:480px){header{padding:13px 16px}.nav{align-items:center}nav{gap:13px}nav a{font-size:13px}.brand{font-size:21px}main{padding:0 12px 40px}.hero p{font-size:14px}.test-panel{padding:16px 12px;border-radius:21px}.gauge{width:min(100%,340px)}.gauge-readout{margin-top:-8px}#currentValue{font-size:53px}.metrics{gap:9px}.metric{padding:13px 11px;border-radius:14px}.metric-label{font-size:12px}.metric-value{font-size:25px}.actions{gap:9px}.actions button{flex:1 1 125px;padding:11px 14px}.content{padding:20px 17px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
   </style>
 </head>
 <body>
@@ -68,36 +90,58 @@
   <section class="hero">
     <span class="eyebrow">FREE INTERNET TOOL</span>
     <h1>Internet Speed Test</h1>
-    <p>Check how fast your internet connection is. Measure download speed, upload speed, ping and jitter in one simple test.</p>
+    <p>Check your connection with a live speedometer. Measure download, upload, ping and jitter in one simple test.</p>
   </section>
 
-  <section class="panel" aria-label="Internet speed test">
-    <div class="meter-wrap">
-      <div class="meter" id="meter" role="img" aria-label="Speed test progress">
-        <div class="meter-inner">
+  <section class="test-panel" aria-label="Internet speed test">
+    <div class="gauge-layout">
+      <div class="gauge-side">
+        <svg class="gauge" viewBox="0 0 400 245" role="img" aria-labelledby="gaugeTitle gaugeDesc">
+          <title id="gaugeTitle">Internet speedometer</title>
+          <desc id="gaugeDesc">A live speedometer showing the measured download speed in megabits per second.</desc>
+          <defs>
+            <linearGradient id="gaugeGradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#765cff"/><stop offset="52%" stop-color="#397dff"/><stop offset="100%" stop-color="#26e0d0"/></linearGradient>
+          </defs>
+          <path class="gauge-track" d="M 54 190 A 146 146 0 0 1 346 190"/>
+          <path class="gauge-arc" id="gaugeArc" pathLength="100" d="M 54 190 A 146 146 0 0 1 346 190"/>
+          <g id="gaugeTicks"></g>
+          <text class="gauge-label" x="48" y="215">0</text>
+          <text class="gauge-label" x="30" y="157">50</text>
+          <text class="gauge-label" x="75" y="85">100</text>
+          <text class="gauge-label" x="185" y="35" text-anchor="middle">250</text>
+          <text class="gauge-label" x="304" y="85" text-anchor="middle">500</text>
+          <text class="gauge-label" x="350" y="157" text-anchor="middle">750+</text>
+          <line class="needle" id="needle" x1="200" y1="190" x2="200" y2="62"/>
+          <circle class="needle-hub" cx="200" cy="190" r="10"/>
+        </svg>
+        <div class="gauge-readout">
           <span id="currentValue">—</span>
           <span id="currentUnit">Mbps</span>
           <span id="phase">READY TO TEST</span>
         </div>
       </div>
+      <div class="right-side">
+        <p class="speed-caption">Your connection results</p>
+        <div class="metrics" aria-live="polite">
+          <div class="metric"><div class="metric-label"><span class="metric-icon">↓</span> Download</div><div class="metric-value" id="downloadValue">—</div><div class="metric-unit">Mbps</div></div>
+          <div class="metric"><div class="metric-label"><span class="metric-icon">↑</span> Upload</div><div class="metric-value" id="uploadValue">—</div><div class="metric-unit">Mbps</div></div>
+          <div class="metric"><div class="metric-label"><span class="metric-icon">◷</span> Ping</div><div class="metric-value" id="pingValue">—</div><div class="metric-unit">ms</div></div>
+          <div class="metric"><div class="metric-label"><span class="metric-icon">⌁</span> Jitter</div><div class="metric-value" id="jitterValue">—</div><div class="metric-unit">ms</div></div>
+        </div>
+      </div>
     </div>
 
-    <div class="metrics" aria-live="polite">
-      <div class="metric"><div class="metric-label">↓ Download</div><div class="metric-value" id="downloadValue">—</div><div class="metric-unit">Mbps</div></div>
-      <div class="metric"><div class="metric-label">↑ Upload</div><div class="metric-value" id="uploadValue">—</div><div class="metric-unit">Mbps</div></div>
-      <div class="metric"><div class="metric-label">◷ Ping</div><div class="metric-value" id="pingValue">—</div><div class="metric-unit">ms</div></div>
-      <div class="metric"><div class="metric-label">⌁ Jitter</div><div class="metric-value" id="jitterValue">—</div><div class="metric-unit">ms</div></div>
+    <div class="chart-card">
+      <div class="chart-head"><span>LIVE SPEED GRAPH</span><span class="chart-legend"><span><i class="legend-dot"></i>Download</span><span><i class="legend-dot upload"></i>Upload</span></span></div>
+      <canvas id="speedChart" height="100" aria-label="Graph of measured download and upload speed during the test"></canvas>
     </div>
-
     <div class="actions">
       <button class="primary" id="startButton" type="button">Start Test</button>
       <button class="secondary" id="stopButton" type="button" disabled>Stop Test</button>
-      <button class="secondary" id="copyButton" type="button" disabled>Copy Results</button>
+      <button class="copy" id="copyButton" type="button" disabled>Copy Results</button>
     </div>
     <p id="status" role="status" aria-live="polite">Ready. Close other downloads for a more consistent result.</p>
-    <div class="notice">
-      <strong>Data use:</strong> A test transfers data to Cloudflare's network. The amount varies with your connection and test progress. Cloudflare says completed measurement results are collected to calculate aggregated internet-quality insights. Do not run repeated tests on a limited mobile-data plan.
-    </div>
+    <div class="notice"><strong>Data use:</strong> A test transfers data to Cloudflare's network. The amount varies with your connection and test progress. Cloudflare says completed measurement results are collected to calculate aggregated internet-quality insights. Avoid repeated tests on a limited mobile-data plan.</div>
   </section>
 
   <section class="content">
@@ -133,7 +177,10 @@ const copyButton = document.getElementById('copyButton');
 const statusEl = document.getElementById('status');
 const phaseEl = document.getElementById('phase');
 const currentValueEl = document.getElementById('currentValue');
-const meter = document.getElementById('meter');
+const gaugeArc = document.getElementById('gaugeArc');
+const needle = document.getElementById('needle');
+const chart = document.getElementById('speedChart');
+const chartCtx = chart.getContext('2d');
 const fields = {
   download: document.getElementById('downloadValue'),
   upload: document.getElementById('uploadValue'),
@@ -143,6 +190,10 @@ const fields = {
 let engine = null;
 let finalText = '';
 let currentPhase = 'Ready';
+let downloadHistory = [];
+let uploadHistory = [];
+let testStartedAt = null;
+const MAX_HISTORY = 34;
 
 function setStatus(message, type = '') {
   statusEl.textContent = message;
@@ -154,6 +205,70 @@ function asNumber(value) {
 function format(value, digits = 1) {
   const number = asNumber(value);
   return number === null ? '—' : number.toFixed(digits);
+}
+function setGauge(value) {
+  const speed = Math.max(0, Math.min(1000, value || 0));
+  const progress = speed / 1000;
+  gaugeArc.style.strokeDasharray = '100';
+  gaugeArc.style.strokeDashoffset = String(100 - progress * 100);
+  needle.style.transform = 'rotate(' + (-130 + progress * 260) + 'deg)';
+}
+function drawChart() {
+  const rect = chart.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const width = Math.max(1, rect.width);
+  const height = 100;
+  chart.width = Math.round(width * dpr);
+  chart.height = Math.round(height * dpr);
+  chartCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  chartCtx.clearRect(0, 0, width, height);
+  chartCtx.strokeStyle = 'rgba(137,157,202,.13)';
+  chartCtx.lineWidth = 1;
+  for (let y = 18; y < height; y += 25) {
+    chartCtx.beginPath(); chartCtx.moveTo(0, y); chartCtx.lineTo(width, y); chartCtx.stroke();
+  }
+  const maxValue = Math.max(100, ...downloadHistory, ...uploadHistory) * 1.12;
+  function plot(values, color, fill) {
+    if (!values.length) return;
+    const points = values.map((v, i) => ({
+      x: values.length === 1 ? width : (i / (MAX_HISTORY - 1)) * width,
+      y: height - 8 - (Math.min(v, maxValue) / maxValue) * (height - 20)
+    }));
+    if (points.length === 1) points.push({x:width,y:points[0].y});
+    chartCtx.beginPath();
+    points.forEach((p,i) => i ? chartCtx.lineTo(p.x,p.y) : chartCtx.moveTo(p.x,p.y));
+    chartCtx.lineTo(points[points.length-1].x,height);
+    chartCtx.lineTo(points[0].x,height);
+    chartCtx.closePath();
+    const gradient = chartCtx.createLinearGradient(0,0,0,height);
+    gradient.addColorStop(0,fill);
+    gradient.addColorStop(1,'rgba(0,0,0,0)');
+    chartCtx.fillStyle = gradient;
+    chartCtx.fill();
+    chartCtx.beginPath();
+    points.forEach((p,i) => i ? chartCtx.lineTo(p.x,p.y) : chartCtx.moveTo(p.x,p.y));
+    chartCtx.strokeStyle = color;
+    chartCtx.lineWidth = 2.4;
+    chartCtx.lineJoin = 'round';
+    chartCtx.lineCap = 'round';
+    chartCtx.shadowColor = color;
+    chartCtx.shadowBlur = 7;
+    chartCtx.stroke();
+    chartCtx.shadowBlur = 0;
+  }
+  plot(downloadHistory,'#7185ff','rgba(105,120,255,.22)');
+  plot(uploadHistory,'#26e0d0','rgba(38,224,208,.16)');
+}
+function addHistory(download, upload) {
+  if (download !== null && currentPhase === 'Download') {
+    downloadHistory.push(download / 1e6);
+    if (downloadHistory.length > MAX_HISTORY) downloadHistory.shift();
+  }
+  if (upload !== null && currentPhase === 'Upload') {
+    uploadHistory.push(upload / 1e6);
+    if (uploadHistory.length > MAX_HISTORY) uploadHistory.shift();
+  }
+  drawChart();
 }
 function readResults(results) {
   if (!results) return;
@@ -168,6 +283,7 @@ function readResults(results) {
     if (jitter !== null) fields.jitter.textContent = format(jitter, 1);
     if (currentPhase === 'Download' && down !== null) currentValueEl.textContent = format(down / 1e6);
     if (currentPhase === 'Upload' && up !== null) currentValueEl.textContent = format(up / 1e6);
+    addHistory(down, up);
   } catch (error) {
     console.warn('Could not read a partial speed-test result.', error);
   }
@@ -175,16 +291,19 @@ function readResults(results) {
 function resetResults() {
   Object.values(fields).forEach(field => field.textContent = '—');
   currentValueEl.textContent = '—';
-  meter.style.setProperty('--progress', '0deg');
+  setGauge(0);
   finalText = '';
+  downloadHistory = [];
+  uploadHistory = [];
   copyButton.disabled = true;
+  drawChart();
 }
 function finish(results) {
   readResults(results);
   currentPhase = 'Complete';
   phaseEl.textContent = 'COMPLETE';
   currentValueEl.textContent = fields.download.textContent === '—' ? '✓' : fields.download.textContent;
-  meter.style.setProperty('--progress', '360deg');
+  setGauge(Number(fields.download.textContent) || 0);
   startButton.disabled = false;
   stopButton.disabled = true;
   const lines = [
@@ -207,6 +326,7 @@ async function startTest() {
   currentValueEl.textContent = '…';
   startButton.disabled = true;
   stopButton.disabled = false;
+  testStartedAt = Date.now();
   setStatus('Connecting to Cloudflare and measuring your connection…');
   try {
     const { default: SpeedTest } = await import('https://cdn.jsdelivr.net/npm/@cloudflare/speedtest@1.17.0/dist/speedtest.js');
@@ -277,6 +397,12 @@ copyButton.addEventListener('click', async () => {
     setStatus('Clipboard access is unavailable in this browser. You can select and copy the results manually.', 'error');
   }
 });
+if ('ResizeObserver' in window) {
+  new ResizeObserver(drawChart).observe(chart);
+} else {
+  window.addEventListener('resize', drawChart);
+}
+drawChart();
 </script>
 
 <!-- Cloudflare Web Analytics -->
