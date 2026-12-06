@@ -76,4 +76,5 @@ optionsForQuestion.forEach(item=>{const b=document.createElement('button');b.typ
 $('listen').addEventListener('click',()=>current&&speak(current.word));$('next').addEventListener('click',()=>{if(answered)newQuestion();});$('restart').addEventListener('click',()=>{score=0;streak=0;question=0;$('score').textContent='⭐ Score: 0';$('streak').textContent='🔥 Streak: 0';makePool();newQuestion();});$('category').addEventListener('change',()=>{$('restart').click();});
 makePool();newQuestion();
 })();
-</script></body></html>
+</script><script src="/ninalearn/assets/language-system.js" defer></script>
+</body></html>
