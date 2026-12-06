@@ -1,17 +1,23 @@
 # NinaLearn AI Vocabulary Images
 
-This folder is the central home for the standardized AI vocabulary illustrations used across NinaLearn.
+Central library of AI-generated illustrations for NinaLearn.
 
 ## Image standard
-- Individual image per vocabulary word
+- One image per vocabulary item
 - 512 × 512 pixels
-- Friendly polished 3D illustration style
+- Consistent friendly 3D educational illustration style
 - Soft pale-lavender background
-- No text embedded in the image
+- No text embedded in images
 
-## Sets
-- `animals/` — 16 images (ZIP supplied separately in the ChatGPT conversation)
-- `home-school-mixed/` — 16 images (ZIP supplied separately)
-- `food/` — 16 images (ZIP supplied separately)
+## Organized categories
+- `animals/` — 16 images
+- `sea-life/` — 2 images
+- `food/` — 19 images
+- `colors-nature/` — 16 images
+- `places-transport/` — 16 images
+- `people-clothes/` — 21 images
+- `home-school/` — 9 images
 
-The 48 sample images are prepared locally. They have not yet been uploaded to this repository or connected to the learning games. Add each extracted image set to its matching folder before wiring image paths into the games.
+Total currently organized: 99 JPG files.
+
+These files are stored in the repository but have not yet been connected to the learning games. Image-to-word matching and visual quality must be reviewed before integration.
