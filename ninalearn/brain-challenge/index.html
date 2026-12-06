@@ -81,4 +81,5 @@ function answer(i){if(answered)return;answered=true;const buttons=[...$("options
 $("hint").addEventListener("click",()=>{$("feedback").textContent="Hint: "+current.h});
 $("next").addEventListener("click",()=>{pos++;if(pos>=deck.length){$("question").textContent="Round complete!";$("icon").textContent="🏆";$("category").textContent="WELL DONE";$("sub").textContent="You finished all "+deck.length+" challenges."; $("options").innerHTML="";$("feedback").className="feedback good";$("feedback").textContent="Your score: "+score+" out of "+deck.length*10+". Try another round or choose a new difficulty."; $("next").classList.add("hidden");$("hint").classList.add("hidden");$("progress").style.width="100%";return}load()});
 $("level").addEventListener("change",e=>{level=Number(e.target.value);start()});$("restart").addEventListener("click",start);start();
-</script></body></html>
+</script><script src="/ninalearn/assets/language-system.js" defer></script>
+</body></html>
