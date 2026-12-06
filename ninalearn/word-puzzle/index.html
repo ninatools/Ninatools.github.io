@@ -52,4 +52,5 @@ function checkAnswer(){if(locked||picked.length!==normalize(current).length)retu
 function hint(){if(locked||hintUsed)return;hintUsed=true;const first=normalize(current)[0];const idx=tiles.findIndex((t,i)=>t.letter===first&&!picked.includes(i));if(idx!==-1)pick(idx);$("feedback").textContent="Hint: the word starts with "+first.toUpperCase();$("feedback").className="feedback";render()}
 $("listen").addEventListener("click",speak);$("check").addEventListener("click",checkAnswer);$("clear").addEventListener("click",clearAnswer);$("hint").addEventListener("click",hint);$("next").addEventListener("click",newRound);$("category").addEventListener("change",()=>{score=0;streak=0;round=0;newRound()});$("level").addEventListener("change",()=>{score=0;streak=0;round=0;newRound()});
 newRound();
-</script></body></html>
+</script><script src="/ninalearn/assets/language-system.js" defer></script>
+</body></html>
