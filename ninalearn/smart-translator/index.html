@@ -77,4 +77,5 @@ $("speakInput").addEventListener("click",()=>speak(input.value,source.value));$(
 document.querySelectorAll(".example").forEach(button=>button.addEventListener("click",()=>{source.value="en";target.value="th";input.value=button.dataset.text;updateLabels();setResult("");setStatus("Example loaded. Tap Translate.");}));
 updateLabels();
 </script>
+<script src="/ninalearn/assets/language-system.js" defer></script>
 </body></html>
