@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5ff"><meta name="robots" content="index, follow">
+<meta name="description" content="Free English–Thai and Thai–English translator for learners. Translate short text, copy results and hear pronunciation with NinaLearn.">
+<link rel="canonical" href="https://ninatools.github.io/ninalearn/smart-translator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Smart Translator – NinaLearn"><meta property="og:description" content="A simple free English–Thai translator for everyday learning.">
+<title>Smart Translator – Free English–Thai Translation | NinaLearn</title>
+<style>
+:root{--purple:#6d5ce7;--deep:#5141c7;--ink:#25233a;--muted:#6d6b7d;--line:#e8e5f4;--green:#168653;--red:#bd4653}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(180deg,#f3f0ff 0,#f8f9fd 380px);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+header{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 980px)/2));gap:15px}.brand{font-size:21px;font-weight:900;color:var(--deep);text-decoration:none}.back{color:var(--deep);font-weight:750;text-decoration:none}
+main{max-width:900px;margin:0 auto;padding:28px 18px 55px}.intro{text-align:center;margin:8px 0 23px}.eyebrow{font-size:12px;letter-spacing:1.5px;font-weight:850;color:var(--deep)}h1{font-size:clamp(29px,5vw,40px);line-height:1.15;margin:7px 0}.intro p{margin:0;color:var(--muted)}
+.translator{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,25px);box-shadow:0 12px 35px #2620590f}
+.language-row{display:grid;grid-template-columns:1fr 54px 1fr;gap:10px;align-items:center;margin-bottom:15px}.language-row label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin:0 0 5px}.language-row select{width:100%;border:1px solid #ded9f2;border-radius:12px;padding:12px;background:#fff;color:var(--ink);font:700 15px system-ui}.swap{height:44px;width:44px;border:0;border-radius:14px;background:#eeeaff;color:var(--deep);font-size:23px;cursor:pointer;margin-top:18px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:#fcfbff;min-width:0}.panel-head{padding:10px 13px;background:#f5f2ff;color:var(--deep);font-size:13px;font-weight:850;display:flex;justify-content:space-between;align-items:center;gap:8px}.panel textarea{display:block;width:100%;min-height:190px;resize:vertical;border:0;outline:0;background:transparent;padding:15px;color:var(--ink);font:16px/1.6 system-ui}.panel textarea::placeholder{color:#aaa5bd}.panel textarea[readonly]{color:#39354e}.panel-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 11px;border-top:1px solid #eeebf7;color:var(--muted);font-size:12px}.mini{border:0;background:transparent;color:var(--deep);font:750 12px system-ui;padding:7px 8px;cursor:pointer;border-radius:8px}.mini:disabled{opacity:.35;cursor:not-allowed}
+.actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:17px 0 9px}.btn{border:0;border-radius:13px;min-height:47px;padding:12px 20px;font:800 15px system-ui;cursor:pointer}.primary{background:var(--purple);color:white;min-width:190px}.secondary{background:#eeeaff;color:var(--deep)}.btn:disabled{opacity:.55;cursor:wait}.status{text-align:center;min-height:25px;margin:8px 0 0;font-size:13px;color:var(--muted)}.status.error{color:var(--red);font-weight:750}.status.good{color:var(--green);font-weight:750}
+.note{margin:16px 0 0;padding:13px 15px;border-radius:14px;background:#f8f7ff;color:#68647b;font-size:12px;line-height:1.55}.note strong{color:#49445e}.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.example{border:1px solid #e4dff5;background:#fff;border-radius:20px;padding:8px 12px;color:var(--deep);font:700 12px system-ui;cursor:pointer}
+footer{text-align:center;padding:18px;color:#777487;font:13px system-ui}footer a{color:var(--deep);margin:0 7px}
+@media(max-width:680px){header{height:58px}.brand{font-size:19px}main{padding:20px 12px 40px}.panels{grid-template-columns:1fr}.panel textarea{min-height:130px}.translator{border-radius:19px}.language-row{grid-template-columns:1fr 42px 1fr;gap:7px}.language-row select{font-size:13px;padding:11px 8px}.swap{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/ninalearn/">NinaLearn</a><a class="back" href="/ninalearn/">← All learning games</a></header>
+<main>
+<section class="intro"><span class="eyebrow">LANGUAGE LEARNING · ENGLISH ↔ THAI</span><h1>Smart Translator 🌍</h1><p>Translate short messages and learn how to say them.</p></section>
+<section class="translator" aria-label="English Thai translator">
+<div class="language-row">
+<div><label for="sourceLang">FROM</label><select id="sourceLang"><option value="en">English</option><option value="th">Thai</option></select></div>
+<button class="swap" id="swap" type="button" aria-label="Swap languages" title="Swap languages">⇄</button>
+<div><label for="targetLang">TO</label><select id="targetLang"><option value="th">Thai</option><option value="en">English</option></select></div>
+</div>
+<div class="panels">
+<div class="panel"><div class="panel-head"><span id="sourceLabel">English</span><button class="mini" id="speakInput" type="button">🔊 Listen</button></div><textarea id="sourceText" maxlength="450" placeholder="Type or paste text here…" aria-label="Text to translate"></textarea><div class="panel-foot"><span id="count">0 / 450 characters</span><button class="mini" id="clear" type="button">Clear</button></div></div>
+<div class="panel"><div class="panel-head"><span id="targetLabel">Thai translation</span><button class="mini" id="speakOutput" type="button" disabled>🔊 Listen</button></div><textarea id="resultText" placeholder="Your translation will appear here…" readonly aria-label="Translated text"></textarea><div class="panel-foot"><span id="resultInfo">Translation result</span><button class="mini" id="copy" type="button" disabled>Copy</button></div></div>
+</div>
+<div class="actions"><button class="btn primary" id="translate" type="button">Translate ✨</button><button class="btn secondary" id="copyAll" type="button" disabled>Copy translation</button></div>
+<p class="status" id="status" role="status" aria-live="polite">Enter a short sentence, then tap Translate.</p>
+<div class="examples"><button class="example" data-text="Good morning!">Good morning</button><button class="example" data-text="Thank you for your help.">Thank you</button><button class="example" data-text="Where is the nearest bus stop?">Ask for directions</button></div>
+<div class="note"><strong>Free service and privacy:</strong> This tool uses MyMemory's translation service. Anonymous use is limited to 5,000 characters per day, and each request must be short (up to 500 bytes). Your text is sent to the translation provider to produce the result, so do not enter passwords, financial details or other sensitive information. Translation quality may vary. <a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener">View usage limits</a>.</div>
+</section>
+</main>
+<footer>© 2026 NinaTools · NinaLearn<br><a href="/">Home</a><a href="/tools/">All Tools</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const source=$("sourceLang"),target=$("targetLang"),input=$("sourceText"),output=$("resultText"),translateBtn=$("translate");
+const labels={en:"English",th:"Thai"};
+function setStatus(message,type=""){const el=$("status");el.textContent=message;el.className="status"+(type?" "+type:"")}
+function updateLabels(){const s=labels[source.value],t=labels[target.value];$("sourceLabel").textContent=s;$("targetLabel").textContent=t+" translation";input.lang=source.value==="th"?"th":"en";output.lang=target.value==="th"?"th":"en";$("count").textContent=Array.from(input.value).length+" / 450 characters"}
+function updateCount(){const n=Array.from(input.value).length;$("count").textContent=n+" / 450 characters"}
+function speak(text,lang){if(!text.trim())return;if(!("speechSynthesis"in window)){setStatus("Speech playback is not available on this device.","error");return}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=lang==="th"?"th-TH":"en-US";utterance.rate=.9;speechSynthesis.speak(utterance)}
+function setResult(text){output.value=text;$("copy").disabled=!text;$("copyAll").disabled=!text;$("speakOutput").disabled=!text;$("resultInfo").textContent=text?"Ready to copy or listen":"Translation result"}
+async function doTranslate(){const text=input.value.trim();if(!text){setStatus("Please enter some text to translate.","error");input.focus();return}const bytes=new TextEncoder().encode(text).length;if(bytes>450){setStatus("This text is too long for one free request. Please shorten it to 450 bytes or less.","error");return}
+translateBtn.disabled=true;translateBtn.textContent="Translating…";setResult("");setStatus("Translating your text…");
+try{const params=new URLSearchParams({q:text,langpair:source.value+"|"+target.value,mt:"1"});const response=await fetch("https://api.mymemory.translated.net/get?"+params.toString(),{headers:{Accept:"application/json"}});
+if(!response.ok)throw new Error("The translation service returned an error ("+response.status+").");const data=await response.json();
+if(data.quotaFinished||data.responseStatus===429)throw new Error("The free daily translation limit has been reached. Please try again tomorrow.");
+if(data.responseStatus!==200||!data.responseData||!data.responseData.translatedText)throw new Error(data.responseDetails||"The translation service could not translate this text. Please try again.");
+const translated=data.responseData.translatedText;if(!translated.trim())throw new Error("No translation was returned. Please try a shorter sentence.");
+setResult(translated);setStatus("Translation complete. Please check the wording, as automatic translations may not be perfect.","good");
+}catch(error){setStatus(error.message||"Unable to translate right now. Please try again later.","error")}
+finally{translateBtn.disabled=false;translateBtn.textContent="Translate ✨"}}
+function copyResult(){if(!output.value)return;const value=output.value;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>setStatus("Translation copied.","good")).catch(()=>fallbackCopy(value))}else fallbackCopy(value)}
+function fallbackCopy(value){output.focus();output.select();try{document.execCommand("copy");setStatus("Translation copied.","good")}catch(e){setStatus("Copy is not available. Please select and copy the text manually.","error")}}
+$("swap").addEventListener("click",()=>{const old=source.value;source.value=target.value;target.value=old;const a=input.value;input.value=output.value;setResult(a);updateLabels();setStatus("Languages swapped. Tap Translate to translate the text again.")});
+source.addEventListener("change",()=>{if(source.value===target.value)target.value=source.value==="en"?"th":"en";updateLabels();setResult("");});
+target.addEventListener("change",()=>{if(target.value===source.value)source.value=target.value==="en"?"th":"en";updateLabels();setResult("");});
+input.addEventListener("input",()=>{updateCount();setResult("");});
+translateBtn.addEventListener("click",doTranslate);
+$("clear").addEventListener("click",()=>{input.value="";setResult("");updateCount();setStatus("Text cleared.");input.focus()});
+$("copy").addEventListener("click",copyResult);$("copyAll").addEventListener("click",copyResult);
+$("speakInput").addEventListener("click",()=>speak(input.value,source.value));$("speakOutput").addEventListener("click",()=>speak(output.value,target.value));
+document.querySelectorAll(".example").forEach(button=>button.addEventListener("click",()=>{source.value="en";target.value="th";input.value=button.dataset.text;updateLabels();setResult("");setStatus("Example loaded. Tap Translate.");}));
+updateLabels();
+</script>
+</body></html>
