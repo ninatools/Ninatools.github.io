@@ -25,12 +25,12 @@ footer{text-align:center;padding:18px;color:#777487;font:13px system-ui}footer a
 <body>
 <header><a class="brand" href="/ninalearn/">NinaLearn</a><a class="back" href="/ninalearn/">← All learning games</a></header>
 <main>
-<section class="intro"><span class="eyebrow">LANGUAGE LEARNING · ENGLISH ↔ THAI</span><h1>Smart Translator 🌍</h1><p>Translate short messages and learn how to say them.</p></section>
+<section class="intro"><span class="eyebrow">LANGUAGE LEARNING · ENGLISH ↔ THAI</span><h1>Smart Translator 🌍</h1><p>Translate between 14 languages and learn how to say them.</p></section>
 <section class="translator" aria-label="English Thai translator">
 <div class="language-row">
-<div><label for="sourceLang">FROM</label><select id="sourceLang"><option value="en">English</option><option value="th">Thai</option></select></div>
+<div><label for="sourceLang">FROM</label><select id="sourceLang"><option value="en">English</option><option value="th">Thai</option><option value="pt-PT">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="zh-CN">中文（简体）</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="ar">العربية</option><option value="ru">Русский</option></select></div>
 <button class="swap" id="swap" type="button" aria-label="Swap languages" title="Swap languages">⇄</button>
-<div><label for="targetLang">TO</label><select id="targetLang"><option value="th">Thai</option><option value="en">English</option></select></div>
+<div><label for="targetLang">TO</label><select id="targetLang"><option value="th">Thai</option><option value="en">English</option><option value="pt-PT">Português</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="zh-CN">中文（简体）</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="vi">Tiếng Việt</option><option value="id">Bahasa Indonesia</option><option value="ar">العربية</option><option value="ru">Русский</option></select></div>
 </div>
 <div class="panels">
 <div class="panel"><div class="panel-head"><span id="sourceLabel">English</span><button class="mini" id="speakInput" type="button">🔊 Listen</button></div><textarea id="sourceText" maxlength="450" placeholder="Type or paste text here…" aria-label="Text to translate"></textarea><div class="panel-foot"><span id="count">0 / 450 characters</span><button class="mini" id="clear" type="button">Clear</button></div></div>
@@ -39,7 +39,7 @@ footer{text-align:center;padding:18px;color:#777487;font:13px system-ui}footer a
 <div class="actions"><button class="btn primary" id="translate" type="button">Translate ✨</button><button class="btn secondary" id="copyAll" type="button" disabled>Copy translation</button></div>
 <p class="status" id="status" role="status" aria-live="polite">Enter a short sentence, then tap Translate.</p>
 <div class="examples"><button class="example" data-text="Good morning!">Good morning</button><button class="example" data-text="Thank you for your help.">Thank you</button><button class="example" data-text="Where is the nearest bus stop?">Ask for directions</button></div>
-<div class="note"><strong>Free service and privacy:</strong> This tool uses MyMemory's translation service. Anonymous use is limited to 5,000 characters per day, and each request must be short (up to 500 bytes). Your text is sent to the translation provider to produce the result, so do not enter passwords, financial details or other sensitive information. Translation quality may vary. <a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener">View usage limits</a>.</div>
+<div class="note"><strong>Free service and privacy:</strong> This tool uses MyMemory's translation service. It offers 14 language choices; availability and quality vary by language pair. Anonymous use is limited to 5,000 characters per day, and each request must be short (up to 500 bytes). Your text is sent to the translation provider to produce the result, so do not enter passwords, financial details or other sensitive information. Translation quality may vary. <a href="https://mymemory.translated.net/doc/usagelimits.php" target="_blank" rel="noopener">View usage limits</a>.</div>
 </section>
 </main>
 <footer>© 2026 NinaTools · NinaLearn<br><a href="/">Home</a><a href="/tools/">All Tools</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></footer>
@@ -47,11 +47,12 @@ footer{text-align:center;padding:18px;color:#777487;font:13px system-ui}footer a
 "use strict";
 const $=id=>document.getElementById(id);
 const source=$("sourceLang"),target=$("targetLang"),input=$("sourceText"),output=$("resultText"),translateBtn=$("translate");
-const labels={en:"English",th:"Thai"};
+const labels={en:"English",th:"Thai","pt-PT":"Português",es:"Español",fr:"Français",de:"Deutsch",it:"Italiano","zh-CN":"中文（简体）",ja:"日本語",ko:"한국어",vi:"Tiếng Việt",id:"Bahasa Indonesia",ar:"العربية",ru:"Русский"};
+const speechTags={en:"en-US",th:"th-TH","pt-PT":"pt-PT",es:"es-ES",fr:"fr-FR",de:"de-DE",it:"it-IT","zh-CN":"zh-CN",ja:"ja-JP",ko:"ko-KR",vi:"vi-VN",id:"id-ID",ar:"ar-SA",ru:"ru-RU"};
 function setStatus(message,type=""){const el=$("status");el.textContent=message;el.className="status"+(type?" "+type:"")}
-function updateLabels(){const s=labels[source.value],t=labels[target.value];$("sourceLabel").textContent=s;$("targetLabel").textContent=t+" translation";input.lang=source.value==="th"?"th":"en";output.lang=target.value==="th"?"th":"en";$("count").textContent=Array.from(input.value).length+" / 450 characters"}
+function updateLabels(){const s=labels[source.value],t=labels[target.value];$("sourceLabel").textContent=s;$("targetLabel").textContent=t+" translation";input.lang=speechTags[source.value]||source.value;output.lang=speechTags[target.value]||target.value;$("count").textContent=Array.from(input.value).length+" / 450 characters"}
 function updateCount(){const n=Array.from(input.value).length;$("count").textContent=n+" / 450 characters"}
-function speak(text,lang){if(!text.trim())return;if(!("speechSynthesis"in window)){setStatus("Speech playback is not available on this device.","error");return}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=lang==="th"?"th-TH":"en-US";utterance.rate=.9;speechSynthesis.speak(utterance)}
+function speak(text,lang){if(!text.trim())return;if(!("speechSynthesis"in window)){setStatus("Speech playback is not available on this device.","error");return}speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang=speechTags[lang]||lang;utterance.rate=.9;speechSynthesis.speak(utterance)}
 function setResult(text){output.value=text;$("copy").disabled=!text;$("copyAll").disabled=!text;$("speakOutput").disabled=!text;$("resultInfo").textContent=text?"Ready to copy or listen":"Translation result"}
 async function doTranslate(){const text=input.value.trim();if(!text){setStatus("Please enter some text to translate.","error");input.focus();return}const bytes=new TextEncoder().encode(text).length;if(bytes>450){setStatus("This text is too long for one free request. Please shorten it to 450 bytes or less.","error");return}
 translateBtn.disabled=true;translateBtn.textContent="Translating…";setResult("");setStatus("Translating your text…");
