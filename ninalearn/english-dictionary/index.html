@@ -14,6 +14,7 @@ body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-app
 header{background:#fff;border-bottom:1px solid var(--line);padding:14px 18px}.nav{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:21px;font-weight:850;color:var(--ink);text-decoration:none}.nav a:last-child{color:var(--purple);font-weight:750;text-decoration:none}
 main{max-width:1000px;margin:auto;padding:28px 16px 55px}.hero{text-align:center;margin:8px 0 24px}.eyebrow{display:inline-block;background:#eeebff;color:var(--dark);padding:5px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.5px}
 h1{font-size:clamp(29px,5vw,42px);line-height:1.2;margin:12px 0 6px}.hero p{margin:0;color:var(--muted)}
+.daily{max-width:760px;margin:0 auto 18px;background:linear-gradient(120deg,#6554dc,#8978f0);color:#fff;border-radius:20px;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 10px 24px #6554dc22}.daily-tag{font-size:11px;font-weight:900;letter-spacing:1.1px;opacity:.88}.daily-word{font-size:24px;font-weight:900;line-height:1.25;margin:4px 0}.daily-meaning{font-size:15px}.daily-category{font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:.5px;margin-top:3px}.daily-actions{display:flex;gap:8px;flex-wrap:wrap}.daily-btn{border:1px solid #ffffff88;border-radius:11px;background:#ffffff20;color:#fff;padding:10px 12px;font:800 12px system-ui;cursor:pointer;white-space:nowrap}.daily-btn.light{background:#fff;color:#5545c8}.random{white-space:nowrap}.thai-listen{background:#eeeaff;color:var(--dark)}
 .controls{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:1fr 220px auto;gap:10px;align-items:center}
 input,select,button{font:inherit}input,select{width:100%;border:1px solid #dfe1eb;border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);min-height:45px}
 button{cursor:pointer}.filters{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 2px 12px;flex-wrap:wrap}.count{font-size:14px;color:var(--muted);font-weight:700}
@@ -28,20 +29,24 @@ button{cursor:pointer}.filters{display:flex;justify-content:space-between;align-
 .big-emoji{font-size:78px;margin:14px 0 2px}.detail h2{font-size:29px;margin:4px 0}.detail .meaning{font-size:20px;color:var(--muted);margin:0 0 17px}
 .actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.action{border:0;border-radius:11px;padding:11px 15px;min-height:44px;font-weight:800}.listen{background:var(--purple);color:#fff}.favorite{background:#f1efff;color:var(--dark)}
 footer{text-align:center;padding:22px;color:#7a8498;font-size:13px}footer a{color:var(--purple);text-decoration:none}
-@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.controls{grid-template-columns:1fr 180px}}
-@media(max-width:520px){main{padding:22px 12px 40px}.controls{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.word-card{padding:12px}.english{font-size:16px}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.controls{grid-template-columns:1fr 180px}.daily{align-items:flex-start}}
+@media(max-width:520px){main{padding:22px 12px 40px}.controls{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.word-card{padding:12px}.english{font-size:16px}.daily{display:block;padding:16px}.daily-actions{margin-top:12px}.daily-btn{flex:1}.actions .action{flex:1}}
 @media(prefers-reduced-motion:reduce){.word-card{transition:none}.word-card:hover{transform:none}}
 </style></head>
 <body><header><div class="nav"><a class="brand" href="/ninalearn/">NinaLearn</a><a href="/ninalearn/">← All learning games</a></div></header>
 <main><section class="hero"><span class="eyebrow">ENGLISH–THAI PICTURE DICTIONARY</span><h1>English Picture Dictionary</h1><p>Discover everyday English words. Search, explore and listen!</p></section>
+<section class="daily" aria-label="Word of the day">
+  <div class="daily-copy"><span class="daily-tag">✨ WORD OF THE DAY</span><div class="daily-word" id="dailyWord">Discover a new word</div><div class="daily-meaning" id="dailyMeaning"></div><div class="daily-category" id="dailyCategory"></div></div>
+  <div class="daily-actions"><button class="daily-btn" id="dailyListen" type="button">🔊 Hear it</button><button class="daily-btn light" id="dailyExplore" type="button">Explore word →</button></div>
+</section>
 <section class="controls" aria-label="Dictionary search and filters">
 <input id="search" type="search" placeholder="Search in English or Thai…" aria-label="Search English or Thai words">
 <select id="category" aria-label="Filter by category"><option value="all">All categories</option></select>
-<button class="toggle" id="favoritesOnly" type="button" aria-pressed="false">☆ Favorites</button>
+<button class="toggle" id="favoritesOnly" type="button" aria-pressed="false">☆ Favorites</button><button class="toggle random" id="randomWord" type="button">🎲 Random word</button>
 </section>
 <div class="filters"><span class="count" id="count" aria-live="polite">260 words</span><span class="count">Tap a card to see details and hear the word</span></div>
 <section class="grid" id="grid" aria-label="Dictionary words"></section></main>
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="detailWord"><div class="detail"><button class="close" id="close" type="button" aria-label="Close">×</button><div class="big-emoji" id="detailEmoji"></div><div class="category" id="detailCategory"></div><h2 id="detailWord"></h2><p class="meaning" id="detailThai"></p><div class="actions"><button class="action listen" id="listen" type="button">🔊 Listen</button><button class="action favorite" id="favorite" type="button">☆ Save favorite</button></div></div></div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="detailWord"><div class="detail"><button class="close" id="close" type="button" aria-label="Close">×</button><div class="big-emoji" id="detailEmoji"></div><div class="category" id="detailCategory"></div><h2 id="detailWord"></h2><p class="meaning" id="detailThai"></p><div class="actions"><button class="action listen" id="listen" type="button">🔊 English</button><button class="action listen thai-listen" id="listenThai" type="button">🔊 Thai meaning</button><button class="action favorite" id="favorite" type="button">☆ Save favorite</button></div></div></div>
 <footer>© 2026 NinaTools · <a href="/ninalearn/">NinaLearn</a> · <a href="/privacy/">Privacy</a></footer>
 <script>
 "use strict";
@@ -55,13 +60,18 @@ function saveFavorites(){try{localStorage.setItem("ninalearn-dictionary-favorite
 function render(){const q=$("search").value.trim().toLocaleLowerCase();const cat=$("category").value;const filtered=words.filter(w=>(cat==="all"||w.category===cat)&&(!showFavorites||favorites.has(w.word))&&(!q||w.word.toLocaleLowerCase().includes(q)||w.thai.includes(q)||categories[w.category].toLocaleLowerCase().includes(q)));$("count").textContent=filtered.length+" of "+words.length+" words";$("grid").innerHTML="";if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No words found. Try another search or category."; $("grid").appendChild(empty);return}filtered.forEach(w=>{const b=document.createElement("button");b.type="button";b.className="word-card";b.setAttribute("aria-label",w.word+", "+w.thai);const em=document.createElement("span");em.className="emoji";em.textContent=w.emoji;const en=document.createElement("span");en.className="english";en.textContent=w.word;const th=document.createElement("span");th.className="thai";th.textContent=w.thai;const ca=document.createElement("span");ca.className="category";ca.textContent=categories[w.category];const fav=document.createElement("span");fav.className="category";fav.textContent=favorites.has(w.word)?"★ Favorite":"";b.append(em,en,th,ca,fav);b.addEventListener("click",()=>openWord(w));$("grid").appendChild(b)})}
 function openWord(w){selected=w;$("detailEmoji").textContent=w.emoji;$("detailWord").textContent=w.word;$("detailThai").textContent=w.thai;$("detailCategory").textContent=categories[w.category];updateFavoriteButton();$("overlay").classList.add("open");$("close").focus()}
 function updateFavoriteButton(){$("favorite").textContent=favorites.has(selected.word)?"★ Saved · Remove":"☆ Save favorite"}
-function speak(){if(!selected)return;if(!("speechSynthesis"in window)){return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(selected.word);u.lang="en-US";u.rate=.88;window.speechSynthesis.speak(u)}
+function speak(text,lang="en-US"){if(!text)return;if(!("speechSynthesis"in window)){return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.88;window.speechSynthesis.speak(u)}
+function speakEnglish(){if(selected)speak(selected.word,"en-US")}
+function speakThai(){if(selected)speak(selected.thai,"th-TH")}
+function dailyIndex(){const d=new Date();const key=Number(d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0"));return (key*17)%words.length}
+function showDaily(){const w=words[dailyIndex()];$("dailyWord").textContent=w.emoji+" "+w.word;$("dailyMeaning").textContent=w.thai;$("dailyCategory").textContent=categories[w.category];$("dailyListen").onclick=()=>speak(w.word,"en-US");$("dailyExplore").onclick=()=>openWord(w)}
+function randomWord(){const w=words[Math.floor(Math.random()*words.length)];$("search").value="";$("category").value="all";showFavorites=false;$("favoritesOnly").setAttribute("aria-pressed","false");$("favoritesOnly").textContent="☆ Favorites";render();openWord(w)}
 function close(){ $("overlay").classList.remove("open");selected=null}
 $("search").addEventListener("input",render);$("category").addEventListener("change",render);
 $("favoritesOnly").addEventListener("click",()=>{showFavorites=!showFavorites;$("favoritesOnly").setAttribute("aria-pressed",String(showFavorites));$("favoritesOnly").textContent=showFavorites?"★ Favorites on":"☆ Favorites";render()});
 $("favorite").addEventListener("click",()=>{if(!selected)return;if(favorites.has(selected.word))favorites.delete(selected.word);else favorites.add(selected.word);saveFavorites();updateFavoriteButton();render()});
-$("listen").addEventListener("click",speak);$("close").addEventListener("click",close);
+$("listen").addEventListener("click",speakEnglish);$("listenThai").addEventListener("click",speakThai);$("randomWord").addEventListener("click",randomWord);$("close").addEventListener("click",close);
 $("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-render();
+render();showDaily();
 </script></body></html>
