@@ -1,15 +1,20 @@
 # NinaLearn — All Vocabulary Images
 
-This folder now combines the 89 JPG images from Missing Image Sets 01–09 and the 173 previously available vocabulary images.
+This folder combines the 89 JPG images from Missing Image Sets 01–09 and the 173 previously available vocabulary image entries.
 
-- Total image files: 262
-- Image dimensions for the nine new sets: 512 × 512 JPG
-- Duplicate vocabulary terms across the two source groups: 23
-- Distinct vocabulary terms represented: 239 of 260
-- Vocabulary terms still needing images: 21
+## Combined inventory
 
-All source images were retained. Previous images are copied into this folder with sequential filenames 090–262; the original source files elsewhere in the repository were not deleted.
+- Total JPG files: 262
+- Previous image entries: 173
+- New image entries from Sets 01–09: 89
+- Repeated vocabulary terms across the two groups: 24
+- Distinct vocabulary terms represented: 238 of 260
+- Vocabulary terms still needing images: 22
 
-See `image-manifest.csv` for each filename, vocabulary word, source group, original source path, and duplicate flag.
+All existing source files were retained. The 173 previous entries are copied here as files numbered 090–262; original source files elsewhere in the repository were not deleted.
 
-The numbered files in this folder are a combined asset library. Before changing the game code, use the manifest to map each vocabulary word to one preferred image and create the remaining 21 images.
+**Note:** The original local Places batch for Road, Train, Shop, and Bridge was not present as binary files in the repository when this merge was performed. For those four terms, the matching images already in Set 07 were reused in the previous-image sequence.
+
+See `image-manifest.csv` for filenames, vocabulary terms, source groups, original source paths, and duplicate flags. See `coverage-report.md` for the 22 remaining words.
+
+The folder is a combined image library. The game code has not yet been changed to use this folder.
