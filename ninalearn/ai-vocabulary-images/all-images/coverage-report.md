@@ -4,39 +4,40 @@ The current game master list contains 260 vocabulary words.
 
 ## Current combined folder
 
-- JPG files: 262
-- Distinct vocabulary terms represented: 238
-- Repeated terms across the two image groups: 24
-- Missing terms: 22
+- JPG files: 284
+- Distinct vocabulary terms represented: 260 of 260
+- Repeated vocabulary terms across the original two image groups: 24
+- Missing terms: 0
+- Newly generated missing-word images added: 22
 
-## Missing vocabulary images
+## Newly added vocabulary images
 
 ### Actions
-- Draw
-- Cook
-- Wash
-- Sleep
-- Climb
-- Laugh
-- Cry
+- Draw — 263-Draw.jpg
+- Cook — 264-Cook.jpg
+- Wash — 265-Wash.jpg
+- Sleep — 266-Sleep.jpg
+- Climb — 267-Climb.jpg
+- Laugh — 268-Laugh.jpg
+- Cry — 269-Cry.jpg
 
 ### Weather
-- Rainy
-- Sunny
-- Windy
-- Snowy
-- Storm
-- Foggy
-- Hot
-- Cold
+- Rainy — 270-Rainy.jpg
+- Sunny — 271-Sunny.jpg
+- Windy — 272-Windy.jpg
+- Snowy — 273-Snowy.jpg
+- Storm — 274-Storm.jpg
+- Foggy — 275-Foggy.jpg
+- Hot — 276-Hot.jpg
+- Cold — 277-Cold.jpg
 
 ### Transport
-- Motorcycle
-- Truck
-- Boat
-- Helicopter
-- Taxi
-- Scooter
-- Subway
+- Motorcycle — 278-Motorcycle.jpg
+- Truck — 279-Truck.jpg
+- Boat — 280-Boat.jpg
+- Helicopter — 281-Helicopter.jpg
+- Taxi — 282-Taxi.jpg
+- Scooter — 283-Scooter.jpg
+- Subway — 284-Subway.jpg
 
-The 262 source files remain preserved. The 24 repeated vocabulary terms should be mapped to one preferred image in the game; alternate copies remain available in the folder.
+The 24 repeated vocabulary terms remain as alternate image entries. The game should map each repeated term to one preferred image while keeping the alternate copies available in this library.
