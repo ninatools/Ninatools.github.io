@@ -1,20 +1,21 @@
 # NinaLearn — All Vocabulary Images
 
-This folder combines the 89 JPG images from Missing Image Sets 01–09 and the 173 previously available vocabulary image entries.
+This folder contains the complete image library for the current NinaLearn vocabulary master list.
 
 ## Combined inventory
 
-- Total JPG files: 262
+- Total JPG files: 284
 - Previous image entries: 173
 - New image entries from Sets 01–09: 89
-- Repeated vocabulary terms across the two groups: 24
-- Distinct vocabulary terms represented: 238 of 260
-- Vocabulary terms still needing images: 22
+- Newly generated missing-word images: 22
+- Distinct vocabulary terms represented: 260 of 260
+- Repeated vocabulary terms across the original two groups: 24
+- Missing vocabulary terms: 0
 
-All existing source files were retained. The 173 previous entries are copied here as files numbered 090–262; original source files elsewhere in the repository were not deleted.
+The 173 previous image entries were copied into this folder as files numbered 090–262; their original source files elsewhere in the repository were retained. The 22 newly generated images are numbered 263–284.
 
-**Note:** The original local Places batch for Road, Train, Shop, and Bridge was not present as binary files in the repository when this merge was performed. For those four terms, the matching images already in Set 07 were reused in the previous-image sequence.
+**Source note:** The original local Places batch for Road, Train, Shop, and Bridge was not present as binary files in the repository when the earlier merge was performed. For those four terms, matching images already present in Set 07 were reused in the previous-image sequence.
 
-See `image-manifest.csv` for filenames, vocabulary terms, source groups, original source paths, and duplicate flags. See `coverage-report.md` for the 22 remaining words.
+See `image-manifest.csv` for all 284 filenames, vocabulary terms, source groups, source paths, and duplicate flags. See `coverage-report.md` for the coverage summary.
 
 The folder is a combined image library. The game code has not yet been changed to use this folder.
