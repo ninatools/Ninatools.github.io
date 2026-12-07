@@ -1,15 +1,15 @@
 # NinaLearn — All Vocabulary Images
 
-This folder is the single destination for the final NinaLearn vocabulary image collection.
+This folder now combines the 89 JPG images from Missing Image Sets 01–09 and the 173 previously available vocabulary images.
 
-## File rules
-- One JPG image per vocabulary word.
-- 512 × 512 pixels.
-- No words, labels, or numbers embedded in the image artwork.
-- Use the exact English vocabulary word as the filename, in lowercase kebab-case (for example: `washing-machine.jpg`, `pine-tree.jpg`).
-- Keep filenames unique so the game can map each vocabulary word to its image.
+- Total image files: 262
+- Image dimensions for the nine new sets: 512 × 512 JPG
+- Duplicate vocabulary terms across the two source groups: 23
+- Distinct vocabulary terms represented: 239 of 260
+- Vocabulary terms still needing images: 21
 
-Place the approved final image files directly in this folder. The game image paths should be updated to this folder only after the complete image set has been uploaded and verified.
+All source images were retained. Previous images are copied into this folder with sequential filenames 090–262; the original source files elsewhere in the repository were not deleted.
 
-## Important
-This folder is a collection destination. The README does not mean that all 260 images have already been uploaded.
+See `image-manifest.csv` for each filename, vocabulary word, source group, original source path, and duplicate flag.
+
+The numbered files in this folder are a combined asset library. Before changing the game code, use the manifest to map each vocabulary word to one preferred image and create the remaining 21 images.
