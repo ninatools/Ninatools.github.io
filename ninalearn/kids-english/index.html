@@ -398,7 +398,7 @@
     roundLabel.textContent='Question '+(questionsPlayed+1);
     progress.setAttribute('aria-valuemax',String(BATCH_SIZE));progress.setAttribute('aria-valuenow',String(questionsPlayed%BATCH_SIZE));
     progressFill.style.width=((questionsPlayed%BATCH_SIZE)/BATCH_SIZE*100)+'%';
-    picture.replaceChildren();if(correctWord.image){const clue=document.createElement('img');clue.src=correctWord.image;clue.alt=correctWord.word;clue.loading='eager';picture.appendChild(clue);}else{picture.textContent=correctWord.emoji;}picture.setAttribute('aria-label','Picture clue for '+correctWord.word);$('thaiWord').textContent=correctWord.thai||'';
+    picture.replaceChildren();if(correctWord.image){const clue=document.createElement('img');clue.src=correctWord.image;clue.alt=correctWord.word;clue.loading='eager';clue.onerror=()=>{picture.replaceChildren(document.createTextNode(correctWord.emoji));};picture.appendChild(clue);}else{picture.textContent=correctWord.emoji;}picture.setAttribute('aria-label','Picture clue for '+correctWord.word);$('thaiWord').textContent=correctWord.thai||'';
     feedback.textContent='';feedback.className='feedback';nextButton.disabled=true;nextButton.textContent='Next question →';
     const distractors=shuffle(words.filter(w=>w.category===correctWord.category && w.word!==correctWord.word)).slice(0,3);
     const choices=shuffle([correctWord,...distractors]);
