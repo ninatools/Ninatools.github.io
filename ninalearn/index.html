@@ -23,13 +23,13 @@
     .tagline{color:var(--purple);font-weight:800;letter-spacing:.3px;margin-top:12px}
     .section-title{font-size:27px;margin:15px 0 17px}
     .game-card{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;padding:25px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 8px 26px rgba(38,32,89,.045)}
-    .game-art{min-height:145px;border-radius:18px;background:linear-gradient(145deg,#eeeaff,#e5f9f5);display:grid;place-items:center;font-size:68px}
+    .game-art{min-height:145px;border-radius:18px;background:linear-gradient(145deg,#eeeaff,#e5f9f5);display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,26px);padding:14px;overflow:hidden}.game-art img{width:clamp(76px,15vw,118px);height:clamp(76px,15vw,118px);object-fit:contain;border-radius:14px;filter:drop-shadow(0 5px 7px rgba(35,30,70,.12))}
     .game-card h3{margin:0 0 6px;font-size:23px}.game-card p{margin:0 0 16px;color:var(--muted)}
     .pill{display:inline-block;margin:0 7px 8px 0;padding:5px 10px;border-radius:999px;background:#f1efff;color:#5e50c8;font-size:12px;font-weight:750}
     .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 20px;border-radius:12px;background:var(--purple);color:white;text-decoration:none;font-weight:800}.button:hover{background:var(--purple-dark)}
     .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}.principle{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}.principle strong{display:block;margin-bottom:5px}.principle span{color:var(--muted);font-size:14px}
     footer{padding:25px 15px;text-align:center;background:#fff;border-top:1px solid var(--line);color:#7a8498;font-size:14px}footer a{color:var(--purple);text-decoration:none;margin:0 8px}
-    @media(max-width:650px){main{padding:25px 15px 50px}.hero{padding:24px 5px 30px}.hero p{font-size:16px}.game-card{grid-template-columns:1fr;padding:18px;gap:16px}.game-art{min-height:110px;font-size:58px}.principles{grid-template-columns:1fr;gap:10px}.brand{font-size:21px}}
+    @media(max-width:650px){main{padding:25px 15px 50px}.hero{padding:24px 5px 30px}.hero p{font-size:16px}.game-card{grid-template-columns:1fr;padding:18px;gap:16px}.game-art{min-height:110px;gap:12px;padding:10px}.game-art img{width:clamp(64px,21vw,92px);height:clamp(64px,21vw,92px)}.principles{grid-template-columns:1fr;gap:10px}.brand{font-size:21px}}
   </style>
 </head>
 <body>
@@ -44,7 +44,7 @@
   <section aria-labelledby="kids-games">
     <h2 class="section-title" id="kids-games">Learning games for kids</h2>
     <article class="game-card">
-      <div class="game-art" aria-hidden="true">🐶🍎🦋</div>
+      <div class="game-art" aria-hidden="true"><img src="/ninalearn/ai-vocabulary-images/animals/dog.jpg" alt="" onerror="this.outerHTML='🐶'"><img src="/ninalearn/ai-vocabulary-images/food/apple.jpg" alt="" onerror="this.outerHTML='🍎'"><img src="/ninalearn/ai-vocabulary-images/animals/butterfly.jpg" alt="" onerror="this.outerHTML='🦋'"></div>
       <div>
         <span class="pill">ENGLISH FOR BEGINNERS</span><span class="pill">PICTURE QUIZ</span>
         <h3>Kids English Picture Game</h3>
