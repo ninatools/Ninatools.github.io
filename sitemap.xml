@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ninatools.github.io/</loc></url>
+  <url><loc>https://ninatools.github.io/guides/</loc></url>
+  <url><loc>https://ninatools.github.io/guides/compress-image-for-visa-application/</loc></url>
+  <url><loc>https://ninatools.github.io/guides/jpg-vs-png/</loc></url>
+  <url><loc>https://ninatools.github.io/guides/qr-code-safety/</loc></url>
   <url><loc>https://ninatools.github.io/tools/</loc></url>
   <url><loc>https://ninatools.github.io/about/</loc></url>
   <url><loc>https://ninatools.github.io/privacy/</loc></url>
