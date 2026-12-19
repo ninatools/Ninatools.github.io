@@ -327,7 +327,14 @@ footer { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
       <h2>JSON formatting and validation guide</h2>
       <p>Use Format JSON to add line breaks and indentation, making nested objects and arrays easier to inspect. Choose 2 spaces, 4 spaces or tabs for indentation. Use Validate JSON to check syntax without changing the input, or Minify JSON to remove formatting whitespace while keeping the JSON data structure.</p>
 
-      <h2>Frequently asked questions</h2>
+      <section><h2>Common uses for a JSON formatter</h2>
+<p>Developers, testers and support teams meet JSON everywhere: API responses, configuration files, webhooks, log exports and data exchanged between a browser and a server. When that JSON arrives as one long line, even a small mistake is hard to spot. Formatting it with consistent indentation reveals the structure, so you can see which values belong to which object, whether an array contains the items you expect, and where a nested section begins and ends. Validation then confirms the syntax is legal before you paste the data into an application, a database field or a bug report.</p>
+<p>A practical workflow is to paste the JSON, format it, read through the top level first, and only then drill into nested objects. If validation fails, fix the first reported problem rather than the last one, because a missing comma or an unclosed bracket early in the file often makes everything after it look wrong. When you need to send the data onward, minify it again to remove unnecessary whitespace, which reduces file size without changing any values.</p>
+<h2>Limits and good practice</h2>
+<p>Valid JSON is not automatically correct JSON. A validator checks grammar, not meaning: it cannot know whether a price should be a number instead of a string, whether a date is in the format your system expects, or whether required fields are missing. Always compare the structure with the API documentation or schema for the service you are using. Very large files may also be slow to process in a browser tab, and extremely deeply nested data can be hard to read even after formatting, so consider splitting huge exports into smaller parts.</p>
+<p>Be careful with sensitive data. API responses can contain access tokens, email addresses, order details or internal identifiers. Remove secrets before sharing formatted JSON in screenshots, tickets or chat messages, and never paste production credentials into any online tool. This formatter works in your browser, but good hygiene still matters once you copy the result elsewhere.</p>
+<p>Related tools: encode a JSON payload for a URL with the <a href="../url-encoder-decoder/">URL Encoder and Decoder</a>, convert encoded text with the <a href="../base64-encoder-decoder/">Base64 Encoder and Decoder</a>, or browse <a href="../tools/">all NinaTools utilities</a>.</p></section>
+<h2>Frequently asked questions</h2>
 
       <h3>What does a JSON validator check?</h3>
       <p>
