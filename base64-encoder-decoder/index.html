@@ -251,6 +251,16 @@ footer { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
     <p><strong>Important:</strong> Base64 is encoding, not encryption. It does not protect passwords or other sensitive information.</p>
   </section>
 
+<section class="content-section" data-expanded-content>
+<h2>Common uses for Base64</h2>
+<p>Developers use Base64 when data must travel through a system that expects plain text. Email attachments, API requests, configuration values, small embedded images and authentication headers can all contain Base64. For example, a small logo can be embedded directly in a web page as a data URL, while an API may return a document or image as a long Base64 string that an application decodes before saving. It is also useful for checking whether text copied from a log, database field or JSON response is readable once decoded.</p>
+<p>Base64 is not a file format and it does not make data smaller. Encoding usually increases size by about one third because every three bytes become four text characters. That trade-off is acceptable when compatibility matters, but large files are normally better sent as binary attachments or downloaded directly. If you only need to make a file smaller, use a compression tool instead; Base64 will generally do the opposite.</p>
+<h2>Base64, Base64URL and padding</h2>
+<p>Standard Base64 uses letters, digits, plus and slash characters, with equals signs as padding. A related variant, Base64URL, replaces plus and slash with hyphen and underscore so the result is safer inside web addresses and tokens. This tool uses the standard alphabet. If another system expects Base64URL, check its documentation before pasting the result, because a plus or slash can have a special meaning in a URL. Padding is part of the standard format, although some systems accept strings without it.</p>
+<h2>Limits and troubleshooting</h2>
+<p>This page is designed for text, including Thai and other Unicode characters converted through UTF-8. It is not a general file converter, and very long pasted strings can make a phone browser slow. If decoding fails, look for missing characters, line breaks introduced by copying, smart quotes, or a string that was URL-encoded after it was Base64-encoded. Decode one layer at a time and keep the original unchanged until you have verified the result. Never treat decoded text as trustworthy merely because it is readable; links, commands and credentials still need the same caution as any other untrusted content.</p>
+<p>A quick sanity check is to decode your result immediately and compare it with the original, including punctuation, line breaks and Thai tone marks. If the round trip matches, the encoding is consistent. Keep in mind that matching text does not prove the source was authentic; it only proves that the conversion was reversible.</p>
+</section>
   <section class="content-section">
     <h2>Frequently asked questions</h2>
     <h3>Is this Base64 tool free?</h3>
