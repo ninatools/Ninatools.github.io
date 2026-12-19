@@ -289,6 +289,16 @@ footer { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
     <p>Use URL encoding when text contains spaces or reserved characters and needs to be included in a URL component, such as a query parameter. Decode percent-encoded text when you need to read or inspect a URL value.</p>
     <p><strong>Tip:</strong> Encode individual URL components or parameter values, not an entire web address that already contains structural characters such as <strong>?</strong>, <strong>&amp;</strong> and <strong>=</strong>.</p>
   </section>
+<section class="info" data-expanded-content>
+<h2>Reserved characters and query parameters</h2>
+<p>Some characters already have jobs in a web address. A question mark begins the query string, an ampersand separates parameters, an equals sign connects a name with its value, and a hash begins a fragment. If those characters are part of the value itself, they must be encoded so the receiving website does not split the address in the wrong place. For example, a search phrase containing an ampersand needs that ampersand encoded when it is placed inside a query parameter. Spaces, quotation marks, angle brackets and many non-English characters also need percent-encoding in URL components.</p>
+<p>Encode the smallest piece that needs protection. Encoding a complete address that is already valid can turn its slashes, question mark and ampersands into data, producing a link that no longer points where you intended. A safer workflow is to build the address from its parts, encode each parameter value, and then test the finished link. When decoding, work in the opposite direction and check whether the result contains another encoded layer; double encoding is a common cause of links that open a search page instead of the intended destination.</p>
+<h2>Plus signs, Thai text and copied links</h2>
+<p>In form-encoded query strings, a plus sign often represents a space, but in other parts of a URL a plus can be a literal plus. That is why the same text may decode differently in different systems. Thai and other Unicode text is first converted to UTF-8 bytes, and each byte is written as a percent sign followed by two hexadecimal digits, so one visible character can become several encoded units. Long encoded links are normal, although they are harder for people to inspect.</p>
+<h2>Limits and safety</h2>
+<p>URL encoding does not hide information, shorten a link, remove tracking parameters or prove that a destination is safe. Anyone can decode an encoded address and read it. Before opening a decoded link, check the domain carefully, especially if it arrived by message or email. This tool is intended for text and URL components, not for repairing a broken website or encoding an entire file. If a link still fails after decoding, compare it with the original source and look for truncated characters, missing percent signs or parameters removed by a messaging app.</p>
+<p>Related tools: <a href="https://ninatools.github.io/base64-encoder-decoder/">Base64 Encoder and Decoder</a>, <a href="https://ninatools.github.io/qr-code-generator/">QR Code Generator</a> and <a href="https://ninatools.github.io/tools/">all NinaTools utilities</a>.</p>
+</section>
   <section class="info">
     <h2>Frequently asked questions</h2>
     <h3>Is this URL encoder free?</h3>
