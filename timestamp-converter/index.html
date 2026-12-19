@@ -236,7 +236,14 @@ footer { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
   </section>
 
   <section class="content-section">
-    <h2>Frequently asked questions</h2>
+    <section><h2>Where Unix timestamps appear in real work</h2>
+<p>Unix timestamps turn up in server logs, databases, API responses, analytics exports and scheduled jobs. Because they are plain numbers, they sort easily and avoid the ambiguity of written dates, which is why systems store them internally even when they display friendly dates to people. Converting a timestamp back into a readable date is often the fastest way to answer questions such as when an order was created, whether a token has expired, or which log entries fall inside an incident window.</p>
+<p>Going the other way is just as common. When you query an API or database that expects epoch values, you convert a chosen date and time into a timestamp and use it as a start or end boundary. A careful habit is to convert the result back again and check it shows the moment you intended, especially around daylight saving changes, when a local clock time may occur twice or not at all.</p>
+<h2>Common mistakes and limits</h2>
+<p>The most frequent error is mixing seconds and milliseconds. Current timestamps in seconds have ten digits, while milliseconds have thirteen; feeding one where the other is expected produces dates in 1970 or tens of thousands of years in the future. The second trap is time zones: a timestamp represents one instant worldwide, but the calendar date and clock time for that instant depend on where you are. Always note whether a value you share is UTC or local, and prefer ISO 8601 text with an explicit offset when humans must read it.</p>
+<p>Also remember what timestamps do not contain. They carry no time zone, no calendar formatting and no information about leap seconds, and dates before 1970 are represented by negative numbers that some systems handle poorly. For legal, financial or medical records, keep the original date text alongside any converted value so the meaning stays unambiguous.</p>
+<p>Related tools: prepare data for APIs with the <a href="../json-formatter-validator/">JSON Formatter and Validator</a>, encode parameters with the <a href="../url-encoder-decoder/">URL Encoder and Decoder</a>, or browse <a href="../tools/">all NinaTools utilities</a>.</p></section>
+<h2>Frequently asked questions</h2>
     <h3>Is this Unix timestamp converter free?</h3>
     <p>Yes. You can convert timestamps and dates for free without creating an account.</p>
     <h3>How can I tell whether a timestamp uses seconds or milliseconds?</h3>
