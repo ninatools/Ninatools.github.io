@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2973770254249032" crossorigin="anonymous"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop Image Online — Free Image Cropper with Aspect Ratios | NinaTools</title>
+<meta name="description" content="Crop JPG, PNG and WebP images online for free. Drag the crop box, use 1:1, 4:3, 16:9 and other aspect presets, preview and download PNG or JPG in your browser.">
+<link rel="canonical" href="https://ninatools.com/crop-image/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#6d5ce7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crop Image Online — Free Image Cropper | NinaTools">
+<meta property="og:description" content="Crop images free in your browser with drag handles and aspect-ratio presets for profile photos, thumbnails and banners.">
+<meta property="og:url" content="https://ninatools.com/crop-image/">
+<meta property="og:site_name" content="NinaTools">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Crop Image Online | NinaTools">
+<meta name="twitter:description" content="Free browser-based image cropper: drag, choose 1:1, 4:3 or 16:9, preview and download PNG or JPG.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"NinaTools Crop Image","url":"https://ninatools.com/crop-image/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Crop JPG, PNG and WebP images online for free with aspect-ratio presets, privately in your browser."}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172033;--muted:#647084;--line:#e2e7ef;--accent:#315ee8;--soft:#f5f7fb}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}
+header,footer{border-bottom:1px solid var(--line)}
+nav,.footer-inner{max-width:1000px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:750;color:var(--ink)}
+main{max-width:900px;margin:auto;padding:32px 20px 55px}
+.hero{text-align:center;margin-bottom:26px}
+.badge{display:inline-block;padding:5px 12px;background:#eef2ff;color:#334fc5;border-radius:999px;font-size:.85rem}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;letter-spacing:-.04em;margin:14px 0}
+.intro{max-width:680px;margin:auto;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,28px);box-shadow:0 8px 30px #1423460d;background:#fff;margin-bottom:20px}
+.field{margin-bottom:18px}
+label{display:block;font-weight:650;font-size:.94rem;margin-bottom:7px}
+input[type=file],input[type=number],select{width:100%;min-height:46px;border:1px solid #cfd6e2;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hint,.stats{font-size:.86rem;color:var(--muted)}
+.quality-row{display:flex;justify-content:space-between;gap:10px}
+.quality-row label{margin:0}
+input[type=range]{width:100%;accent-color:var(--accent)}
+button,.button{border:0;border-radius:11px;padding:12px 18px;min-height:46px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.primary{background:var(--accent);color:white}
+.secondary{background:#edf1f8;color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.status{margin-top:14px;color:var(--muted);font-size:.93rem;overflow-wrap:anywhere}
+.error{color:#b42318}.success{color:#16794b}
+.privacy-note{background:#f0faf5;color:#216547;border-radius:9px;padding:12px 14px;font-size:.88rem;margin-top:18px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.preset{min-height:42px;padding:8px 14px;background:#edf1f8;color:var(--ink);font-size:.92rem}
+.preset[aria-pressed="true"]{background:#6d5ce7;color:#fff}
+.stage-wrap{margin-top:18px}
+.stage{position:relative;margin:auto;max-width:100%;line-height:0;background:#111827;border-radius:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage img{width:100%;height:auto;display:block;pointer-events:none}
+.stage-empty{padding:44px 16px;text-align:center;color:var(--muted);background:var(--soft);border:1px dashed #c9c4f5;border-radius:12px;line-height:1.55}
+.crop-box{position:absolute;border:2px solid #fff;outline:1px solid rgba(23,32,51,.65);box-shadow:0 0 0 9999px rgba(17,24,39,.55);cursor:move;touch-action:none}
+.crop-box:focus-visible{outline:3px solid #b9afff;outline-offset:2px}
+.crop-box .grid-line{position:absolute;background:rgba(255,255,255,.45);pointer-events:none}
+.handle{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;background:#fff;border:2px solid #6d5ce7;border-radius:50%;touch-action:none;z-index:2}
+.handle[data-handle="nw"]{left:0;top:0;cursor:nwse-resize}
+.handle[data-handle="n"]{left:50%;top:0;cursor:ns-resize}
+.handle[data-handle="ne"]{left:100%;top:0;cursor:nesw-resize}
+.handle[data-handle="e"]{left:100%;top:50%;cursor:ew-resize}
+.handle[data-handle="se"]{left:100%;top:100%;cursor:nwse-resize}
+.handle[data-handle="s"]{left:50%;top:100%;cursor:ns-resize}
+.handle[data-handle="sw"]{left:0;top:100%;cursor:nesw-resize}
+.handle[data-handle="w"]{left:0;top:50%;cursor:ew-resize}
+.previews{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.preview-card{min-width:0;border:1px solid var(--line);border-radius:13px;padding:12px;background:var(--soft)}
+.preview-card h2{font-size:1rem;margin:0 0 8px}
+.preview-box{min-height:160px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:9px;background-color:white;background-image:linear-gradient(45deg,#edf0f5 25%,transparent 25%),linear-gradient(-45deg,#edf0f5 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#edf0f5 75%),linear-gradient(-45deg,transparent 75%,#edf0f5 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}
+.preview-box img{max-width:100%;max-height:260px;object-fit:contain}
+.preview-empty{padding:12px;text-align:center;color:var(--muted);font-size:.88rem}
+.content{margin-top:40px}
+.content h2{font-size:1.4rem;margin-top:28px}
+.content p,.content li{color:#4b566a}
+.faq{border-top:1px solid var(--line);padding:14px 0}
+.faq h3{font-size:1rem;margin:0 0 5px}
+.faq p{margin:0}
+footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-size:.9rem}
+@media(max-width:600px){main{padding-top:24px}.two,.previews{grid-template-columns:1fr}.buttons button{flex:1 1 auto}}
+
+/* NinaTools unified purple design system */
+:root{--purple:#6d5ce7;--purple-dark:#5847ce;--ink:#172033;--muted:#626e82;--line:#e3e6ef;--bg:#f7f8fc}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+header,footer{background:#fff;border-color:var(--line)}
+a{transition:color .18s ease}
+button,.button,.download{min-height:46px;border-radius:11px;font-family:inherit;font-weight:700;transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
+button:not(:disabled):hover,.button:hover,.download:hover{filter:brightness(.96);box-shadow:0 5px 14px rgba(109,92,231,.18)}
+button:focus-visible,.button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b9afff;outline-offset:3px}
+input,select,textarea{font-family:inherit}
+input[type=file],input[type=number],select,textarea{border-color:#d9deea;border-radius:11px}
+input[type=range]{accent-color:#6d5ce7}
+.panel,.card{border-color:var(--line);box-shadow:0 8px 26px rgba(25,32,51,.045)}
+.navlinks a:hover,footer a:hover{color:#5847ce}
+@media(max-width:600px){main{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}.panel,.card{border-radius:16px}.buttons button,.buttons .button,.actions button,.actions .download{min-height:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Main navigation">
+<a class="brand" href="https://ninatools.com/">NinaTools</a>
+<a href="https://ninatools.com/tools/">All Tools</a>
+</nav>
+</header>
+<main>
+<section class="hero">
+<span class="badge">Free online tool</span>
+<h1>Crop Image Online</h1>
+<p class="intro">Trim JPG, PNG and WebP images to exactly the part you need. Drag the crop box, lock an aspect ratio for profile photos, thumbnails or banners, preview the result and download it — privately in your browser.</p>
+</section>
+
+<section class="panel" aria-label="Image cropper">
+<div class="field">
+<label for="imageFile">Choose an image</label>
+<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+<p class="hint">Supported formats: JPG, PNG and WebP, up to 50 MB. Your image is processed in this browser and is not uploaded.</p>
+</div>
+
+<div class="field">
+<label id="presetLabel">Aspect ratio</label>
+<div class="presets" role="group" aria-labelledby="presetLabel">
+<button type="button" class="preset" data-aspect="free" aria-pressed="true">Free</button>
+<button type="button" class="preset" data-aspect="1" aria-pressed="false">1:1 Square</button>
+<button type="button" class="preset" data-aspect="1.3333333333" aria-pressed="false">4:3</button>
+<button type="button" class="preset" data-aspect="0.75" aria-pressed="false">3:4 Portrait</button>
+<button type="button" class="preset" data-aspect="1.7777777778" aria-pressed="false">16:9 Wide</button>
+<button type="button" class="preset" data-aspect="0.5625" aria-pressed="false">9:16 Story</button>
+<button type="button" class="preset" data-aspect="1.5" aria-pressed="false">3:2</button>
+<button type="button" class="preset" data-aspect="0.6666666667" aria-pressed="false">2:3</button>
+</div>
+<p class="hint">Choosing a preset centres the largest crop of that shape. Then drag the box or its round handles to fine-tune.</p>
+</div>
+
+<div class="stage-wrap">
+<div id="stageEmpty" class="stage-empty">Your image will appear here.<br>Choose a JPG, PNG or WebP image above to start cropping.</div>
+<div id="stage" class="stage" hidden>
+<img id="stageImage" alt="Image being cropped">
+<div id="cropBox" class="crop-box" tabindex="0" role="slider" aria-label="Crop area. Arrow keys move it; Shift plus arrow keys resize it.">
+<span class="handle" data-handle="nw"></span><span class="handle" data-handle="n"></span><span class="handle" data-handle="ne"></span>
+<span class="handle" data-handle="e"></span><span class="handle" data-handle="se"></span><span class="handle" data-handle="s"></span>
+<span class="handle" data-handle="sw"></span><span class="handle" data-handle="w"></span>
+</div>
+</div>
+<p class="stats" id="cropStats">No image selected</p>
+</div>
+
+<div class="two" style="margin-top:18px">
+<div class="field">
+<label for="outputFormat">Download format</label>
+<select id="outputFormat">
+<option value="image/png" selected>PNG — lossless, keeps transparency</option>
+<option value="image/jpeg">JPG — smaller for photographs</option>
+</select>
+</div>
+<div class="field">
+<div class="quality-row"><label for="quality">JPG quality</label><output id="qualityValue">90%</output></div>
+<input id="quality" type="range" min="30" max="100" step="1" value="90">
+<p class="hint">Only affects JPG downloads. PNG is always lossless.</p>
+</div>
+</div>
+
+<div class="buttons">
+<button type="button" class="primary" id="downloadButton" disabled>Download Cropped Image</button>
+<button type="button" class="secondary" id="resetButton" disabled>Reset Crop</button>
+</div>
+<p id="status" class="status" role="status" aria-live="polite">Choose an image to get started. Your image stays on your device.</p>
+<div class="privacy-note">Privacy-friendly: cropping happens locally with the browser canvas. Your selected image is not uploaded by this tool.</div>
+
+<div class="previews">
+<div class="preview-card"><h2>Cropped preview</h2><div class="preview-box" id="resultBox"><span class="preview-empty">Your cropped preview will appear here.</span></div><div class="stats" id="resultStats">Not cropped yet</div></div>
+<div class="preview-card"><h2>Original image</h2><div class="preview-box" id="originalBox"><span class="preview-empty">Your original preview will appear here.</span></div><div class="stats" id="originalStats">No image selected</div></div>
+</div>
+</section>
+
+<section class="content">
+<h2>How to crop an image</h2>
+<ol>
+<li>Choose a JPG, PNG or WebP image from your phone, tablet or computer.</li>
+<li>Pick an aspect-ratio preset if you need a particular shape, or keep <strong>Free</strong> to crop any rectangle.</li>
+<li>Drag inside the bright box to move it, and drag the round handles on its corners and edges to resize it. On a keyboard, focus the box and use the arrow keys to move it, or Shift plus arrow keys to resize.</li>
+<li>Check the cropped size in pixels shown under the image and look at the preview.</li>
+<li>Choose PNG or JPG, then click <strong>Download Cropped Image</strong>.</li>
+</ol>
+
+<h2>Why crop instead of just resizing?</h2>
+<p>Resizing and cropping solve different problems. Resizing changes how many pixels an image has while keeping the whole picture; cropping changes which part of the picture you keep, and therefore its shape. If a website, application form or social platform asks for a square profile photo and your picture is a wide rectangle, resizing alone either stretches faces out of shape or leaves the file the wrong proportions. Cropping first lets you choose the important part — a face, a product, a document corner — at the exact shape required, and only then resize to the requested pixel dimensions if needed. Cropping is also the fastest way to remove distractions: a stranger at the edge of a holiday photo, a messy desk around a product shot, excess sky above a building, or the borders and status bar in a screenshot.</p>
+<p>Composition improves, too. Moving the crop so your subject sits slightly off-centre, cutting empty space, or tightening the frame around a smile often makes an ordinary phone photo look deliberate and professional. The shaded area outside the box shows what will be removed, so you can judge the result before downloading anything, and the rule-of-thirds feel of a well-placed crop costs nothing but a few seconds of dragging.</p>
+
+<h2>Choosing an aspect ratio</h2>
+<p>An aspect ratio is the relationship between width and height, written like 16:9. <strong>1:1</strong> square suits most profile pictures and many marketplace listings. <strong>4:3</strong> and <strong>3:2</strong> match classic photo and presentation shapes. <strong>16:9</strong> fits video thumbnails, slides and wide website banners, while <strong>9:16</strong> fills a phone screen for stories and vertical video covers. <strong>3:4</strong> and <strong>2:3</strong> are portrait shapes for posters, book covers and tall product photos. If a service states exact pixels instead — for example 1080 × 1080 — divide width by height to find the ratio, crop with the matching preset, and then use the <a href="https://ninatools.com/resize-image/">Resize Image tool</a> to set the precise dimensions. Cropping with a locked ratio guarantees the shape stays correct while you drag, so you never end up a few pixels off.</p>
+
+<h2>PNG or JPG for the download?</h2>
+<p>Choose <strong>PNG</strong> for logos, screenshots, diagrams, text and any image with transparency; it is lossless, so edges stay exactly as sharp as the original, at the cost of a larger file. Choose <strong>JPG</strong> for photographs you plan to email, upload or post, and use the quality slider to balance sharpness against size — around 85–92% is a sensible range for photos. JPG cannot store transparency, so transparent areas are filled with white. If the cropped photo is still too heavy for a website, convert it afterwards with the <a href="https://ninatools.com/webp-converter/">WebP Converter</a>, which usually produces a much smaller file at similar quality. Whatever you choose, cropping never invents detail: a tiny crop from a small image will look soft when displayed large, so start from the highest-resolution original you have.</p>
+
+<h2>Privacy, limits and good practice</h2>
+<p>Your image is opened and cropped locally by your browser; it is not uploaded to NinaTools, which makes this tool suitable for personal photos and document scans on a device you trust. Extremely large images may exceed a phone browser's memory — if loading fails, close other tabs or try a smaller copy. Animated images are cropped as a single still frame, and camera metadata such as location is not copied into the downloaded file. Keep your untouched original somewhere safe, because cropping discards the pixels outside the box in the downloaded copy and there is no undo once you have replaced a file. Before submitting the result anywhere official, open the download, confirm the subject is fully inside the frame, and check the pixel dimensions and file size against the requirement.</p>
+
+<p><strong>Related tools:</strong> <a href="https://ninatools.com/webp-converter/">WebP Converter</a>, <a href="https://ninatools.com/resize-image/">Resize Image</a>, <a href="https://ninatools.com/compress-jpg/">Compress JPG</a>, <a href="https://ninatools.com/png-to-jpg/">PNG to JPG</a> and <a href="https://ninatools.com/heic-to-jpg/">HEIC to JPG</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq"><h3>Is this image cropper free?</h3><p>Yes. Crop JPG, PNG and WebP images for free without creating a NinaTools account.</p></div>
+<div class="faq"><h3>Will my image be uploaded?</h3><p>No. Cropping runs in your browser, so the image file is not sent to NinaTools. An internet connection is only needed to load the page.</p></div>
+<div class="faq"><h3>Can I crop a square profile picture?</h3><p>Yes. Choose the 1:1 Square preset, drag the box over the face or subject, and download. The same approach works for 16:9 thumbnails and 9:16 stories.</p></div>
+<div class="faq"><h3>Does cropping reduce image quality?</h3><p>The pixels inside the box are kept at their original resolution. PNG output is lossless; JPG output re-compresses, so use a high quality setting for photos you care about.</p></div>
+<div class="faq"><h3>Why is my cropped image blurry when enlarged?</h3><p>Cropping keeps only part of the original pixels. A small crop displayed at a large size has less detail to show, so start from the largest original you have.</p></div>
+<div class="faq"><h3>Can I crop with the keyboard?</h3><p>Yes. Click or tab to the crop box, use arrow keys to move it, and Shift plus arrow keys to resize it.</p></div>
+<p>More free tools: <a href="https://ninatools.com/compress-jpg/">Compress JPG</a> · <a href="https://ninatools.com/jpg-to-pdf/">JPG to PDF</a> · <a href="https://ninatools.com/tools/">All NinaTools</a>.</p>
+</section>
+</main>
+<footer><div class="footer-inner"><span>© <span id="year"></span> NinaTools</span><div><a href="https://ninatools.com/">Home</a> · <a href="https://ninatools.com/tools/">Tools</a> · <a href="https://ninatools.com/about/">About</a> · <a href="https://ninatools.com/privacy/">Privacy</a> · <a href="https://ninatools.com/terms/">Terms</a> · <a href="https://ninatools.com/contact/">Contact</a></div></div></footer>
+<script>
+(function () {
+  "use strict";
+  /*PURE-START*/
+  var MIN_CROP = 24;
+  function clampNumber(value, min, max) { return Math.min(max, Math.max(min, value)); }
+  function clampCrop(crop, stageWidth, stageHeight) {
+    var w = clampNumber(crop.w, Math.min(MIN_CROP, stageWidth), stageWidth);
+    var h = clampNumber(crop.h, Math.min(MIN_CROP, stageHeight), stageHeight);
+    return {
+      x: clampNumber(crop.x, 0, Math.max(0, stageWidth - w)),
+      y: clampNumber(crop.y, 0, Math.max(0, stageHeight - h)),
+      w: w, h: h
+    };
+  }
+  function centeredCrop(stageWidth, stageHeight, aspect) {
+    var w, h;
+    if (!aspect) { w = stageWidth * 0.8; h = stageHeight * 0.8; }
+    else if (stageWidth / stageHeight > aspect) { h = stageHeight; w = h * aspect; }
+    else { w = stageWidth; h = w / aspect; }
+    return clampCrop({x: (stageWidth - w) / 2, y: (stageHeight - h) / 2, w: w, h: h}, stageWidth, stageHeight);
+  }
+  function moveCrop(crop, dx, dy, stageWidth, stageHeight) {
+    return clampCrop({x: crop.x + dx, y: crop.y + dy, w: crop.w, h: crop.h}, stageWidth, stageHeight);
+  }
+  function resizeCrop(start, handle, dx, dy, stageWidth, stageHeight, aspect) {
+    var x1 = start.x, y1 = start.y, x2 = start.x + start.w, y2 = start.y + start.h;
+    if (handle.indexOf("e") >= 0) x2 += dx;
+    if (handle.indexOf("w") >= 0) x1 += dx;
+    if (handle.indexOf("s") >= 0) y2 += dy;
+    if (handle.indexOf("n") >= 0) y1 += dy;
+    // Keep the box from flipping and inside the stage.
+    x1 = clampNumber(x1, 0, stageWidth - MIN_CROP);
+    x2 = clampNumber(x2, MIN_CROP, stageWidth);
+    y1 = clampNumber(y1, 0, stageHeight - MIN_CROP);
+    y2 = clampNumber(y2, MIN_CROP, stageHeight);
+    if (x2 - x1 < MIN_CROP) { if (handle.indexOf("w") >= 0) x1 = x2 - MIN_CROP; else x2 = x1 + MIN_CROP; }
+    if (y2 - y1 < MIN_CROP) { if (handle.indexOf("n") >= 0) y1 = y2 - MIN_CROP; else y2 = y1 + MIN_CROP; }
+    var w = x2 - x1, h = y2 - y1;
+    if (aspect) {
+      var horizontal = handle === "e" || handle === "w";
+      if (horizontal || Math.abs(dx) >= Math.abs(dy)) {
+        h = w / aspect;
+        if (handle.indexOf("n") >= 0) y1 = y2 - h; else if (handle.indexOf("s") >= 0) y2 = y1 + h;
+        else { var cy = (y1 + y2) / 2; y1 = cy - h / 2; y2 = cy + h / 2; }
+      } else {
+        w = h * aspect;
+        if (handle.indexOf("w") >= 0) x1 = x2 - w; else if (handle.indexOf("e") >= 0) x2 = x1 + w;
+        else { var cx = (x1 + x2) / 2; x1 = cx - w / 2; x2 = cx + w / 2; }
+      }
+      // If the aspect adjustment overflowed the stage, shrink to fit while keeping the ratio.
+      w = x2 - x1; h = y2 - y1;
+      if (w > stageWidth || h > stageHeight) {
+        var scale = Math.min(stageWidth / w, stageHeight / h);
+        w *= scale; h *= scale;
+        if (handle.indexOf("w") >= 0) x1 = x2 - w; else x2 = x1 + w;
+        if (handle.indexOf("n") >= 0) y1 = y2 - h; else y2 = y1 + h;
+      }
+    }
+    return clampCrop({x: x1, y: y1, w: x2 - x1, h: y2 - y1}, stageWidth, stageHeight);
+  }
+  function toOriginalPixels(crop, stageWidth, stageHeight, naturalWidth, naturalHeight) {
+    var sx = naturalWidth / stageWidth, sy = naturalHeight / stageHeight;
+    var x = Math.round(crop.x * sx), y = Math.round(crop.y * sy);
+    var w = Math.max(1, Math.round(crop.w * sx)), h = Math.max(1, Math.round(crop.h * sy));
+    x = clampNumber(x, 0, Math.max(0, naturalWidth - 1));
+    y = clampNumber(y, 0, Math.max(0, naturalHeight - 1));
+    w = Math.min(w, naturalWidth - x);
+    h = Math.min(h, naturalHeight - y);
+    return {x: x, y: y, w: w, h: h};
+  }
+  function formatBytes(bytes) {
+    if (!Number.isFinite(bytes) || bytes < 0) return "";
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+  }
+  function safeBaseName(filename) {
+    var dot = String(filename || "").lastIndexOf(".");
+    var base = dot > 0 ? String(filename).slice(0, dot) : String(filename || "");
+    return (base || "image").replace(/[\\/:*?"<>|]/g, "_");
+  }
+  /*PURE-END*/
+
+  var $ = function (id) { return document.getElementById(id); };
+  var fileInput = $("imageFile"), stage = $("stage"), stageEmpty = $("stageEmpty"),
+      stageImage = $("stageImage"), cropBox = $("cropBox"), cropStats = $("cropStats"),
+      outputFormat = $("outputFormat"), qualityInput = $("quality"), qualityValue = $("qualityValue"),
+      downloadButton = $("downloadButton"), resetButton = $("resetButton"), status = $("status"),
+      resultBox = $("resultBox"), resultStats = $("resultStats"),
+      originalBox = $("originalBox"), originalStats = $("originalStats");
+  var presetButtons = Array.from(document.querySelectorAll(".preset"));
+  var MAX_FILE_SIZE = 50 * 1024 * 1024;
+  var state = {file: null, objectUrl: null, image: null, naturalWidth: 0, naturalHeight: 0,
+               crop: null, aspect: null, resultUrl: null, resultBlob: null, drag: null};
+  $("year").textContent = new Date().getFullYear();
+
+  function setStatus(message, isError) {
+    status.textContent = message;
+    status.classList.toggle("error", !!isError);
+    status.classList.toggle("success", !isError && !!state.file);
+  }
+  function stageSize() { return {w: stage.clientWidth, h: stage.clientHeight}; }
+  function originalCrop() {
+    var s = stageSize();
+    return toOriginalPixels(state.crop, s.w, s.h, state.naturalWidth, state.naturalHeight);
+  }
+  function drawCropBox() {
+    if (!state.crop) return;
+    cropBox.style.left = state.crop.x + "px";
+    cropBox.style.top = state.crop.y + "px";
+    cropBox.style.width = state.crop.w + "px";
+    cropBox.style.height = state.crop.h + "px";
+    var o = originalCrop();
+    cropStats.textContent = "Crop: " + o.w + " × " + o.h + " px · starts at " + o.x + ", " + o.y +
+      " · original " + state.naturalWidth + " × " + state.naturalHeight + " px";
+    cropBox.setAttribute("aria-valuetext", o.w + " by " + o.h + " pixels");
+  }
+  var previewTimer = null;
+  function schedulePreview() {
+    window.clearTimeout(previewTimer);
+    previewTimer = window.setTimeout(updatePreview, 120);
+  }
+  function makeCroppedBlob() {
+    return new Promise(function (resolve, reject) {
+      var o = originalCrop();
+      var mime = outputFormat.value;
+      var canvas = document.createElement("canvas");
+      canvas.width = o.w; canvas.height = o.h;
+      var context = canvas.getContext("2d", {alpha: mime !== "image/jpeg"});
+      if (!context) { reject(new Error("Canvas is unavailable in this browser.")); return; }
+      if (mime === "image/jpeg") {
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, o.w, o.h);
+      }
+      context.drawImage(state.image, o.x, o.y, o.w, o.h, 0, 0, o.w, o.h);
+      try {
+        canvas.toBlob(function (blob) {
+          canvas.width = 0; canvas.height = 0;
+          if (!blob) { reject(new Error("The browser could not create the cropped image.")); return; }
+          resolve({blob: blob, width: o.w, height: o.h});
+        }, mime, Number(qualityInput.value) / 100);
+      } catch (e) { reject(new Error("Cropping failed. Try a smaller image.")); }
+    });
+  }
+  async function updatePreview() {
+    if (!state.image || !state.crop) return;
+    try {
+      var made = await makeCroppedBlob();
+      if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
+      state.resultBlob = made.blob;
+      state.resultUrl = URL.createObjectURL(made.blob);
+      var img = document.createElement("img");
+      img.alt = "Cropped preview";
+      img.src = state.resultUrl;
+      resultBox.replaceChildren(img);
+      resultStats.textContent = made.width + " × " + made.height + " px · " +
+        (outputFormat.value === "image/png" ? "PNG" : "JPG") + " · " + formatBytes(made.blob.size);
+      downloadButton.disabled = false;
+    } catch (error) {
+      setStatus(error && error.message ? error.message : "Preview failed.", true);
+    }
+  }
+  function setCrop(crop, preview) {
+    var s = stageSize();
+    state.crop = clampCrop(crop, s.w, s.h);
+    drawCropBox();
+    if (preview !== false) schedulePreview();
+  }
+  function applyPreset(aspect) {
+    state.aspect = aspect;
+    presetButtons.forEach(function (button) {
+      var value = button.dataset.aspect === "free" ? null : Number(button.dataset.aspect);
+      button.setAttribute("aria-pressed", String(value === aspect));
+    });
+    if (state.image) {
+      var s = stageSize();
+      setCrop(centeredCrop(s.w, s.h, aspect));
+    }
+  }
+  presetButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      applyPreset(button.dataset.aspect === "free" ? null : Number(button.dataset.aspect));
+    });
+  });
+  function loadFile(file) {
+    if (!file) return;
+    var okType = ["image/jpeg", "image/png", "image/webp"].indexOf(file.type) >= 0 ||
+      /\.(jpe?g|png|webp)$/i.test(file.name || "");
+    if (!okType || file.size === 0 || file.size > MAX_FILE_SIZE) {
+      setStatus("Please choose a JPG, PNG or WebP image up to 50 MB.", true);
+      return;
+    }
+    if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+    if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
+    state.file = file;
+    state.objectUrl = URL.createObjectURL(file);
+    state.resultUrl = null; state.resultBlob = null;
+    var image = new Image();
+    image.onload = function () {
+      state.image = image;
+      state.naturalWidth = image.naturalWidth;
+      state.naturalHeight = image.naturalHeight;
+      stageImage.src = state.objectUrl;
+      stage.hidden = false;
+      stageEmpty.hidden = true;
+      resetButton.disabled = false;
+      var original = document.createElement("img");
+      original.alt = "Original preview";
+      original.src = state.objectUrl;
+      originalBox.replaceChildren(original);
+      originalStats.textContent = state.naturalWidth + " × " + state.naturalHeight + " px · " + formatBytes(file.size);
+      // Wait a frame so the stage has its final displayed size.
+      requestAnimationFrame(function () {
+        var s = stageSize();
+        setCrop(centeredCrop(s.w, s.h, state.aspect));
+        setStatus("Drag the crop box or its handles, then download your cropped image.");
+      });
+    };
+    image.onerror = function () {
+      setStatus("The image could not be opened. It may be damaged or in an unsupported format.", true);
+    };
+    image.src = state.objectUrl;
+  }
+  fileInput.addEventListener("change", function () { loadFile(fileInput.files[0]); });
+
+  cropBox.addEventListener("pointerdown", function (event) {
+    if (!state.crop) return;
+    var handle = event.target.dataset ? event.target.dataset.handle : null;
+    state.drag = {mode: handle || "move", startX: event.clientX, startY: event.clientY,
+                  startCrop: {x: state.crop.x, y: state.crop.y, w: state.crop.w, h: state.crop.h}};
+    cropBox.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  cropBox.addEventListener("pointermove", function (event) {
+    if (!state.drag) return;
+    var s = stageSize();
+    var dx = event.clientX - state.drag.startX;
+    var dy = event.clientY - state.drag.startY;
+    if (state.drag.mode === "move") setCrop(moveCrop(state.drag.startCrop, dx, dy, s.w, s.h), false);
+    else setCrop(resizeCrop(state.drag.startCrop, state.drag.mode, dx, dy, s.w, s.h, state.aspect), false);
+  });
+  function endDrag() {
+    if (!state.drag) return;
+    state.drag = null;
+    schedulePreview();
+  }
+  cropBox.addEventListener("pointerup", endDrag);
+  cropBox.addEventListener("pointercancel", endDrag);
+  cropBox.addEventListener("keydown", function (event) {
+    if (!state.crop) return;
+    var step = event.shiftKey ? 0 : 1;
+    var resizeStep = event.shiftKey ? 5 : 0;
+    var s = stageSize();
+    var handled = true;
+    if (event.key === "ArrowLeft") setCrop(event.shiftKey ? resizeCrop(state.crop, "e", -resizeStep, 0, s.w, s.h, state.aspect) : moveCrop(state.crop, -step, 0, s.w, s.h));
+    else if (event.key === "ArrowRight") setCrop(event.shiftKey ? resizeCrop(state.crop, "e", resizeStep, 0, s.w, s.h, state.aspect) : moveCrop(state.crop, step, 0, s.w, s.h));
+    else if (event.key === "ArrowUp") setCrop(event.shiftKey ? resizeCrop(state.crop, "s", 0, -resizeStep, s.w, s.h, state.aspect) : moveCrop(state.crop, 0, -step, s.w, s.h));
+    else if (event.key === "ArrowDown") setCrop(event.shiftKey ? resizeCrop(state.crop, "s", 0, resizeStep, s.w, s.h, state.aspect) : moveCrop(state.crop, 0, step, s.w, s.h));
+    else handled = false;
+    if (handled) event.preventDefault();
+  });
+  var lastStageWidth = 0;
+  window.addEventListener("resize", function () {
+    if (!state.image || !state.crop) return;
+    var s = stageSize();
+    if (lastStageWidth && s.w !== lastStageWidth) {
+      var ratio = s.w / lastStageWidth;
+      setCrop({x: state.crop.x * ratio, y: state.crop.y * ratio,
+               w: state.crop.w * ratio, h: state.crop.h * ratio}, false);
+    }
+    lastStageWidth = s.w;
+    drawCropBox();
+  });
+  qualityInput.addEventListener("input", function () {
+    qualityValue.textContent = qualityInput.value + "%";
+    schedulePreview();
+  });
+  outputFormat.addEventListener("change", schedulePreview);
+  resetButton.addEventListener("click", function () {
+    if (!state.image) return;
+    var s = stageSize();
+    setCrop(centeredCrop(s.w, s.h, state.aspect));
+    setStatus("Crop reset.");
+  });
+  downloadButton.addEventListener("click", async function () {
+    if (!state.image) return;
+    downloadButton.disabled = true;
+    try {
+      var made = await makeCroppedBlob();
+      var url = URL.createObjectURL(made.blob);
+      var link = document.createElement("a");
+      link.href = url;
+      link.download = safeBaseName(state.file.name) + "-cropped." +
+        (outputFormat.value === "image/png" ? "png" : "jpg");
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      setStatus("Downloaded " + link.download + " (" + made.width + " × " + made.height + " px, " + formatBytes(made.blob.size) + ").");
+    } catch (error) {
+      setStatus(error && error.message ? error.message : "Download failed.", true);
+    } finally {
+      downloadButton.disabled = false;
+    }
+  });
+  window.addEventListener("beforeunload", function () {
+    if (state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+    if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"80b34a467198469e92e3636312d38b9f"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
