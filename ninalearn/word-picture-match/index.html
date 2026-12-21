@@ -76,8 +76,8 @@ fr:{country:'🌍 Accent anglais',lang:'🗣️ Ma langue',round:(a,b)=>`Manche 
 de:{country:'🌍 Englischer Akzent',lang:'🗣️ Meine Sprache',round:(a,b)=>`Runde ${a} / ${b}`,hint:'💡 Übersetzungen zeigen',next:'Nächste Runde ➜',finish:'🎉 Toll! Kategorie geschafft',again:'Nochmal spielen',great:'Richtig! ⭐',try:'Versuch es noch einmal',pick:'Tippe auf ein Wort und dann auf sein Bild'}};
 const $=id=>document.getElementById(id);
 let cat=Object.keys(DATA.categories)[0],round=0,stars=0,streak=0,selected=null,matched=0,showTr=false;
-let country=localStorage.getItem('wpm-country')||'GB',lang=localStorage.getItem('wpm-lang')||'th';
-if(!COUNTRIES.some(c=>c.id===country))country='GB'; if(!LANGS.some(l=>l.id===lang))lang='th';
+let country=localStorage.getItem('ninalearn-target-country')||localStorage.getItem('wpm-country')||'US',lang=localStorage.getItem('ninalearn-native-language')||localStorage.getItem('wpm-lang')||'th';
+if(!COUNTRIES.some(c=>c.id===country))country='US'; if(!LANGS.some(l=>l.id===lang))lang='th';
 const t=()=>UI[lang];
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 let voices=[];function loadVoices(){try{voices=speechSynthesis.getVoices();}catch(e){}}
@@ -127,7 +127,9 @@ else{$('feedback').textContent=t().finish;nb.textContent=t().again;nb.onclick=()
 }else{streak=0;$('streakStat').textContent='🔥 0';$('feedback').textContent=t().try;el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),400);}
 }
 $('hintBtn').onclick=()=>{showTr=!showTr;document.querySelectorAll('[data-tr]').forEach(x=>{if(!x.closest('.card').classList.contains('done'))x.hidden=!showTr;});};
-$('country').onchange=e=>{country=e.target.value;localStorage.setItem('wpm-country',country);};
-$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem('wpm-lang',lang);renderSelectors();startRound();};
+$('country').onchange=e=>{country=e.target.value;localStorage.setItem('wpm-country',country);localStorage.setItem('ninalearn-target-country',country);};
+$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem('wpm-lang',lang);localStorage.setItem('ninalearn-native-language',lang);localStorage.setItem('ninalearn-language',lang==='pt'?'pt-PT':lang);renderSelectors();startRound();};
 renderSelectors();startRound();
-</script></body></html>
+</script>
+<script src="/ninalearn/assets/language-system.js" defer></script>
+</body></html>
