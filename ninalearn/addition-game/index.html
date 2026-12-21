@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ff">
+<meta name="description" content="Free addition game for kids and brain training: big easy-to-read numbers, picture counting help, number line, levels by age, practice and timed modes, stars and streaks. No ads.">
+<link rel="canonical" href="https://ninatools.com/ninalearn/addition-game/">
+<meta property="og:type" content="website"><meta property="og:title" content="Addition Game – Big Number Maths for Kids | NinaLearn">
+<meta property="og:description" content="Practise addition with huge numbers, counting pictures and a number line. Levels for ages 4 to adult brain training. Free, no ads.">
+<meta property="og:url" content="https://ninatools.com/ninalearn/addition-game/">
+<title>Addition Game – Big Number Maths for Kids & Brain Training | NinaLearn</title>
+<style>
+*{box-sizing:border-box}:root{--ink:#192033;--muted:#5b657d;--purple:#6d5ce7;--pd:#5946d2;--line:#e5e6f0;--green:#168653;--red:#bd4052;--amber:#b45309}
+body{margin:0;background:linear-gradient(180deg,#e0f2fe 0,#f8f9fd 360px);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+header{background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);padding:14px 18px}.nav{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:9px;align-items:center;color:var(--ink);text-decoration:none;font-size:21px;font-weight:850}.logo{width:38px;height:38px;border-radius:12px;background:var(--purple);color:#fff;display:grid;place-items:center}nav a{color:var(--purple);font-weight:800;text-decoration:none}
+main{width:min(880px,100%);margin:auto;padding:28px 16px 55px}.intro{text-align:center;margin-bottom:18px}.eyebrow{display:inline-block;background:#e0f2fe;color:#0369a1;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.6px}
+h1{font-size:clamp(32px,6vw,46px);margin:12px 0 6px;letter-spacing:-.8px}.intro p{color:var(--muted);font-size:18px;margin:0}
+.game{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(16px,4vw,30px);box-shadow:0 14px 38px rgba(39,34,91,.08)}
+.selectors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}@media(max-width:560px){.selectors{grid-template-columns:1fr}}
+label{font-size:14px;font-weight:900;color:var(--muted);display:block;margin-bottom:5px}select{width:100%;min-height:56px;padding:12px;border:2px solid #d9d3ff;border-radius:14px;font:inherit;font-size:18px;font-weight:800;background:#fbfaff}
+.groupLabel{font-weight:900;color:var(--muted);margin:16px 0 8px;font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:9px}.pill{min-height:56px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-size:18px;font-weight:900;cursor:pointer}.pill.on{background:var(--purple);color:#fff;border-color:var(--purple)}.pill:focus-visible,button:focus-visible,select:focus-visible{outline:4px solid #f59e0b;outline-offset:2px}
+.topline{display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;margin:20px 0 10px}.stat{background:#f0edff;color:var(--pd);border-radius:999px;padding:9px 15px;font-size:18px;font-weight:900}
+.progress{height:14px;background:#eef0f7;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#22c55e);transition:width .3s}
+.question{text-align:center;font-size:clamp(64px,16vw,118px);font-weight:950;letter-spacing:2px;line-height:1.08;margin:26px 0 8px;font-variant-numeric:tabular-nums}.question .qmark{color:var(--purple)}
+.objects{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:clamp(30px,7vw,46px);min-height:58px;text-align:center}.objects .plus{font-size:40px;font-weight:950;color:var(--purple)}
+.numline{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;margin:16px auto 4px;max-width:760px}.numline span{min-width:34px;padding:6px 2px;text-align:center;border-radius:9px;background:#f1f5f9;font-weight:900;font-size:17px}.numline .start{background:#fde68a}.numline .hop{background:#bbf7d0}.numline .end{background:var(--green);color:#fff}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}@media(min-width:640px){.answers{grid-template-columns:repeat(4,1fr)}}
+.answer{min-height:96px;border:3px solid #d9d3ff;background:#fbfaff;border-radius:20px;font:inherit;font-size:clamp(38px,9vw,54px);font-weight:950;cursor:pointer;font-variant-numeric:tabular-nums}.answer:hover{border-color:var(--purple)}.answer.good{background:#e8f7ee;border-color:var(--green);color:var(--green)}.answer.bad{background:#fdeef0;border-color:var(--red);color:var(--red);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.feedback{text-align:center;font-size:24px;font-weight:950;min-height:36px;margin:18px 0 6px}.center{text-align:center}
+.btn{min-height:60px;border:0;border-radius:15px;padding:14px 26px;background:var(--purple);color:#fff;font:inherit;font-size:20px;font-weight:950;cursor:pointer;margin:5px}.btn.secondary{background:#fff;color:var(--pd);border:2px solid #d9d3ff}
+.parents{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;font-size:17px}.parents h2{margin-top:0}.parents p,.parents li{color:#3d465c}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 34px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* --- Fun kid redesign --- */
+body{background:linear-gradient(160deg,#7dd3fc 0,#c4b5fd 38%,#fbcfe8 72%,#fde68a 115%);min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"✦  ●  ★  ▲  ✦  ●  ★  ♥  ✦  ●  ★  ▲  ✦  ●  ★  ♥  ✦  ●  ★  ▲";position:fixed;inset:70px -20px auto;color:rgba(255,255,255,.5);font-size:26px;letter-spacing:38px;line-height:2.6;pointer-events:none;z-index:0}
+header{position:relative;z-index:2;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:0;box-shadow:0 4px 20px rgba(80,50,160,.15)}
+.logo{background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);border-radius:14px;transform:rotate(-6deg);font-size:22px}
+main{position:relative;z-index:1;width:min(940px,100%)}
+.intro{color:#fff;text-shadow:0 2px 14px rgba(76,29,149,.35)}
+.intro h1{font-size:clamp(38px,7vw,58px);font-weight:950}
+.intro p{color:#fff;font-weight:700;font-size:clamp(17px,3vw,20px)}
+.eyebrow{background:#fff;color:#db2777;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.hero{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,26px)}
+.mascot{width:clamp(104px,22vw,168px);flex:0 0 auto;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(76,29,149,.3))}
+.mascot.celebrate{animation:jump .65s ease}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-2deg)}}
+@keyframes jump{35%{transform:translateY(-24px) rotate(5deg) scale(1.06)}70%{transform:translateY(3px)}}
+.speech{background:#fff;color:#6d28d9;border-radius:20px;padding:10px 16px;font-weight:950;font-size:clamp(16px,3vw,21px);box-shadow:0 8px 20px rgba(76,29,149,.22);position:relative;max-width:300px;text-shadow:none}
+.speech::before{content:"";position:absolute;left:-10px;top:50%;border:6px solid transparent;border-right:12px solid #fff;border-left:0}
+.game{background:rgba(255,255,255,.96);border:4px solid #fff;border-radius:34px;box-shadow:0 24px 55px rgba(76,29,149,.28);position:relative;overflow:hidden}
+.game::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:linear-gradient(90deg,#ef4444,#f59e0b,#facc15,#22c55e,#38bdf8,#8b5cf6,#ec4899)}
+select{border-color:#c4b5fd;background:#faf5ff;border-radius:16px}
+.groupLabel{color:#6d28d9;font-size:17px}
+.pill{border:3px solid #e9d5ff;background:#faf5ff;transition:transform .15s,box-shadow .15s}
+.pill:hover{transform:translateY(-3px) rotate(-1deg)}
+.pills .pill:nth-child(1).on{background:#22c55e;border-color:#16a34a}
+.pills .pill:nth-child(2).on{background:#38bdf8;border-color:#0284c7}
+.pills .pill:nth-child(3).on{background:#f59e0b;border-color:#d97706}
+.pills .pill:nth-child(4).on{background:#ec4899;border-color:#db2777}
+.pills .pill:nth-child(5).on{background:#8b5cf6;border-color:#7c3aed}
+.pill.on{color:#fff;box-shadow:0 8px 18px rgba(109,40,217,.3);transform:scale(1.04)}
+.stat{background:#fff7ed;color:#c2410c;border:2px solid #fed7aa}
+.stat:nth-child(2){background:#fefce8;color:#a16207;border-color:#fde68a}
+.stat:nth-child(3){background:#fdf2f8;color:#be185d;border-color:#fbcfe8}
+.progressWrap{position:relative;margin:22px 6px 6px}
+.progress{height:20px;background:#ede9fe;border:2px solid #ddd6fe}
+.progress i{background:repeating-linear-gradient(45deg,#22c55e 0 16px,#38bdf8 16px 32px,#f59e0b 32px 48px);border-radius:999px}
+.rocket{position:absolute;top:50%;left:0;transform:translate(-50%,-58%) rotate(38deg);font-size:34px;transition:left .45s;filter:drop-shadow(0 4px 5px rgba(0,0,0,.25));pointer-events:none}
+.questionWrap{background:linear-gradient(135deg,#eff6ff,#fdf4ff);border:3px dashed #c4b5fd;border-radius:28px;margin-top:18px;padding:8px 10px 14px;position:relative}
+.question{margin:14px 0 4px;color:#312e81}
+.question .qmark{color:#db2777;animation:pulse 1.2s infinite;display:inline-block}
+@keyframes pulse{50%{transform:scale(1.14) rotate(4deg)}}
+.answers{gap:16px}
+.answer{border:0;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.22);box-shadow:0 9px 0 rgba(0,0,0,.18),0 16px 26px rgba(76,29,149,.18);transition:transform .13s,box-shadow .13s}
+.answer:nth-child(1){background:linear-gradient(145deg,#fb7185,#e11d48)}
+.answer:nth-child(2){background:linear-gradient(145deg,#38bdf8,#2563eb)}
+.answer:nth-child(3){background:linear-gradient(145deg,#fbbf24,#f97316)}
+.answer:nth-child(4){background:linear-gradient(145deg,#34d399,#059669)}
+.answer:hover{transform:translateY(-5px) rotate(-1deg) scale(1.02)}
+.answer:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.answer.good{background:linear-gradient(145deg,#4ade80,#16a34a);color:#fff;border:4px solid #fef08a;animation:pop .5s}
+.answer.bad{background:linear-gradient(145deg,#cbd5e1,#94a3b8);color:#fff;opacity:.65}
+@keyframes pop{45%{transform:scale(1.13) rotate(2deg)}}
+.feedback{color:#6d28d9}
+.btn{background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 7px 0 #9d174d;border-radius:18px}
+.btn.secondary{background:#fff;color:#6d28d9;border:3px solid #ddd6fe;box-shadow:0 5px 0 #ddd6fe}
+.parents{border:0;border-radius:28px;box-shadow:0 16px 36px rgba(76,29,149,.18)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confettiPiece{position:absolute;top:-24px;width:12px;height:18px;border-radius:3px;animation:fall 1.7s ease-in forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.15}}
+@media(max-width:560px){.hero{flex-direction:column;gap:2px}.speech::before{left:50%;top:-14px;transform:translateX(-50%);border:6px solid transparent;border-bottom:12px solid #fff}.answers{grid-template-columns:repeat(2,1fr)}.answer{min-height:92px}}
+@media(min-width:700px) and (max-width:1100px){main{width:min(900px,100%)}.question{font-size:104px}}
+</style></head><body>
+<header><div class="nav"><a class="brand" href="../"><span class="logo">N</span>NinaLearn</a><nav><a href="../">All games</a></nav></div></header>
+<main>
+<div class="intro"><span class="eyebrow">BIG NUMBERS • NO ADS</span>
+<div class="hero"><svg class="mascot" id="mascot" viewBox="0 0 200 200" role="img" aria-label="Nina the owl mascot"><ellipse cx="100" cy="112" rx="68" ry="72" fill="#8b5cf6"/><ellipse cx="100" cy="132" rx="42" ry="46" fill="#ede9fe"/><path d="M38 58 L62 30 L76 62 ZM162 58 L138 30 L124 62 Z" fill="#7c3aed"/><circle cx="72" cy="94" r="27" fill="#fff"/><circle cx="128" cy="94" r="27" fill="#fff"/><circle cx="74" cy="96" r="12" fill="#1e1b4b"/><circle cx="126" cy="96" r="12" fill="#1e1b4b"/><circle cx="78" cy="91" r="4" fill="#fff"/><circle cx="130" cy="91" r="4" fill="#fff"/><path d="M88 116 L112 116 L100 132 Z" fill="#f59e0b"/><circle cx="48" cy="122" r="11" fill="#f9a8d4"/><circle cx="152" cy="122" r="11" fill="#f9a8d4"/><path d="M34 112 Q4 92 18 62 Q48 74 48 108Z" fill="#a78bfa"/><path d="M166 112 Q196 82 178 50 Q150 70 152 108Z" fill="#a78bfa"/><text x="100" y="158" text-anchor="middle" font-size="34" font-weight="900" fill="#db2777">1+2</text><ellipse cx="76" cy="188" rx="16" ry="7" fill="#f59e0b"/><ellipse cx="124" cy="188" rx="16" ry="7" fill="#f59e0b"/></svg><div><h1>➕ Addition Game</h1><div class="speech" id="speech">Hi! I’m Nina 🦉 Let’s add together!</div></div></div>
+<p id="introText">Add the numbers. Big, clear characters for young children, older eyes and brain training.</p></div>
+
+<section class="game" aria-label="Addition game">
+<div class="selectors">
+<div><label id="accentLabel" for="accent">🌍 English accent</label><select id="accent">
+<option value="en-GB">🇬🇧 United Kingdom</option><option value="en-US">🇺🇸 USA</option><option value="en-AU">🇦🇺 Australia</option><option value="en-CA">🇨🇦 Canada</option></select></div>
+<div><label id="langLabel" for="lang">🗣️ My language</label><select id="lang">
+<option value="th">🇹🇭 ไทย</option><option value="en">English</option><option value="pt">🇵🇹 Português</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option></select></div>
+</div>
+
+<div class="groupLabel" id="levelLabel">Level</div><div class="pills" id="levels"></div>
+<div class="groupLabel" id="modeLabel">Mode</div><div class="pills" id="modes"></div>
+
+<div class="topline"><span class="stat" id="roundStat"></span><span class="stat" id="starStat">⭐ 0</span><span class="stat" id="streakStat">🔥 0</span><span class="stat" id="timeStat" hidden>⏱️ 60</span></div>
+<div class="progressWrap"><div class="progress"><i id="bar"></i></div><span class="rocket" id="rocket" aria-hidden="true">🚀</span></div>
+
+<div class="questionWrap"><div class="question" id="question" aria-live="polite"></div>
+<div class="objects" id="objects" aria-hidden="true"></div>
+<div class="numline" id="numline" aria-hidden="true"></div></div>
+<div class="answers" id="answers"></div>
+<p class="feedback" id="feedback" aria-live="polite"></p>
+<div class="center">
+<button class="btn secondary" id="howBtn">🗣️ <span id="howText">How to play</span></button>
+<button class="btn secondary" id="listenBtn">🔊 <span id="listenText">Listen</span></button>
+<button class="btn secondary" id="hintBtn">💡 <span id="hintText">Hint</span></button>
+<button class="btn" id="nextBtn" hidden></button>
+<button class="btn" id="againBtn" hidden></button>
+</div>
+</section>
+
+<section class="parents">
+<h2>สำหรับผู้ปกครองและครู / For parents & teachers</h2>
+<p>เกมบวกเลขตัวอักษรและตัวเลขขนาดใหญ่ ปุ่มกดใหญ่ เหมาะกับเด็กเล็ก ผู้สูงอายุ และผู้อยากฝึกสมอง ไม่มีโฆษณาในหน้าเด็ก เลือกระดับตามอายุ ฝึกแบบไม่จับเวลาหรือจับเวลา 60 วินาที มีภาพช่วยนับและเส้นจำนวนเป็นคำใบ้ เสียงแนะนำวิธีเล่นและผลตอบรับตามภาษาแม่ที่เลือก ส่วนโจทย์คณิตอ่านเป็นภาษาอังกฤษตามสำเนียงที่เลือก</p>
+<p>Big-number addition with large tap targets for young children, older eyes and brain training. Choose a level by age, practise without pressure or play a 60-second timed round. Voice instructions and feedback follow the selected native language, while maths questions are read in English with the chosen accent. Counting pictures and a number line help children see <em>why</em> the answer works — not just guess. No ads on this kids page.</p>
+<ul>
+<li><strong>Ages 4–5:</strong> sums to 5 with counting pictures always shown.</li>
+<li><strong>Ages 6–7:</strong> sums to 10, pictures on hint.</li>
+<li><strong>Ages 8–9:</strong> sums to 20, crossing ten.</li>
+<li><strong>Ages 10+ / brain training:</strong> two-digit addition to 100.</li>
+<li><strong>Challenge:</strong> larger two-digit sums to 200 for fast thinkers.</li>
+</ul>
+</section>
+</main><div id="confetti" aria-hidden="true"></div>
+<footer>NinaLearn • Addition Game • ninatools.com</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const LEVELS=[
+ {id:"l1",max:5,min:1,pics:"always",label:{th:"4–5 ปี · ถึง 5",en:"Ages 4–5 · to 5",pt:"4–5 anos · até 5",es:"4–5 años · hasta 5",fr:"4–5 ans · jusqu'à 5",de:"4–5 Jahre · bis 5"}},
+ {id:"l2",max:10,min:1,pics:"hint",label:{th:"6–7 ปี · ถึง 10",en:"Ages 6–7 · to 10",pt:"6–7 anos · até 10",es:"6–7 años · hasta 10",fr:"6–7 ans · jusqu'à 10",de:"6–7 Jahre · bis 10"}},
+ {id:"l3",max:20,min:5,pics:"hint",label:{th:"8–9 ปี · ถึง 20",en:"Ages 8–9 · to 20",pt:"8–9 anos · até 20",es:"8–9 años · hasta 20",fr:"8–9 ans · jusqu'à 20",de:"8–9 Jahre · bis 20"}},
+ {id:"l4",max:100,min:11,pics:"line",label:{th:"10 ปี+ · ถึง 100",en:"Ages 10+ · to 100",pt:"10+ anos · até 100",es:"10+ años · hasta 100",fr:"10 ans+ · jusqu'à 100",de:"10+ Jahre · bis 100"}},
+ {id:"l5",max:200,min:35,pics:"line",label:{th:"ท้าทาย · ถึง 200",en:"Challenge · to 200",pt:"Desafio · até 200",es:"Reto · hasta 200",fr:"Défi · jusqu'à 200",de:"Herausforderung · bis 200"}}
+];
+const T={
+th:{intro:"บวกตัวเลขกัน ตัวใหญ่ชัดเจน สำหรับเด็กเล็ก ผู้สูงอายุ และฝึกสมอง",accent:"🌍 สำเนียงอังกฤษ",lang:"🗣️ ภาษาของฉัน",level:"ระดับ",mode:"โหมด",practice:"ฝึกสบาย ๆ",timed:"จับเวลา 60 วิ",round:"ข้อ",listen:"ฟังโจทย์",how:"วิธีเล่น",howVoice:"วิธีเล่น เลือกระดับและโหมด แล้วแตะคำตอบที่ถูกต้อง กดคำใบ้ได้ถ้าต้องการตัวช่วย",correctVoice:"เก่งมาก ถูกต้อง",tryVoice:"ลองอีกครั้งนะ",hintVoice:"นี่คือคำใบ้ ลองนับภาพหรือใช้เส้นจำนวนดูนะ",finishVoice:"จบรอบแล้ว เก่งมาก",hint:"คำใบ้",next:"ข้อต่อไป ➜",again:"เล่นอีกครั้ง",great:"เก่งมาก! 🎉",try:"ลองอีกครั้งนะ 💪",done:"จบรอบแล้ว!",score:"คะแนน",plus:"บวก",equals:"เท่ากับเท่าไร"},
+en:{intro:"Add the numbers. Big, clear characters for young children, older eyes and brain training.",accent:"🌍 English accent",lang:"🗣️ My language",level:"Level",mode:"Mode",practice:"Practice",timed:"Timed 60s",round:"Question",listen:"Listen",how:"How to play",howVoice:"How to play. Choose a level and mode, then tap the correct answer. Use a hint if you need help.",correctVoice:"Great job, that is correct.",tryVoice:"Try again.",hintVoice:"Here is a hint. Count the pictures or use the number line.",finishVoice:"Round finished. Well done!",hint:"Hint",next:"Next ➜",again:"Play again",great:"Great job! 🎉",try:"Try again 💪",done:"Round finished!",score:"Score",plus:"plus",equals:"equals what"},
+pt:{intro:"Some os números. Caracteres grandes e claros para crianças e treino cerebral.",accent:"🌍 Sotaque inglês",lang:"🗣️ O meu idioma",level:"Nível",mode:"Modo",practice:"Praticar",timed:"60 segundos",round:"Pergunta",listen:"Ouvir",how:"Como jogar",howVoice:"Como jogar. Escolhe um nível e um modo, depois toca na resposta correta. Usa uma dica se precisares de ajuda.",correctVoice:"Muito bem, está correto.",tryVoice:"Tenta outra vez.",hintVoice:"Aqui está uma dica. Conta as imagens ou usa a reta numérica.",finishVoice:"Ronda terminada. Muito bem!",hint:"Dica",next:"Seguinte ➜",again:"Jogar outra vez",great:"Muito bem! 🎉",try:"Tenta outra vez 💪",done:"Ronda terminada!",score:"Pontos",plus:"mais",equals:"é igual a quanto"},
+es:{intro:"Suma los números. Caracteres grandes y claros para niños y entrenamiento mental.",accent:"🌍 Acento inglés",lang:"🗣️ Mi idioma",level:"Nivel",mode:"Modo",practice:"Practicar",timed:"60 segundos",round:"Pregunta",listen:"Escuchar",how:"Cómo jugar",howVoice:"Cómo jugar. Elige un nivel y un modo, luego toca la respuesta correcta. Usa una pista si necesitas ayuda.",correctVoice:"Muy bien, es correcto.",tryVoice:"Inténtalo otra vez.",hintVoice:"Aquí tienes una pista. Cuenta las imágenes o usa la recta numérica.",finishVoice:"Ronda terminada. ¡Muy bien!",hint:"Pista",next:"Siguiente ➜",again:"Jugar otra vez",great:"¡Muy bien! 🎉",try:"Inténtalo otra vez 💪",done:"¡Ronda terminada!",score:"Puntos",plus:"más",equals:"es igual a cuánto"},
+fr:{intro:"Additionne les nombres. De grands caractères clairs pour les enfants et l'entraînement cérébral.",accent:"🌍 Accent anglais",lang:"🗣️ Ma langue",level:"Niveau",mode:"Mode",practice:"S'entraîner",timed:"60 secondes",round:"Question",listen:"Écouter",how:"Comment jouer",howVoice:"Comment jouer. Choisis un niveau et un mode, puis touche la bonne réponse. Utilise un indice si tu as besoin d’aide.",correctVoice:"Bravo, c’est correct.",tryVoice:"Essaie encore.",hintVoice:"Voici un indice. Compte les images ou utilise la droite numérique.",finishVoice:"Manche terminée. Bravo !",hint:"Indice",next:"Suivant ➜",again:"Rejouer",great:"Bravo ! 🎉",try:"Essaie encore 💪",done:"Manche terminée !",score:"Score",plus:"plus",equals:"égale combien"},
+de:{intro:"Addiere die Zahlen. Große, klare Zeichen für Kinder und Gehirntraining.",accent:"🌍 Englischer Akzent",lang:"🗣️ Meine Sprache",level:"Stufe",mode:"Modus",practice:"Üben",timed:"60 Sekunden",round:"Frage",listen:"Anhören",how:"So wird gespielt",howVoice:"So wird gespielt. Wähle eine Stufe und einen Modus und tippe dann auf die richtige Antwort. Nutze einen Tipp, wenn du Hilfe brauchst.",correctVoice:"Toll gemacht, das ist richtig.",tryVoice:"Versuch es noch einmal.",hintVoice:"Hier ist ein Tipp. Zähle die Bilder oder nutze den Zahlenstrahl.",finishVoice:"Runde fertig. Toll gemacht!",hint:"Tipp",next:"Weiter ➜",again:"Nochmal spielen",great:"Toll gemacht! 🎉",try:"Versuch es noch einmal 💪",done:"Runde fertig!",score:"Punkte",plus:"plus",equals:"ist wie viel"}
+};
+const OBJECTS=["🍎","⭐","🐥","🎈","🍓","🐢","🌸","⚽"];
+let lang=localStorage.getItem("ninalearn-lang")||"th"; if(!T[lang])lang="th";
+let accent=localStorage.getItem("ninalearn-accent")||"en-GB";
+let level=LEVELS[1], mode="practice", a=0,b=0,answer=0,round=0,total=10,stars=0,streak=0,locked=false,hintUsed=false,timer=null,timeLeft=60,finished=false;
+$("lang").value=lang;$("accent").value=accent;
+const rnd=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+function shuffle(x){for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+const NATIVE_TTS={th:"th-TH",en:null,pt:"pt-PT",es:"es-ES",fr:"fr-FR",de:"de-DE"};
+function utterance(text,tag){const u=new SpeechSynthesisUtterance(text);u.lang=tag;u.rate=.88;u.pitch=1.08;const voices=speechSynthesis.getVoices();const norm=x=>(x||"").replace("_","-").toLowerCase();const pref=voices.find(v=>norm(v.lang)===norm(tag))||voices.find(v=>norm(v.lang).startsWith(norm(tag).slice(0,2)));if(pref)u.voice=pref;return u}
+function speakSeq(parts){try{speechSynthesis.cancel();parts.forEach(([text,tag])=>speechSynthesis.speak(utterance(text,tag)))}catch(e){}}
+function speak(text){speakSeq([[text,accent]])}
+function speakNative(text){speakSeq([[text,NATIVE_TTS[lang]||accent]])}
+function renderPills(){
+ const t=T[lang];
+ $("levels").innerHTML="";LEVELS.forEach(l=>{const btn=document.createElement("button");btn.className="pill"+(l===level?" on":"");btn.textContent=["🌱 ","🍎 ","🚀 ","🏆 ","👑 "][LEVELS.indexOf(l)]+(l.label[lang]||l.label.en);btn.onclick=()=>{level=l;start()};$("levels").appendChild(btn)});
+ $("modes").innerHTML="";[["practice","🎈 "+t.practice],["timed","⏰ "+t.timed]].forEach(([id,label])=>{const btn=document.createElement("button");btn.className="pill"+(mode===id?" on":"");btn.textContent=label;btn.onclick=()=>{mode=id;start()};$("modes").appendChild(btn)});
+}
+function applyLang(){
+ const t=T[lang];document.documentElement.lang=lang;
+ $("introText").textContent=t.intro;$("accentLabel").textContent=t.accent;$("langLabel").textContent=t.lang;
+ $("levelLabel").textContent=t.level;$("modeLabel").textContent=t.mode;$("listenText").textContent=t.listen;$("howText").textContent=t.how;$("hintText").textContent=t.hint;
+ $("nextBtn").textContent=t.next;$("againBtn").textContent=t.again;renderPills();updateStats();
+}
+function updateStats(){
+ const t=T[lang];
+ $("roundStat").textContent=mode==="timed"?`${t.score} ${stars}`:`${t.round} ${Math.min(round+1,total)} / ${total}`;
+ $("starStat").textContent="⭐ "+stars;$("streakStat").textContent="🔥 "+streak;
+ const pct=(mode==="timed"?(60-timeLeft)/60*100:round/total*100);$("bar").style.width=pct+"%";$("rocket").style.left=pct+"%";
+ $("timeStat").hidden=mode!=="timed";$("timeStat").textContent="⏱️ "+timeLeft;
+}
+function showAids(withAnswer){
+ const obj=OBJECTS[(a+b)%OBJECTS.length];
+ if(level.pics==="always"||(level.pics==="hint"&&hintUsed)){
+   $("objects").innerHTML=`<span>${obj.repeat(a)}</span><span class="plus">+</span><span>${obj.repeat(b)}</span>`;
+ } else $("objects").innerHTML="";
+ const showLine=level.pics==="line"&&hintUsed&&a<=30;
+ if(showLine||withAnswer&&a<=30){
+   let h="";const end=a+b;for(let n=Math.max(0,a-2);n<=end;n++){const cls=n===a?"start":(n===end&&withAnswer?"end":(n>a?"hop":""));h+=`<span class="${cls}">${n}</span>`}
+   $("numline").innerHTML=h;
+ } else if(!withAnswer) $("numline").innerHTML="";
+}
+function newQuestion(){
+ locked=false;hintUsed=false;finished=false;
+ answer=rnd(level.min,level.max);a=rnd(Math.max(1,Math.floor(answer/4)),answer-1);b=answer-a;
+ if(level.id==="l5"){a=rnd(35,120);b=rnd(35,120);answer=a+b}
+ $("question").innerHTML=`${a} + ${b} = <span class="qmark">?</span>`;
+ $("feedback").textContent="";$("speech").textContent="🤔 "+a+" + "+b+" = ?";$("nextBtn").hidden=true;$("againBtn").hidden=true;
+ showAids(false);
+ const opts=new Set([answer]);const spread=answer<=10?3:answer<=20?5:12;
+ while(opts.size<4){const d=answer+rnd(-spread,spread);if(d>=0&&d!==answer)opts.add(d)}
+ $("answers").innerHTML="";
+ shuffle([...opts]).forEach(v=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=v;btn.setAttribute("aria-label",v);btn.onclick=()=>choose(btn,v);$("answers").appendChild(btn)});
+ updateStats();
+}
+function burst(){const box=$("confetti");const colors=["#ef4444","#f59e0b","#facc15","#22c55e","#38bdf8","#8b5cf6","#ec4899"];for(let i=0;i<70;i++){const d=document.createElement("i");d.className="confettiPiece";d.style.left=Math.random()*100+"vw";d.style.background=colors[i%colors.length];d.style.animationDelay=(Math.random()*.35)+"s";d.style.transform=`rotate(${Math.random()*360}deg)`;box.appendChild(d);setTimeout(()=>d.remove(),2300)}const m=$("mascot");m.classList.remove("celebrate");void m.offsetWidth;m.classList.add("celebrate");$("speech").textContent="⭐ "+T[lang].great}
+function choose(btn,v){
+ if(locked||finished)return;const t=T[lang];
+ if(v===answer){
+   locked=true;btn.classList.add("good");stars+=hintUsed?1:2;streak++;
+   $("question").innerHTML=`${a} + ${b} = ${answer}`;
+   $("feedback").textContent=`${t.great} ${a} + ${b} = ${answer}`;
+   showAids(true);burst();speakSeq([[t.correctVoice,NATIVE_TTS[lang]||accent],[`${a} plus ${b} equals ${answer}`,accent]]);
+   if(mode==="timed"){updateStats();setTimeout(()=>{if(!finished)newQuestion()},650)}
+   else{$("nextBtn").hidden=false;round++;updateStats();if(round>=total)$("nextBtn").textContent=t.done}
+ }else{
+   btn.classList.add("bad");btn.disabled=true;streak=0;$("speech").textContent="💪 "+t.try;$("feedback").textContent=t.try;speakNative(t.tryVoice);updateStats();
+ }
+}
+function finishRound(){finished=true;locked=true;$("feedback").textContent=`${T[lang].done} ⭐ ${stars}`;$("againBtn").hidden=false;$("nextBtn").hidden=true;speakNative(`${T[lang].finishVoice} ${T[lang].score}: ${stars}.`)}
+function start(){
+ clearInterval(timer);round=0;stars=0;streak=0;timeLeft=60;finished=false;applyLang();newQuestion();
+ if(mode==="timed"){timer=setInterval(()=>{timeLeft--;updateStats();if(timeLeft<=0){clearInterval(timer);finishRound()}},1000)}
+}
+$("nextBtn").onclick=()=>{if(round>=total)finishRound();else newQuestion()};
+$("againBtn").onclick=start;
+$("hintBtn").onclick=()=>{hintUsed=true;showAids(false);speakNative(T[lang].hintVoice);if(level.pics==="line"&&a>30)$("feedback").textContent=`${a} + ${Math.floor(b/10)*10} = ${a+Math.floor(b/10)*10} … + ${b%10}`};
+$("howBtn").onclick=()=>speakNative(T[lang].howVoice);
+$("listenBtn").onclick=()=>speak(`${a} plus ${b} equals what?`);
+$("lang").onchange=e=>{lang=e.target.value;localStorage.setItem("ninalearn-lang",lang);applyLang();speakNative(T[lang].howVoice)};
+$("accent").onchange=e=>{accent=e.target.value;localStorage.setItem("ninalearn-accent",accent)};
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+start();
+</script>
+</body></html>
