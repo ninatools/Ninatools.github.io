@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff3e2">
+<meta name="description" content="Free division game for kids: share cupcakes equally on plates with big easy-to-read numbers, exact division with no remainders, levels by age, practice and timed modes, stars and streaks. No ads.">
+<link rel="canonical" href="https://ninatools.com/ninalearn/division-game/">
+<meta property="og:type" content="website"><meta property="og:title" content="Division Game – Share the Cupcakes! Big Number Maths for Kids | NinaLearn">
+<meta property="og:description" content="Practise exact division by sharing cupcakes equally on plates. Huge numbers, sharing-plate hints and multiplication facts. Levels for ages 6 to challenge. Free, no ads.">
+<meta property="og:url" content="https://ninatools.com/ninalearn/division-game/">
+<title>Division Game – Share the Cupcakes! Big Number Maths for Kids | NinaLearn</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NinaLearn Division Game","url":"https://ninatools.com/ninalearn/division-game/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free exact-division sharing game for kids with big numbers, plate visual aids, levels by age, practice and timed modes. No ads."}</script>
+<style>
+*{box-sizing:border-box}:root{--ink:#43302b;--muted:#7a5c52;--pink:#e75480;--pinkd:#c2185b;--orange:#f97316;--mint:#0f9d76;--cream:#fff8ec;--line:#f3ddc8;--green:#168653;--red:#bd4052}
+body{margin:0;background:linear-gradient(160deg,#fff3d6 0,#ffe4ec 42%,#ffd9b8 72%,#d9f5e8 115%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"🧁  🍕  ★  🧁  ●  🍰  ★  🧁  🍕  ★  🧁  ●  🍰  ★  🧁  🍕  ★";position:fixed;inset:78px -20px auto;color:rgba(255,255,255,.55);font-size:24px;letter-spacing:34px;line-height:2.7;pointer-events:none;z-index:0}
+header{position:relative;z-index:2;background:rgba(255,251,244,.92);backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(180,83,9,.14);padding:14px 18px}
+.nav{max-width:940px;margin:auto;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;gap:9px;align-items:center;color:var(--ink);text-decoration:none;font-size:21px;font-weight:850}.logo{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#ec4899,#34d399);color:#fff;display:grid;place-items:center;transform:rotate(-6deg);font-size:22px}nav a{color:var(--pinkd);font-weight:800;text-decoration:none}
+main{position:relative;z-index:1;width:min(940px,100%);margin:auto;padding:28px 16px 55px}.intro{text-align:center;margin-bottom:18px}
+.eyebrow{display:inline-block;background:#fff;color:var(--pinkd);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.6px;box-shadow:0 6px 16px rgba(180,83,9,.16)}
+h1{font-size:clamp(36px,7vw,56px);margin:12px 0 6px;letter-spacing:-.8px;font-weight:950;color:#7c2d12;text-shadow:0 2px 0 #fff}
+.intro p{color:#8a4b2a;font-weight:700;font-size:clamp(17px,3vw,20px);margin:6px 0 0}
+.hero{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,26px)}
+.mascot{width:clamp(112px,23vw,176px);flex:0 0 auto;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(180,83,9,.3))}
+.mascot.celebrate{animation:jump .65s ease}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-2deg)}}
+@keyframes jump{35%{transform:translateY(-24px) rotate(5deg) scale(1.06)}70%{transform:translateY(3px)}}
+.speech{background:#fff;color:var(--pinkd);border-radius:20px;padding:10px 16px;font-weight:950;font-size:clamp(16px,3vw,21px);box-shadow:0 8px 20px rgba(180,83,9,.2);position:relative;max-width:320px}
+.speech::before{content:"";position:absolute;left:-10px;top:50%;border:6px solid transparent;border-right:12px solid #fff;border-left:0}
+.game{background:rgba(255,253,248,.97);border:4px solid #fff;border-radius:34px;padding:clamp(16px,4vw,30px);box-shadow:0 24px 55px rgba(180,83,9,.24);position:relative;overflow:hidden}
+.game::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(90deg,#f9a8d4 0 34px,#fff 34px 68px,#fdba74 68px 102px,#fff 102px 136px,#6ee7b7 136px 170px,#fff 170px 204px)}
+.selectors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 14px}@media(max-width:560px){.selectors{grid-template-columns:1fr}}
+label{font-size:14px;font-weight:900;color:var(--muted);display:block;margin-bottom:5px}
+select{width:100%;min-height:56px;padding:12px;border:2px solid #f9c6d8;border-radius:16px;font:inherit;font-size:18px;font-weight:800;background:#fff7ed;color:var(--ink)}
+.groupLabel{font-weight:900;color:var(--pinkd);margin:16px 0 8px;font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:9px}.pill{min-height:56px;border:3px solid #f6dcc4;background:#fffaf2;border-radius:999px;padding:10px 18px;font:inherit;font-size:18px;font-weight:900;cursor:pointer;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.pill:hover{transform:translateY(-3px) rotate(-1deg)}
+.pills .pill:nth-child(1).on{background:#34d399;border-color:#059669}.pills .pill:nth-child(2).on{background:#fbbf24;border-color:#d97706}.pills .pill:nth-child(3).on{background:#fb923c;border-color:#ea580c}.pills .pill:nth-child(4).on{background:#ec4899;border-color:#db2777}.pills .pill:nth-child(5).on{background:#a855f7;border-color:#7e22ce}
+.pill.on{color:#fff;box-shadow:0 8px 18px rgba(194,24,91,.28);transform:scale(1.04)}
+.pill:focus-visible,button:focus-visible,select:focus-visible{outline:4px solid #f59e0b;outline-offset:2px}
+.topline{display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;margin:20px 0 10px}
+.stat{background:#fff7ed;color:#c2410c;border:2px solid #fed7aa;border-radius:999px;padding:9px 15px;font-size:18px;font-weight:900}
+.stat:nth-child(2){background:#fefce8;color:#a16207;border-color:#fde68a}.stat:nth-child(3){background:#fdf2f8;color:#be185d;border-color:#fbcfe8}.stat:nth-child(4){background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.progressWrap{position:relative;margin:22px 6px 6px}.progress{height:20px;background:#fdeeda;border:2px solid #f6dcc4;border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#ec4899 0 16px,#f97316 16px 32px,#34d399 32px 48px);border-radius:999px;transition:width .35s}
+.cupcakeRun{position:absolute;top:50%;left:0;transform:translate(-50%,-58%);font-size:34px;transition:left .45s;filter:drop-shadow(0 4px 5px rgba(0,0,0,.22));pointer-events:none}
+.questionWrap{background:linear-gradient(135deg,#fff7ed,#fdf2f8 60%,#ecfdf5);border:3px dashed #f9a8d4;border-radius:28px;margin-top:18px;padding:10px 12px 16px}
+.question{text-align:center;font-size:clamp(62px,15vw,116px);font-weight:950;letter-spacing:2px;line-height:1.08;margin:12px 0 4px;color:#7c2d12;font-variant-numeric:tabular-nums}
+.question .qmark{color:var(--pink);animation:pulse 1.2s infinite;display:inline-block}
+@keyframes pulse{50%{transform:scale(1.14) rotate(4deg)}}
+.story{text-align:center;font-size:clamp(19px,3.6vw,25px);font-weight:900;color:#9a3412;margin:4px 8px 2px}
+.plates{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:16px auto 2px;max-width:820px}
+.plate{flex:1 1 118px;max-width:168px;min-height:104px;background:radial-gradient(circle at 50% 42%,#fff 0 52%,#ffe9d2 54% 72%,#fbd9ae 100%);border:3px solid #f2b880;border-radius:50%/42%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 10px;text-align:center;box-shadow:0 6px 14px rgba(180,83,9,.16)}
+.plate .cakes{font-size:21px;line-height:1.35;letter-spacing:1px;word-break:break-all}
+.plate .each{font-size:26px;font-weight:950;color:var(--pinkd)}
+.plate .plateLabel{font-size:13px;font-weight:900;color:var(--muted);margin-top:2px}
+.factHint{text-align:center;font-size:clamp(22px,4.5vw,32px);font-weight:950;color:#047857;margin:14px 0 2px;font-variant-numeric:tabular-nums}
+.factHint:empty,.plates:empty{display:none}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}@media(min-width:640px){.answers{grid-template-columns:repeat(4,1fr)}}
+.answer{min-height:96px;border:0;border-radius:20px;font:inherit;font-size:clamp(38px,9vw,54px);font-weight:950;cursor:pointer;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.22);box-shadow:0 9px 0 rgba(0,0,0,.16),0 16px 26px rgba(180,83,9,.2);transition:transform .13s,box-shadow .13s;font-variant-numeric:tabular-nums}
+.answer:nth-child(1){background:linear-gradient(145deg,#f9a8d4,#db2777)}.answer:nth-child(2){background:linear-gradient(145deg,#fdba74,#ea580c)}.answer:nth-child(3){background:linear-gradient(145deg,#fcd34d,#f59e0b)}.answer:nth-child(4){background:linear-gradient(145deg,#6ee7b7,#059669)}
+.answer:hover{transform:translateY(-5px) rotate(-1deg) scale(1.02)}.answer:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.16)}
+.answer.good{background:linear-gradient(145deg,#4ade80,#16a34a);border:4px solid #fef08a;animation:pop .5s}
+.answer.bad{background:linear-gradient(145deg,#d6c7bd,#a89a90);opacity:.65;animation:shake .35s}
+@keyframes pop{45%{transform:scale(1.13) rotate(2deg)}}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.feedback{text-align:center;font-size:24px;font-weight:950;min-height:36px;margin:18px 0 6px;color:var(--pinkd)}.center{text-align:center}
+.btn{min-height:60px;border:0;border-radius:18px;padding:14px 26px;background:linear-gradient(135deg,#f97316,#ec4899);color:#fff;font:inherit;font-size:20px;font-weight:950;cursor:pointer;margin:5px;box-shadow:0 7px 0 #9d174d}
+.btn.secondary{background:#fff;color:var(--pinkd);border:3px solid #f9c6d8;box-shadow:0 5px 0 #f9c6d8}
+.parents{margin-top:26px;background:rgba(255,253,248,.97);border-radius:28px;padding:24px;font-size:17px;box-shadow:0 16px 36px rgba(180,83,9,.18)}
+.parents h2{margin-top:0}.parents p,.parents li{color:#5b4038}
+footer{text-align:center;color:#8a5a44;font-size:14px;padding:0 16px 34px;position:relative;z-index:1}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confettiPiece{position:absolute;top:-24px;width:12px;height:18px;border-radius:3px;animation:fall 1.7s ease-in forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.15}}
+@media(max-width:560px){.hero{flex-direction:column;gap:2px}.speech::before{left:50%;top:-14px;transform:translateX(-50%);border:6px solid transparent;border-bottom:12px solid #fff}.answer{min-height:92px}.plate{flex-basis:96px}}
+@media(min-width:700px) and (max-width:1100px){.question{font-size:104px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="nav"><a class="brand" href="../"><span class="logo">N</span>NinaLearn</a><nav><a href="../">All games</a></nav></div></header>
+<main>
+<div class="intro"><span class="eyebrow">BIG NUMBERS • NO ADS</span>
+<div class="hero"><svg class="mascot" id="mascot" viewBox="0 0 200 200" role="img" aria-label="Bunny chef mascot holding a cupcake">
+<ellipse cx="66" cy="42" rx="17" ry="40" fill="#fff" stroke="#f3c6d3" stroke-width="4" transform="rotate(-13 66 42)"/><ellipse cx="134" cy="42" rx="17" ry="40" fill="#fff" stroke="#f3c6d3" stroke-width="4" transform="rotate(13 134 42)"/>
+<ellipse cx="66" cy="46" rx="8" ry="27" fill="#f9a8d4" transform="rotate(-13 66 46)"/><ellipse cx="134" cy="46" rx="8" ry="27" fill="#f9a8d4" transform="rotate(13 134 46)"/>
+<path d="M62 74a24 20 0 1 1 14-34 26 22 0 0 1 48 0 24 20 0 1 1 14 34z" fill="#fff" stroke="#f3ddc8" stroke-width="4"/><rect x="60" y="70" width="80" height="16" rx="8" fill="#fff" stroke="#f3ddc8" stroke-width="4"/>
+<circle cx="100" cy="116" r="46" fill="#fff7ed" stroke="#f3c6d3" stroke-width="4"/>
+<circle cx="82" cy="112" r="6" fill="#43302b"/><circle cx="118" cy="112" r="6" fill="#43302b"/><circle cx="84" cy="110" r="2" fill="#fff"/><circle cx="120" cy="110" r="2" fill="#fff"/>
+<ellipse cx="100" cy="124" rx="7" ry="5" fill="#ec4899"/><path d="M100 129q0 8-10 7M100 129q0 8 10 7" fill="none" stroke="#43302b" stroke-width="3" stroke-linecap="round"/>
+<rect x="93" y="138" width="14" height="12" rx="3" fill="#fff" stroke="#e7c9b8" stroke-width="2"/>
+<circle cx="66" cy="128" r="9" fill="#fbcfe8"/><circle cx="134" cy="128" r="9" fill="#fbcfe8"/>
+<path d="M58 196q6-42 42-42t42 42z" fill="#fda4af"/><path d="M78 158h44l6 38H72z" fill="#fff"/><text x="100" y="186" text-anchor="middle" font-size="30" font-weight="900" fill="#db2777">÷</text>
+<path d="M56 168q-26-4-30-30" fill="none" stroke="#f3c6d3" stroke-width="13" stroke-linecap="round"/><path d="M144 168q26-4 30-30" fill="none" stroke="#f3c6d3" stroke-width="13" stroke-linecap="round"/>
+<g transform="translate(158 108)"><path d="M-14 12h28l-5 20h-18z" fill="#f59e0b"/><path d="M-15 12a9 9 0 0 1 6-16 11 11 0 0 1 18 0 9 9 0 0 1 6 16z" fill="#f9a8d4"/><circle cx="0" cy="-12" r="5" fill="#e11d48"/></g>
+<g transform="translate(34 116)"><circle r="17" fill="#fdba74" stroke="#ea580c" stroke-width="4"/><circle cx="-6" cy="-4" r="4" fill="#e11d48"/><circle cx="7" cy="3" r="4" fill="#e11d48"/><circle cx="-2" cy="9" r="3.5" fill="#16a34a"/></g>
+</svg><div><h1>🧁 Division Game</h1><div class="speech" id="speech">Hi! I’m Chef Bunny 🐰 Let’s share the cupcakes!</div></div></div>
+<p id="introText">Share the cupcakes equally on the plates. Big, clear numbers for young children, older eyes and brain training.</p></div>
+
+<section class="game" aria-label="Division game">
+<div class="selectors">
+<div><label id="accentLabel" for="accent">🌍 English accent</label><select id="accent">
+<option value="en-GB">🇬🇧 United Kingdom</option><option value="en-US">🇺🇸 USA</option><option value="en-AU">🇦🇺 Australia</option><option value="en-CA">🇨🇦 Canada</option></select></div>
+<div><label id="langLabel" for="lang">🗣️ My language</label><select id="lang">
+<option value="th">🇹🇭 ไทย</option><option value="en">English</option><option value="pt">🇵🇹 Português</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option></select></div>
+</div>
+
+<div class="groupLabel" id="levelLabel">Level</div><div class="pills" id="levels"></div>
+<div class="groupLabel" id="modeLabel">Mode</div><div class="pills" id="modes"></div>
+
+<div class="topline"><span class="stat" id="roundStat"></span><span class="stat" id="starStat">⭐ 0</span><span class="stat" id="streakStat">🔥 0</span><span class="stat" id="timeStat" hidden>⏱️ 60</span></div>
+<div class="progressWrap"><div class="progress"><i id="bar"></i></div><span class="cupcakeRun" id="runner" aria-hidden="true">🧁</span></div>
+
+<div class="questionWrap"><div class="question" id="question" aria-live="polite"></div>
+<p class="story" id="story"></p>
+<div class="plates" id="plates" aria-hidden="true"></div>
+<p class="factHint" id="factHint"></p></div>
+<div class="answers" id="answers"></div>
+<p class="feedback" id="feedback" aria-live="polite"></p>
+<div class="center">
+<button class="btn secondary" id="howBtn">🗣️ <span id="howText">How to play</span></button>
+<button class="btn secondary" id="listenBtn">🔊 <span id="listenText">Listen</span></button>
+<button class="btn secondary" id="hintBtn">💡 <span id="hintText">Hint</span></button>
+<button class="btn" id="nextBtn" hidden></button>
+<button class="btn" id="againBtn" hidden></button>
+</div>
+</section>
+
+<section class="parents">
+<h2>สำหรับผู้ปกครองและครู / For parents &amp; teachers</h2>
+<p>เกมหารเลขแบบแบ่งเท่า ๆ กันในร้านเบเกอรี่ ตัวเลขและปุ่มกดขนาดใหญ่ เหมาะกับเด็ก ผู้สูงอายุ และผู้อยากฝึกสมอง ไม่มีโฆษณาในหน้าเด็ก ทุกโจทย์หารลงตัว ไม่มีเศษเหลือ เลือกระดับตามอายุ ฝึกแบบไม่จับเวลา 10 ข้อ หรือจับเวลา 60 วินาที กดคำใบ้เพื่อดูจานแบ่งคัพเค้กและประโยคคูณที่ช่วยคิด เสียงแนะนำวิธีเล่นและผลตอบรับตามภาษาแม่ที่เลือก ส่วนโจทย์คณิตอ่านเป็นภาษาอังกฤษ (“divided by”) ตามสำเนียงที่เลือก</p>
+<p>Exact division as fair sharing in a bakery — no remainders, ever. Big numbers and large tap targets for young children, older eyes and brain training. Choose a level by age, practise 10 questions without pressure or play a 60-second timed round. The hint shares the cupcakes onto plates and shows the matching multiplication fact, so children see <em>why</em> the answer works. Voice instructions and feedback follow the selected native language, while maths questions are read in English (“divided by”) with the chosen accent. No ads on this kids page.</p>
+<ul>
+<li><strong>Ages 6–7:</strong> share by 2, 5 and 10; answers (quotients) up to 5.</li>
+<li><strong>Ages 7–8:</strong> divide by 2–5; quotients up to 10.</li>
+<li><strong>Ages 8–9:</strong> divide by 2–9; quotients up to 10.</li>
+<li><strong>Ages 10+:</strong> divide by 2–12; quotients up to 12.</li>
+<li><strong>Challenge:</strong> divide by 3–12 with larger quotients, 13–25 — still exact, still no remainders.</li>
+</ul>
+</section>
+</main><div id="confetti" aria-hidden="true"></div>
+<footer>NinaLearn • Division Game • ninatools.com</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+/* Exact division only: pick divisor + quotient first, dividend = divisor × quotient,
+   so every question divides exactly with no remainder. */
+const LEVELS=[
+ {id:"l1",divisors:[2,5,10],qMin:2,qMax:5,label:{th:"6–7 ปี · แบ่ง 2, 5, 10",en:"Ages 6–7 · share by 2, 5, 10",pt:"6–7 anos · por 2, 5, 10",es:"6–7 años · entre 2, 5, 10",fr:"6–7 ans · par 2, 5, 10",de:"6–7 Jahre · durch 2, 5, 10"}},
+ {id:"l2",dMin:2,dMax:5,qMin:2,qMax:10,label:{th:"7–8 ปี · หารด้วย 2–5",en:"Ages 7–8 · divide by 2–5",pt:"7–8 anos · por 2–5",es:"7–8 años · entre 2–5",fr:"7–8 ans · par 2–5",de:"7–8 Jahre · durch 2–5"}},
+ {id:"l3",dMin:2,dMax:9,qMin:2,qMax:10,label:{th:"8–9 ปี · หารด้วย 2–9",en:"Ages 8–9 · divide by 2–9",pt:"8–9 anos · por 2–9",es:"8–9 años · entre 2–9",fr:"8–9 ans · par 2–9",de:"8–9 Jahre · durch 2–9"}},
+ {id:"l4",dMin:2,dMax:12,qMin:2,qMax:12,label:{th:"10 ปี+ · หารด้วย 2–12",en:"Ages 10+ · divide by 2–12",pt:"10+ anos · por 2–12",es:"10+ años · entre 2–12",fr:"10 ans+ · par 2–12",de:"10+ Jahre · durch 2–12"}},
+ {id:"l5",dMin:3,dMax:12,qMin:13,qMax:25,label:{th:"ท้าทาย · คำตอบ 13–25",en:"Challenge · answers 13–25",pt:"Desafio · respostas 13–25",es:"Reto · respuestas 13–25",fr:"Défi · réponses 13–25",de:"Herausforderung · Antworten 13–25"}}
+];
+function pickProblem(level,rand){
+ rand=rand||Math.random;
+ const divisor=level.divisors?level.divisors[Math.floor(rand()*level.divisors.length)]
+   :level.dMin+Math.floor(rand()*(level.dMax-level.dMin+1));
+ const quotient=level.qMin+Math.floor(rand()*(level.qMax-level.qMin+1));
+ return{divisor:divisor,quotient:quotient,dividend:divisor*quotient};
+}
+const T={
+th:{intro:"แบ่งคัพเค้กใส่จานให้เท่า ๆ กัน ตัวใหญ่ชัดเจน สำหรับเด็กเล็ก ผู้สูงอายุ และฝึกสมอง",accent:"🌍 สำเนียงอังกฤษ",lang:"🗣️ ภาษาของฉัน",level:"ระดับ",mode:"โหมด",practice:"ฝึกสบาย ๆ 10 ข้อ",timed:"จับเวลา 60 วิ",round:"ข้อ",listen:"ฟังโจทย์",how:"วิธีเล่น",howVoice:"วิธีเล่น เลือกระดับและโหมด แล้วแตะคำตอบว่าคัพเค้กจานละกี่ชิ้น กดคำใบ้เพื่อดูจานแบ่งขนมได้",correctVoice:"เก่งมาก ถูกต้อง แบ่งได้เท่า ๆ กันเลย",tryVoice:"ลองอีกครั้งนะ",hintVoice:"นี่คือคำใบ้ นับคัพเค้กในจานเดียวดูสิ หรือคิดว่าจำนวนจานคูณอะไรได้เท่ากับคัพเค้กทั้งหมด",finishVoice:"จบรอบแล้ว เก่งมาก",hint:"คำใบ้",next:"ข้อต่อไป ➜",again:"เล่นอีกครั้ง",great:"เก่งมาก! 🎉",try:"ลองอีกครั้งนะ 💪",done:"จบรอบแล้ว!",score:"คะแนน",plate:"จานที่",each:"ชิ้นต่อจาน",story:(n,d)=>`แบ่งคัพเค้ก ${n} ชิ้น ใส่จาน ${d} ใบเท่า ๆ กัน จานละกี่ชิ้น?`,fact:(d,n)=>`คิดดู: ${d} × ? = ${n}`},
+en:{intro:"Share the cupcakes equally on the plates. Big, clear numbers for young children, older eyes and brain training.",accent:"🌍 English accent",lang:"🗣️ My language",level:"Level",mode:"Mode",practice:"Practice · 10",timed:"Timed 60s",round:"Question",listen:"Listen",how:"How to play",howVoice:"How to play. Choose a level and mode, then tap how many cupcakes go on each plate. Use a hint to see the sharing plates.",correctVoice:"Great job, that is correct. A fair share!",tryVoice:"Try again.",hintVoice:"Here is a hint. Count the cupcakes on one plate, or think: the number of plates times what equals all the cupcakes?",finishVoice:"Round finished. Well done!",hint:"Hint",next:"Next ➜",again:"Play again",great:"Great job! 🎉",try:"Try again 💪",done:"Round finished!",score:"Score",plate:"Plate",each:"on each plate",story:(n,d)=>`Share ${n} cupcakes equally on ${d} plates. How many on each plate?`,fact:(d,n)=>`Think: ${d} × ? = ${n}`},
+pt:{intro:"Partilha os cupcakes igualmente pelos pratos. Números grandes e claros para crianças e treino cerebral.",accent:"🌍 Sotaque inglês",lang:"🗣️ O meu idioma",level:"Nível",mode:"Modo",practice:"Praticar · 10",timed:"60 segundos",round:"Pergunta",listen:"Ouvir",how:"Como jogar",howVoice:"Como jogar. Escolhe um nível e um modo, depois toca em quantos cupcakes ficam em cada prato. Usa uma dica para ver os pratos.",correctVoice:"Muito bem, está correto. Uma partilha justa!",tryVoice:"Tenta outra vez.",hintVoice:"Aqui está uma dica. Conta os cupcakes de um prato, ou pensa: o número de pratos vezes quanto dá todos os cupcakes?",finishVoice:"Ronda terminada. Muito bem!",hint:"Dica",next:"Seguinte ➜",again:"Jogar outra vez",great:"Muito bem! 🎉",try:"Tenta outra vez 💪",done:"Ronda terminada!",score:"Pontos",plate:"Prato",each:"em cada prato",story:(n,d)=>`Partilha ${n} cupcakes igualmente por ${d} pratos. Quantos ficam em cada prato?`,fact:(d,n)=>`Pensa: ${d} × ? = ${n}`},
+es:{intro:"Reparte los cupcakes en partes iguales en los platos. Números grandes y claros para niños y entrenamiento mental.",accent:"🌍 Acento inglés",lang:"🗣️ Mi idioma",level:"Nivel",mode:"Modo",practice:"Practicar · 10",timed:"60 segundos",round:"Pregunta",listen:"Escuchar",how:"Cómo jugar",howVoice:"Cómo jugar. Elige un nivel y un modo, luego toca cuántos cupcakes van en cada plato. Usa una pista para ver los platos.",correctVoice:"Muy bien, es correcto. ¡Un reparto justo!",tryVoice:"Inténtalo otra vez.",hintVoice:"Aquí tienes una pista. Cuenta los cupcakes de un plato, o piensa: el número de platos por cuánto da todos los cupcakes.",finishVoice:"Ronda terminada. ¡Muy bien!",hint:"Pista",next:"Siguiente ➜",again:"Jugar otra vez",great:"¡Muy bien! 🎉",try:"Inténtalo otra vez 💪",done:"¡Ronda terminada!",score:"Puntos",plate:"Plato",each:"en cada plato",story:(n,d)=>`Reparte ${n} cupcakes en partes iguales en ${d} platos. ¿Cuántos hay en cada plato?`,fact:(d,n)=>`Piensa: ${d} × ? = ${n}`},
+fr:{intro:"Partage les cupcakes également sur les assiettes. De grands nombres clairs pour les enfants et l'entraînement cérébral.",accent:"🌍 Accent anglais",lang:"🗣️ Ma langue",level:"Niveau",mode:"Mode",practice:"S'entraîner · 10",timed:"60 secondes",round:"Question",listen:"Écouter",how:"Comment jouer",howVoice:"Comment jouer. Choisis un niveau et un mode, puis touche le nombre de cupcakes dans chaque assiette. Utilise un indice pour voir les assiettes.",correctVoice:"Bravo, c’est correct. Un partage équitable !",tryVoice:"Essaie encore.",hintVoice:"Voici un indice. Compte les cupcakes d’une assiette, ou réfléchis : le nombre d’assiettes fois combien donne tous les cupcakes ?",finishVoice:"Manche terminée. Bravo !",hint:"Indice",next:"Suivant ➜",again:"Rejouer",great:"Bravo ! 🎉",try:"Essaie encore 💪",done:"Manche terminée !",score:"Score",plate:"Assiette",each:"dans chaque assiette",story:(n,d)=>`Partage ${n} cupcakes également sur ${d} assiettes. Combien y en a-t-il dans chaque assiette ?`,fact:(d,n)=>`Réfléchis : ${d} × ? = ${n}`},
+de:{intro:"Teile die Cupcakes gleichmäßig auf die Teller. Große, klare Zahlen für Kinder und Gehirntraining.",accent:"🌍 Englischer Akzent",lang:"🗣️ Meine Sprache",level:"Stufe",mode:"Modus",practice:"Üben · 10",timed:"60 Sekunden",round:"Frage",listen:"Anhören",how:"So wird gespielt",howVoice:"So wird gespielt. Wähle eine Stufe und einen Modus und tippe dann, wie viele Cupcakes auf jedem Teller liegen. Nutze einen Tipp, um die Teller zu sehen.",correctVoice:"Toll gemacht, das ist richtig. Fair geteilt!",tryVoice:"Versuch es noch einmal.",hintVoice:"Hier ist ein Tipp. Zähle die Cupcakes auf einem Teller, oder überlege: die Anzahl der Teller mal wie viel ergibt alle Cupcakes?",finishVoice:"Runde fertig. Toll gemacht!",hint:"Tipp",next:"Weiter ➜",again:"Nochmal spielen",great:"Toll gemacht! 🎉",try:"Versuch es noch einmal 💪",done:"Runde fertig!",score:"Punkte",plate:"Teller",each:"auf jedem Teller",story:(n,d)=>`Teile ${n} Cupcakes gleichmäßig auf ${d} Teller. Wie viele sind auf jedem Teller?`,fact:(d,n)=>`Überlege: ${d} × ? = ${n}`}
+};
+let lang=localStorage.getItem("ninalearn-lang")||"th"; if(!T[lang])lang="th";
+let accent=localStorage.getItem("ninalearn-accent")||"en-GB";
+if(!["en-GB","en-US","en-AU","en-CA"].includes(accent))accent="en-GB";
+let level=LEVELS[0],mode="practice",dividend=0,divisor=1,answer=0,round=0,total=10,stars=0,streak=0,locked=false,hintUsed=false,timer=null,timeLeft=60,finished=false;
+$("lang").value=lang;$("accent").value=accent;
+const rnd=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+function shuffle(x){for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+const NATIVE_TTS={th:"th-TH",en:null,pt:"pt-PT",es:"es-ES",fr:"fr-FR",de:"de-DE"};
+function utterance(text,tag){const u=new SpeechSynthesisUtterance(text);u.lang=tag;u.rate=.88;u.pitch=1.08;const voices=speechSynthesis.getVoices();const norm=x=>(x||"").replace("_","-").toLowerCase();const pref=voices.find(v=>norm(v.lang)===norm(tag))||voices.find(v=>norm(v.lang).startsWith(norm(tag).slice(0,2)));if(pref)u.voice=pref;return u}
+function speakSeq(parts){try{speechSynthesis.cancel();parts.forEach(([text,tag])=>speechSynthesis.speak(utterance(text,tag)))}catch(e){}}
+function speak(text){speakSeq([[text,accent]])}
+function speakNative(text){speakSeq([[text,NATIVE_TTS[lang]||accent]])}
+function renderPills(){
+ const t=T[lang];
+ $("levels").innerHTML="";LEVELS.forEach((l,i)=>{const btn=document.createElement("button");btn.className="pill"+(l===level?" on":"");btn.textContent=["🌱 ","🧁 ","🍰 ","🏆 ","👑 "][i]+(l.label[lang]||l.label.en);btn.onclick=()=>{level=l;start()};$("levels").appendChild(btn)});
+ $("modes").innerHTML="";[["practice","🎈 "+t.practice],["timed","⏰ "+t.timed]].forEach(([id,label])=>{const btn=document.createElement("button");btn.className="pill"+(mode===id?" on":"");btn.textContent=label;btn.onclick=()=>{mode=id;start()};$("modes").appendChild(btn)});
+}
+function applyLang(){
+ const t=T[lang];document.documentElement.lang=lang;
+ $("introText").textContent=t.intro;$("accentLabel").textContent=t.accent;$("langLabel").textContent=t.lang;
+ $("levelLabel").textContent=t.level;$("modeLabel").textContent=t.mode;$("listenText").textContent=t.listen;$("howText").textContent=t.how;$("hintText").textContent=t.hint;
+ $("nextBtn").textContent=t.next;$("againBtn").textContent=t.again;renderPills();updateStats();
+ if(dividend)$("story").textContent=t.story(dividend,divisor);
+}
+function updateStats(){
+ const t=T[lang];
+ $("roundStat").textContent=mode==="timed"?`${t.score} ${stars}`:`${t.round} ${Math.min(round+1,total)} / ${total}`;
+ $("starStat").textContent="⭐ "+stars;$("streakStat").textContent="🔥 "+streak;
+ const pct=(mode==="timed"?(60-timeLeft)/60*100:round/total*100);$("bar").style.width=pct+"%";$("runner").style.left=pct+"%";
+ $("timeStat").hidden=mode!=="timed";$("timeStat").textContent="⏱️ "+timeLeft;
+}
+/* Sharing plates: one plate per divisor group. Small totals show every cupcake so
+   children can count one plate; large totals show schematic plates plus the fact. */
+function showPlates(revealed){
+ const t=T[lang];
+ if(!hintUsed&&!revealed){$("plates").innerHTML="";$("factHint").textContent="";return}
+ let h="";
+ for(let p=1;p<=divisor;p++){
+   const inside=dividend<=90?`<span class="cakes">${"🧁".repeat(answer)}</span>`
+     :`<span class="each">${revealed?answer:"?"} 🧁</span>`;
+   h+=`<div class="plate">${inside}<span class="plateLabel">${t.plate} ${p}</span></div>`;
+ }
+ $("plates").innerHTML=h;
+ $("factHint").textContent=revealed?`${divisor} × ${answer} = ${dividend} · ${answer} ${t.each}`:t.fact(divisor,dividend);
+}
+function newQuestion(){
+ locked=false;hintUsed=false;finished=false;
+ const p=pickProblem(level);dividend=p.dividend;divisor=p.divisor;answer=p.quotient;
+ $("question").innerHTML=`${dividend} ÷ ${divisor} = <span class="qmark">?</span>`;
+ $("story").textContent=T[lang].story(dividend,divisor);
+ $("feedback").textContent="";$("speech").textContent=`🧁 ${dividend} ÷ ${divisor} = ?`;$("nextBtn").hidden=true;$("againBtn").hidden=true;
+ showPlates(false);
+ const opts=new Set([answer]);
+ if(divisor!==answer&&divisor>0)opts.add(divisor);
+ const spread=answer<=10?3:6;
+ while(opts.size<4){const d=answer+rnd(-spread,spread);if(d>=1&&d!==answer)opts.add(d)}
+ $("answers").innerHTML="";
+ shuffle([...opts].slice(0,4)).forEach(v=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=v;btn.setAttribute("aria-label",v);btn.onclick=()=>choose(btn,v);$("answers").appendChild(btn)});
+ updateStats();
+}
+function burst(){const box=$("confetti");const colors=["#ec4899","#f97316","#facc15","#34d399","#f9a8d4","#fdba74","#6ee7b7"];for(let i=0;i<70;i++){const d=document.createElement("i");d.className="confettiPiece";d.style.left=Math.random()*100+"vw";d.style.background=colors[i%colors.length];d.style.animationDelay=(Math.random()*.35)+"s";d.style.transform=`rotate(${Math.random()*360}deg)`;box.appendChild(d);setTimeout(()=>d.remove(),2300)}const m=$("mascot");m.classList.remove("celebrate");void m.offsetWidth;m.classList.add("celebrate");$("speech").textContent="⭐ "+T[lang].great}
+function choose(btn,v){
+ if(locked||finished)return;const t=T[lang];
+ if(v===answer){
+   locked=true;btn.classList.add("good");stars+=hintUsed?1:2;streak++;
+   $("question").innerHTML=`${dividend} ÷ ${divisor} = ${answer}`;
+   $("feedback").textContent=`${t.great} ${dividend} ÷ ${divisor} = ${answer}`;
+   showPlates(true);burst();
+   speakSeq([[t.correctVoice,NATIVE_TTS[lang]||accent],[`${dividend} divided by ${divisor} equals ${answer}`,accent]]);
+   if(mode==="timed"){updateStats();setTimeout(()=>{if(!finished)newQuestion()},900)}
+   else{$("nextBtn").hidden=false;round++;updateStats();if(round>=total)$("nextBtn").textContent=t.done}
+ }else{
+   btn.classList.add("bad");btn.disabled=true;streak=0;$("speech").textContent="💪 "+t.try;$("feedback").textContent=t.try;speakNative(t.tryVoice);updateStats();
+ }
+}
+function finishRound(){finished=true;locked=true;$("feedback").textContent=`${T[lang].done} ⭐ ${stars}`;$("againBtn").hidden=false;$("nextBtn").hidden=true;speakNative(`${T[lang].finishVoice} ${T[lang].score}: ${stars}.`)}
+function start(){
+ clearInterval(timer);round=0;stars=0;streak=0;timeLeft=60;finished=false;applyLang();newQuestion();
+ if(mode==="timed"){timer=setInterval(()=>{timeLeft--;updateStats();if(timeLeft<=0){clearInterval(timer);finishRound()}},1000)}
+}
+$("nextBtn").onclick=()=>{if(round>=total)finishRound();else newQuestion()};
+$("againBtn").onclick=start;
+$("hintBtn").onclick=()=>{if(locked)return;hintUsed=true;showPlates(false);speakNative(T[lang].hintVoice)};
+$("howBtn").onclick=()=>speakNative(T[lang].howVoice);
+$("listenBtn").onclick=()=>speak(`${dividend} divided by ${divisor} equals what?`);
+$("lang").onchange=e=>{lang=e.target.value;localStorage.setItem("ninalearn-lang",lang);applyLang();speakNative(T[lang].howVoice)};
+$("accent").onchange=e=>{accent=e.target.value;localStorage.setItem("ninalearn-accent",accent);speak(`${dividend} divided by ${divisor} equals what?`)};
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+start();
+</script>
+</body></html>

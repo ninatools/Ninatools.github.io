@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1026">
+<meta name="description" content="Free multiplication game for kids: times tables with big easy-to-read numbers, star arrays, repeated-addition hints, levels by age, practice and timed modes, stars and streaks. No ads.">
+<link rel="canonical" href="https://ninatools.com/ninalearn/multiplication-game/">
+<meta property="og:type" content="website"><meta property="og:title" content="Multiplication Game – Times Tables Space Adventure | NinaLearn">
+<meta property="og:description" content="Practise times tables on a rocket adventure with huge numbers, star arrays and repeated-addition hints. Levels for ages 6 to challenge. Free, no ads.">
+<meta property="og:url" content="https://ninatools.com/ninalearn/multiplication-game/">
+<title>Multiplication Game – Times Tables for Kids | NinaLearn</title>
+<style>
+*{box-sizing:border-box}:root{--ink:#eef2ff;--muted:#b9c2e8;--yellow:#facc15;--pink:#f472b6;--line:#3b3f7a}
+body{margin:0;min-height:100vh;overflow-x:hidden;position:relative;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;
+background:radial-gradient(900px 520px at 85% -80px,rgba(244,114,182,.38),transparent 60%),radial-gradient(800px 560px at -10% 22%,rgba(79,70,229,.55),transparent 62%),linear-gradient(180deg,#070b24 0,#111638 46%,#1b1450 100%)}
+body::before{content:"✦ · ★ · ✧ · ● · ✦ · ★ · ✧ · ● · ✦ · ★ · ✧ · ● · ✦ · ★ · ✧ · ● · ✦ · ★";position:fixed;inset:64px -30px auto;color:rgba(250,204,21,.55);font-size:20px;letter-spacing:34px;line-height:3;pointer-events:none;z-index:0;white-space:nowrap}
+body::after{content:"🪐";position:fixed;right:2vw;top:110px;font-size:64px;opacity:.9;pointer-events:none;z-index:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+header{position:relative;z-index:2;background:rgba(8,10,38,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 18px}
+.nav{max-width:920px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:9px;align-items:center;color:#fff;text-decoration:none;font-size:21px;font-weight:850}
+.logo{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fde68a,#f472b6 58%,#7c3aed);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(250,204,21,.35)}
+nav a{color:var(--yellow);font-weight:800;text-decoration:none}
+main{position:relative;z-index:1;width:min(940px,100%);margin:auto;padding:28px 16px 55px}
+.intro{text-align:center;margin-bottom:18px;color:#fff}
+.eyebrow{display:inline-block;background:var(--yellow);color:#713f12;padding:5px 13px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.6px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.hero{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,26px)}
+h1{font-size:clamp(36px,7vw,58px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:950;text-shadow:0 3px 18px rgba(124,58,237,.65)}
+.intro p{color:#dbe4ff;font-weight:700;font-size:clamp(17px,3vw,20px);margin:10px 0 0}
+.mascot{width:clamp(112px,23vw,176px);flex:0 0 auto;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}
+.mascot.celebrate{animation:blast .7s ease}
+@keyframes float{50%{transform:translateY(-11px) rotate(-2.5deg)}}
+@keyframes blast{35%{transform:translateY(-30px) rotate(6deg) scale(1.07)}70%{transform:translateY(3px)}}
+.speech{background:#fff;color:#3730a3;border-radius:20px;padding:10px 16px;font-weight:950;font-size:clamp(16px,3vw,21px);box-shadow:0 8px 22px rgba(0,0,0,.35);position:relative;max-width:320px}
+.speech::before{content:"";position:absolute;left:-10px;top:50%;border:6px solid transparent;border-right:12px solid #fff;border-left:0}
+.game{background:rgba(19,22,64,.94);border:3px solid #4f46e5;border-radius:34px;padding:clamp(16px,4vw,30px);box-shadow:0 26px 60px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.game::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:linear-gradient(90deg,#facc15,#f472b6,#818cf8,#38bdf8,#facc15)}
+.selectors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}@media(max-width:560px){.selectors{grid-template-columns:1fr}}
+label{font-size:14px;font-weight:900;color:var(--muted);display:block;margin-bottom:5px}
+select{width:100%;min-height:56px;padding:12px;border:2px solid #6366f1;border-radius:16px;font:inherit;font-size:18px;font-weight:800;background:#1e1b4b;color:#fff}
+.groupLabel{font-weight:900;color:#c7d2fe;margin:16px 0 8px;font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:9px}
+.pill{min-height:56px;border:3px solid #4338ca;background:#1e1b4b;color:#e0e7ff;border-radius:999px;padding:10px 18px;font:inherit;font-size:18px;font-weight:900;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pill:hover{transform:translateY(-3px) rotate(-1deg)}
+.pills .pill:nth-child(1).on{background:#facc15;border-color:#eab308;color:#422006}
+.pills .pill:nth-child(2).on{background:#38bdf8;border-color:#0284c7;color:#082f49}
+.pills .pill:nth-child(3).on{background:#f472b6;border-color:#db2777;color:#500724}
+.pills .pill:nth-child(4).on{background:#a78bfa;border-color:#7c3aed;color:#2e1065}
+.pills .pill:nth-child(5).on{background:#fb923c;border-color:#ea580c;color:#431407}
+.pill.on{box-shadow:0 8px 20px rgba(250,204,21,.35);transform:scale(1.04)}
+.pill:focus-visible,button:focus-visible,select:focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
+.topline{display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between;margin:20px 0 10px}
+.stat{background:#1e1b4b;color:#fde68a;border:2px solid #4338ca;border-radius:999px;padding:9px 15px;font-size:18px;font-weight:900}
+.stat:nth-child(2){color:#fbcfe8}.stat:nth-child(3){color:#fdba74}.stat:nth-child(4){color:#7dd3fc}
+.progressWrap{position:relative;margin:22px 6px 6px}
+.progress{height:20px;background:#111133;border:2px solid #4338ca;border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#facc15 0 16px,#f472b6 16px 32px,#818cf8 32px 48px);border-radius:999px;transition:width .3s}
+.rocket{position:absolute;top:50%;left:0;transform:translate(-50%,-58%) rotate(38deg);font-size:34px;transition:left .45s;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5));pointer-events:none}
+.questionWrap{background:radial-gradient(420px 200px at 85% 0,rgba(244,114,182,.35),transparent 65%),linear-gradient(135deg,#1e1b4b,#312e81 60%,#4c1d95);border:3px dashed #818cf8;border-radius:28px;margin-top:18px;padding:8px 12px 18px;position:relative}
+.question{text-align:center;font-size:clamp(64px,16vw,118px);font-weight:950;letter-spacing:2px;line-height:1.08;margin:14px 0 4px;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 4px 22px rgba(129,140,248,.7)}
+.question .times{color:var(--yellow)}
+.question .qmark{color:var(--pink);animation:pulse 1.2s infinite;display:inline-block}
+@keyframes pulse{50%{transform:scale(1.14) rotate(4deg)}}
+.array{display:flex;flex-direction:column;align-items:center;gap:3px;margin:14px auto 4px;min-height:0}
+.arrayRow{display:flex;gap:3px;justify-content:center;flex-wrap:nowrap;line-height:1.15}
+.arrayRow span{font-size:clamp(17px,4.4vw,27px)}
+.arrayRow:nth-child(even) span{filter:hue-rotate(38deg)}
+.groups{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px auto 4px}
+.groupChip{background:rgba(255,255,255,.12);border:2px solid #818cf8;border-radius:999px;padding:8px 16px;font-size:22px;font-weight:950;color:#fff}
+.hintText{text-align:center;font-size:clamp(19px,4.5vw,27px);font-weight:900;color:#fde68a;margin:12px 4px 2px;overflow-wrap:anywhere}
+.hintText:empty{display:none}
+.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+@media(min-width:640px){.answers{grid-template-columns:repeat(4,1fr)}}
+.answer{min-height:96px;border:0;border-radius:50% 46% 52% 48%/58% 54% 46% 42%;color:#fff;font:inherit;font-size:clamp(36px,9vw,54px);font-weight:950;cursor:pointer;font-variant-numeric:tabular-nums;text-shadow:0 2px 5px rgba(0,0,0,.3);box-shadow:0 9px 0 rgba(0,0,0,.35),0 16px 28px rgba(0,0,0,.4);transition:transform .13s,box-shadow .13s}
+.answer:nth-child(1){background:radial-gradient(circle at 32% 28%,#fde68a,#f59e0b 55%,#b45309);color:#451a03;text-shadow:none}
+.answer:nth-child(2){background:radial-gradient(circle at 32% 28%,#fbcfe8,#ec4899 55%,#9d174d)}
+.answer:nth-child(3){background:radial-gradient(circle at 32% 28%,#bae6fd,#38bdf8 55%,#1d4ed8)}
+.answer:nth-child(4){background:radial-gradient(circle at 32% 28%,#ddd6fe,#8b5cf6 55%,#5b21b6)}
+.answer:hover{transform:translateY(-5px) rotate(-1.5deg) scale(1.03)}
+.answer:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.answer.good{background:radial-gradient(circle at 32% 28%,#bbf7d0,#22c55e 55%,#15803d);color:#fff;border:4px solid #fef08a;animation:pop .5s}
+.answer.bad{background:radial-gradient(circle at 32% 28%,#cbd5e1,#64748b 60%,#334155);color:#fff;opacity:.6;animation:shake .35s}
+@keyframes pop{45%{transform:scale(1.14) rotate(2deg)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.feedback{text-align:center;font-size:24px;font-weight:950;min-height:36px;margin:18px 0 6px;color:#fde68a}
+.center{text-align:center}
+.btn{min-height:60px;border:0;border-radius:18px;padding:14px 26px;background:linear-gradient(135deg,#facc15,#f472b6);color:#3b0764;font:inherit;font-size:20px;font-weight:950;cursor:pointer;margin:5px;box-shadow:0 7px 0 #9d174d}
+.btn.secondary{background:#1e1b4b;color:#e0e7ff;border:3px solid #6366f1;box-shadow:0 5px 0 #312e81}
+.parents{margin-top:26px;background:#fff;color:#192033;border-radius:28px;padding:24px;font-size:17px;box-shadow:0 16px 38px rgba(0,0,0,.4)}
+.parents h2{margin-top:0}.parents p,.parents li{color:#3d465c}
+footer{text-align:center;color:#a5b4fc;font-size:14px;padding:0 16px 34px;position:relative;z-index:1}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confettiPiece{position:absolute;top:-24px;width:12px;height:18px;border-radius:3px;animation:fall 1.7s ease-in forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.15}}
+@media(max-width:560px){.hero{flex-direction:column;gap:2px}.speech::before{left:50%;top:-14px;transform:translateX(-50%);border:6px solid transparent;border-bottom:12px solid #fff}.answer{min-height:92px}body::after{font-size:42px}}
+@media(min-width:700px) and (max-width:1100px){.question{font-size:104px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="nav"><a class="brand" href="../"><span class="logo">N</span>NinaLearn</a><nav><a href="../">All games</a></nav></div></header>
+<main>
+<div class="intro"><span class="eyebrow">✖ TIMES TABLES • BIG NUMBERS • NO ADS</span>
+<div class="hero"><svg class="mascot" id="mascot" viewBox="0 0 200 220" role="img" aria-label="Ziggy the alien in a rocket">
+<path d="M100 6 C132 34 142 72 140 118 L60 118 C58 72 68 34 100 6Z" fill="#f8fafc"/>
+<path d="M100 6 C118 22 130 44 136 68 L64 68 C70 44 82 22 100 6Z" fill="#f472b6"/>
+<circle cx="100" cy="96" r="31" fill="#bae6fd" stroke="#facc15" stroke-width="7"/>
+<ellipse cx="100" cy="100" rx="19" ry="22" fill="#4ade80"/>
+<path d="M86 82 Q78 66 68 62 M114 82 Q122 66 132 62" stroke="#22c55e" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="67" cy="61" r="6" fill="#facc15"/><circle cx="133" cy="61" r="6" fill="#facc15"/>
+<ellipse cx="92" cy="98" rx="5.5" ry="8" fill="#052e16" transform="rotate(-14 92 98)"/>
+<ellipse cx="108" cy="98" rx="5.5" ry="8" fill="#052e16" transform="rotate(14 108 98)"/>
+<circle cx="94" cy="94" r="2" fill="#fff"/><circle cx="110" cy="94" r="2" fill="#fff"/>
+<path d="M91 112 Q100 119 109 112" stroke="#052e16" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="83" cy="108" r="5" fill="#f9a8d4"/><circle cx="117" cy="108" r="5" fill="#f9a8d4"/>
+<path d="M62 104 C38 118 28 142 30 164 L62 148Z" fill="#ec4899"/>
+<path d="M138 104 C162 118 172 142 170 164 L138 148Z" fill="#ec4899"/>
+<rect x="58" y="118" width="84" height="26" rx="10" fill="#6366f1"/>
+<text x="100" y="138" text-anchor="middle" font-size="19" font-weight="900" fill="#facc15">3×4</text>
+<path d="M78 146 Q100 196 122 146 Q110 160 100 150 Q90 160 78 146Z" fill="#f59e0b"/>
+<path d="M88 150 Q100 182 112 150 Q100 160 88 150Z" fill="#fde68a"/>
+<path d="M24 44 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3Z" fill="#facc15"/>
+<path d="M172 30 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5-7 -7-2.5 7-2.5Z" fill="#f9a8d4"/>
+</svg><div><h1>🚀 Multiplication Game</h1><div class="speech" id="speech">Hi! I’m Ziggy 👽 Blast off with times tables!</div></div></div>
+<p id="introText">Multiply the numbers and fly from planet to planet. Big, clear numbers for young astronauts.</p></div>
+
+<section class="game" aria-label="Multiplication game">
+<div class="selectors">
+<div><label id="accentLabel" for="accent">🌍 English accent</label><select id="accent">
+<option value="en-GB">🇬🇧 United Kingdom</option><option value="en-US">🇺🇸 USA</option><option value="en-AU">🇦🇺 Australia</option><option value="en-CA">🇨🇦 Canada</option></select></div>
+<div><label id="langLabel" for="lang">🗣️ My language</label><select id="lang">
+<option value="th">🇹🇭 ไทย</option><option value="en">English</option><option value="pt">🇵🇹 Português</option><option value="es">🇪🇸 Español</option><option value="fr">🇫🇷 Français</option><option value="de">🇩🇪 Deutsch</option></select></div>
+</div>
+
+<div class="groupLabel" id="levelLabel">Level</div><div class="pills" id="levels"></div>
+<div class="groupLabel" id="modeLabel">Mode</div><div class="pills" id="modes"></div>
+
+<div class="topline"><span class="stat" id="roundStat"></span><span class="stat" id="starStat">⭐ 0</span><span class="stat" id="streakStat">🔥 0</span><span class="stat" id="timeStat" hidden>⏱️ 60</span></div>
+<div class="progressWrap"><div class="progress"><i id="bar"></i></div><span class="rocket" id="rocket" aria-hidden="true">🚀</span></div>
+
+<div class="questionWrap"><div class="question" id="question" aria-live="polite"></div>
+<div class="array" id="array" aria-hidden="true"></div>
+<div class="groups" id="groups" aria-hidden="true"></div>
+<p class="hintText" id="hintText"></p></div>
+<div class="answers" id="answers"></div>
+<p class="feedback" id="feedback" aria-live="polite"></p>
+<div class="center">
+<button class="btn secondary" id="howBtn">🗣️ <span id="howText">How to play</span></button>
+<button class="btn secondary" id="listenBtn">🔊 <span id="listenText">Listen</span></button>
+<button class="btn secondary" id="hintBtn">💡 <span id="hintTextBtn">Hint</span></button>
+<button class="btn" id="nextBtn" hidden></button>
+<button class="btn" id="againBtn" hidden></button>
+</div>
+</section>
+
+<section class="parents">
+<h2>สำหรับผู้ปกครองและครู / For parents &amp; teachers</h2>
+<p>เกมสูตรคูณธีมอวกาศ ตัวเลขและปุ่มคำตอบขนาดใหญ่ เหมาะกับเด็กประถม ไม่มีโฆษณาในหน้าเด็ก เลือกระดับตามอายุ ฝึกแบบไม่จับเวลา 10 ข้อ หรือจับเวลา 60 วินาที กดคำใบ้เพื่อดูภาพแถวของดาว (array) และการบวกซ้ำ เช่น 4 × 3 คือ 3 + 3 + 3 + 3 ช่วยให้เด็กเข้าใจความหมายของการคูณ ไม่ใช่แค่ท่องจำ เสียงแนะนำวิธีเล่นและผลตอบรับตามภาษาแม่ที่เลือก ส่วนโจทย์คณิตอ่านเป็นภาษาอังกฤษว่า “times” ตามสำเนียงที่เลือก</p>
+<p>A space-themed times-tables game with huge numbers and big planet answer buttons. Choose a level by age, practise 10 questions without pressure, or play a 60-second timed round. The hint shows a star array — rows of stars or planets — plus repeated addition (4 × 3 is 3 + 3 + 3 + 3), so children see <em>why</em> multiplication works instead of only memorising. Voice instructions and feedback follow the selected native language, while maths questions are read in English with the chosen accent. No ads on this kids page.</p>
+<ul>
+<li><strong>Ages 6–7:</strong> the 2, 5 and 10 times tables.</li>
+<li><strong>Ages 7–8:</strong> times tables 2 to 5.</li>
+<li><strong>Ages 8–9:</strong> times tables 2 to 9.</li>
+<li><strong>Ages 10+:</strong> times tables 2 to 12.</li>
+<li><strong>Challenge:</strong> two-digit × one-digit (13–49 × 3–9), with a break-apart hint such as 23 × 4 = 20 × 4 + 3 × 4.</li>
+</ul>
+</section>
+</main><div id="confetti" aria-hidden="true"></div>
+<footer>NinaLearn • Multiplication Game • ninatools.com</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+//PURE-START
+const LEVELS=[
+ {id:"l1",tables:[2,5,10],label:{th:"6–7 ปี · แม่ 2, 5, 10",en:"Ages 6–7 · 2, 5, 10 tables",pt:"6–7 anos · tabuadas 2, 5, 10",es:"6–7 años · tablas 2, 5, 10",fr:"6–7 ans · tables 2, 5, 10",de:"6–7 Jahre · 2er, 5er, 10er"}},
+ {id:"l2",tables:[2,3,4,5],label:{th:"7–8 ปี · แม่ 2–5",en:"Ages 7–8 · tables 2–5",pt:"7–8 anos · tabuadas 2–5",es:"7–8 años · tablas 2–5",fr:"7–8 ans · tables 2–5",de:"7–8 Jahre · Reihen 2–5"}},
+ {id:"l3",tables:[2,3,4,5,6,7,8,9],label:{th:"8–9 ปี · แม่ 2–9",en:"Ages 8–9 · tables 2–9",pt:"8–9 anos · tabuadas 2–9",es:"8–9 años · tablas 2–9",fr:"8–9 ans · tables 2–9",de:"8–9 Jahre · Reihen 2–9"}},
+ {id:"l4",tables:[2,3,4,5,6,7,8,9,10,11,12],multMax:12,label:{th:"10 ปี+ · แม่ 2–12",en:"Ages 10+ · tables 2–12",pt:"10+ anos · tabuadas 2–12",es:"10+ años · tablas 2–12",fr:"10 ans+ · tables 2–12",de:"10+ Jahre · Reihen 2–12"}},
+ {id:"l5",challenge:true,label:{th:"ท้าทาย · สองหลัก × หนึ่งหลัก",en:"Challenge · 2-digit × 1-digit",pt:"Desafio · 2 dígitos × 1 dígito",es:"Reto · 2 cifras × 1 cifra",fr:"Défi · 2 chiffres × 1 chiffre",de:"Herausforderung · 2-stellig × 1-stellig"}}
+];
+const rnd=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+function shuffle(x){for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=x[i];x[i]=x[j];x[j]=t}return x}
+function genQuestion(level){
+  let a,b;
+  if(level.challenge){a=rnd(13,49);b=rnd(3,9)}
+  else{
+    const table=level.tables[rnd(0,level.tables.length-1)];
+    const mult=rnd(2,level.multMax||10);
+    // a rows of b: keep the table visible, vary the order half the time
+    if(Math.random()<0.5){a=mult;b=table}else{a=table;b=mult}
+  }
+  return {a:a,b:b,answer:a*b};
+}
+function makeOptions(a,b,answer){
+  const opts=new Set([answer]);
+  const cands=shuffle([answer+a,answer-a,answer+b,answer-b,(a+1)*b,(a-1)*b,a*(b+1),a*(b-1),answer+10,answer-10,answer+1,answer-1,answer+2,answer-2]);
+  for(const c of cands){if(opts.size>=4)break;if(c>0&&c!==answer)opts.add(c)}
+  let d=3;while(opts.size<4){if(answer+d>0)opts.add(answer+d);d++}
+  return shuffle(Array.from(opts));
+}
+function repeatedAddition(a,b){
+  // Use the shorter list of addends: a groups of b, or b groups of a.
+  if(a<=b||b>12)return {text:Array(a).fill(b).join(" + "),groups:a,each:b};
+  return {text:Array(b).fill(a).join(" + "),groups:b,each:a};
+}
+function hintPlan(a,b){
+  // Full star array only when it stays readable; otherwise planet-group chips.
+  if(a<=12&&b<=12)return {kind:"array",rows:a,cols:b};
+  return {kind:"groups",groups:b,each:a};
+}
+function breakApart(a,b){
+  const tens=Math.floor(a/10)*10,ones=a-tens;
+  if(!tens||!ones)return null;
+  return tens+" × "+b+" + "+ones+" × "+b+" = "+(tens*b)+" + "+(ones*b);
+}
+//PURE-END
+const T={
+th:{intro:"คูณตัวเลขแล้วบินจากดาวหนึ่งไปอีกดาวหนึ่ง ตัวเลขใหญ่ชัดเจนสำหรับนักบินอวกาศตัวน้อย",accent:"🌍 สำเนียงอังกฤษ",lang:"🗣️ ภาษาของฉัน",level:"ระดับ",mode:"โหมด",practice:"ฝึกสบาย ๆ 10 ข้อ",timed:"จับเวลา 60 วิ",round:"ข้อ",listen:"ฟังโจทย์",how:"วิธีเล่น",howVoice:"วิธีเล่น เลือกระดับและโหมด แล้วแตะคำตอบที่ถูกต้อง กดคำใบ้เพื่อดูแถวของดาวและการบวกซ้ำ",correctVoice:"เก่งมาก ถูกต้อง",tryVoice:"ลองอีกครั้งนะ",hintVoice:"นี่คือคำใบ้ นับแถวของดาว หรือบวกซ้ำดูนะ",finishVoice:"จบรอบแล้ว เก่งมากนักบินอวกาศ",hint:"คำใบ้",next:"ข้อต่อไป ➜",again:"เล่นอีกครั้ง",great:"เก่งมาก! 🎉",try:"ลองอีกครั้งนะ 💪",done:"จบรอบแล้ว!",score:"คะแนน",groups:"กลุ่ม กลุ่มละ",speech:"บินไปดาวดวงต่อไปกัน! 🪐"},
+en:{intro:"Multiply the numbers and fly from planet to planet. Big, clear numbers for young astronauts.",accent:"🌍 English accent",lang:"🗣️ My language",level:"Level",mode:"Mode",practice:"Practice · 10",timed:"Timed 60s",round:"Question",listen:"Listen",how:"How to play",howVoice:"How to play. Choose a level and mode, then tap the correct answer. Use a hint to see rows of stars and repeated addition.",correctVoice:"Great job, that is correct.",tryVoice:"Try again.",hintVoice:"Here is a hint. Count the rows of stars, or add the same number again and again.",finishVoice:"Round finished. Well done, astronaut!",hint:"Hint",next:"Next ➜",again:"Play again",great:"Great job! 🎉",try:"Try again 💪",done:"Round finished!",score:"Score",groups:"groups of",speech:"Fly to the next planet! 🪐"},
+pt:{intro:"Multiplica os números e voa de planeta em planeta. Números grandes e claros para jovens astronautas.",accent:"🌍 Sotaque inglês",lang:"🗣️ O meu idioma",level:"Nível",mode:"Modo",practice:"Praticar · 10",timed:"60 segundos",round:"Pergunta",listen:"Ouvir",how:"Como jogar",howVoice:"Como jogar. Escolhe um nível e um modo, depois toca na resposta correta. Usa uma dica para veres filas de estrelas e a adição repetida.",correctVoice:"Muito bem, está correto.",tryVoice:"Tenta outra vez.",hintVoice:"Aqui está uma dica. Conta as filas de estrelas ou soma o mesmo número várias vezes.",finishVoice:"Ronda terminada. Muito bem, astronauta!",hint:"Dica",next:"Seguinte ➜",again:"Jogar outra vez",great:"Muito bem! 🎉",try:"Tenta outra vez 💪",done:"Ronda terminada!",score:"Pontos",groups:"grupos de",speech:"Voa para o próximo planeta! 🪐"},
+es:{intro:"Multiplica los números y vuela de planeta en planeta. Números grandes y claros para jóvenes astronautas.",accent:"🌍 Acento inglés",lang:"🗣️ Mi idioma",level:"Nivel",mode:"Modo",practice:"Practicar · 10",timed:"60 segundos",round:"Pregunta",listen:"Escuchar",how:"Cómo jugar",howVoice:"Cómo jugar. Elige un nivel y un modo, luego toca la respuesta correcta. Usa una pista para ver filas de estrellas y la suma repetida.",correctVoice:"Muy bien, es correcto.",tryVoice:"Inténtalo otra vez.",hintVoice:"Aquí tienes una pista. Cuenta las filas de estrellas o suma el mismo número varias veces.",finishVoice:"Ronda terminada. ¡Muy bien, astronauta!",hint:"Pista",next:"Siguiente ➜",again:"Jugar otra vez",great:"¡Muy bien! 🎉",try:"Inténtalo otra vez 💪",done:"¡Ronda terminada!",score:"Puntos",groups:"grupos de",speech:"¡Vuela al siguiente planeta! 🪐"},
+fr:{intro:"Multiplie les nombres et vole de planète en planète. De grands nombres clairs pour les jeunes astronautes.",accent:"🌍 Accent anglais",lang:"🗣️ Ma langue",level:"Niveau",mode:"Mode",practice:"S’entraîner · 10",timed:"60 secondes",round:"Question",listen:"Écouter",how:"Comment jouer",howVoice:"Comment jouer. Choisis un niveau et un mode, puis touche la bonne réponse. Utilise un indice pour voir les rangées d’étoiles et l’addition répétée.",correctVoice:"Bravo, c’est correct.",tryVoice:"Essaie encore.",hintVoice:"Voici un indice. Compte les rangées d’étoiles ou additionne le même nombre plusieurs fois.",finishVoice:"Manche terminée. Bravo, astronaute !",hint:"Indice",next:"Suivant ➜",again:"Rejouer",great:"Bravo ! 🎉",try:"Essaie encore 💪",done:"Manche terminée !",score:"Score",groups:"groupes de",speech:"Vole vers la prochaine planète ! 🪐"},
+de:{intro:"Multipliziere die Zahlen und fliege von Planet zu Planet. Große, klare Zahlen für junge Astronauten.",accent:"🌍 Englischer Akzent",lang:"🗣️ Meine Sprache",level:"Stufe",mode:"Modus",practice:"Üben · 10",timed:"60 Sekunden",round:"Frage",listen:"Anhören",how:"So wird gespielt",howVoice:"So wird gespielt. Wähle eine Stufe und einen Modus und tippe dann auf die richtige Antwort. Nutze einen Tipp, um Sternenreihen und wiederholte Addition zu sehen.",correctVoice:"Toll gemacht, das ist richtig.",tryVoice:"Versuch es noch einmal.",hintVoice:"Hier ist ein Tipp. Zähle die Sternenreihen oder addiere dieselbe Zahl immer wieder.",finishVoice:"Runde fertig. Toll gemacht, Astronaut!",hint:"Tipp",next:"Weiter ➜",again:"Nochmal spielen",great:"Toll gemacht! 🎉",try:"Versuch es noch einmal 💪",done:"Runde fertig!",score:"Punkte",groups:"Gruppen von",speech:"Flieg zum nächsten Planeten! 🪐"}
+};
+let lang=localStorage.getItem("ninalearn-lang")||"th";if(!T[lang])lang="th";
+let accent=localStorage.getItem("ninalearn-accent")||"en-GB";
+if(["en-GB","en-US","en-AU","en-CA"].indexOf(accent)<0)accent="en-GB";
+let level=LEVELS[0],mode="practice",a=0,b=0,answer=0,round=0,total=10,stars=0,streak=0,locked=false,hintUsed=false,timer=null,timeLeft=60,finished=false;
+$("lang").value=lang;$("accent").value=accent;
+const NATIVE_TTS={th:"th-TH",en:null,pt:"pt-PT",es:"es-ES",fr:"fr-FR",de:"de-DE"};
+function utterance(text,tag){const u=new SpeechSynthesisUtterance(text);u.lang=tag;u.rate=.88;u.pitch=1.08;const voices=speechSynthesis.getVoices();const norm=x=>(x||"").replace("_","-").toLowerCase();const pref=voices.find(v=>norm(v.lang)===norm(tag))||voices.find(v=>norm(v.lang).startsWith(norm(tag).slice(0,2)));if(pref)u.voice=pref;return u}
+function speakSeq(parts){try{speechSynthesis.cancel();parts.forEach(p=>speechSynthesis.speak(utterance(p[0],p[1])))}catch(e){}}
+function speak(text){speakSeq([[text,accent]])}
+function speakNative(text){speakSeq([[text,NATIVE_TTS[lang]||accent]])}
+function renderPills(){
+  const t=T[lang],icons=["🌱 ","🪐 ","🚀 ","🏆 ","👽 "];
+  $("levels").innerHTML="";LEVELS.forEach((l,i)=>{const btn=document.createElement("button");btn.className="pill"+(l===level?" on":"");btn.textContent=icons[i]+(l.label[lang]||l.label.en);btn.onclick=()=>{level=l;start()};$("levels").appendChild(btn)});
+  $("modes").innerHTML="";[["practice","🎈 "+t.practice],["timed","⏰ "+t.timed]].forEach(pair=>{const btn=document.createElement("button");btn.className="pill"+(mode===pair[0]?" on":"");btn.textContent=pair[1];btn.onclick=()=>{mode=pair[0];start()};$("modes").appendChild(btn)});
+}
+function applyLang(){
+  const t=T[lang];document.documentElement.lang=lang;
+  $("introText").textContent=t.intro;$("accentLabel").textContent=t.accent;$("langLabel").textContent=t.lang;
+  $("levelLabel").textContent=t.level;$("modeLabel").textContent=t.mode;$("listenText").textContent=t.listen;$("howText").textContent=t.how;$("hintTextBtn").textContent=t.hint;
+  $("againBtn").textContent=t.again;
+  if(round<total)$("nextBtn").textContent=t.next;
+  renderPills();updateStats();
+}
+function updateStats(){
+  const t=T[lang];
+  $("roundStat").textContent=mode==="timed"?t.score+" "+stars:t.round+" "+Math.min(round+1,total)+" / "+total;
+  $("starStat").textContent="⭐ "+stars;$("streakStat").textContent="🔥 "+streak;
+  const pct=mode==="timed"?(60-timeLeft)/60*100:round/total*100;
+  $("bar").style.width=pct+"%";$("rocket").style.left=pct+"%";
+  $("timeStat").hidden=mode!=="timed";$("timeStat").textContent="⏱️ "+timeLeft;
+}
+function showHint(withAnswer){
+  const plan=hintPlan(a,b),rep=repeatedAddition(a,b),t=T[lang];
+  $("array").innerHTML="";$("groups").innerHTML="";
+  if(plan.kind==="array"){
+    const icons=["⭐","🪐","🌟","💫"];
+    const icon=icons[(a+b)%icons.length];
+    let h="";
+    for(let r=0;r<plan.rows;r++){h+='<div class="arrayRow">';for(let c=0;c<plan.cols;c++)h+="<span>"+icon+"</span>";h+="</div>"}
+    $("array").innerHTML=h;
+  }else{
+    // Challenge: b planet-group chips of a each — never render hundreds of icons.
+    let h="";
+    for(let i=0;i<plan.groups;i++)h+='<span class="groupChip">🪐 '+plan.each+"</span>";
+    $("groups").innerHTML=h;
+  }
+  let text=a+" × "+b+" = "+rep.text+(withAnswer?" = "+answer:"")+"  ("+rep.groups+" "+t.groups+" "+rep.each+")";
+  const br=breakApart(a,b);
+  if(br)text+="\n"+a+" × "+b+" = "+br+(withAnswer?" = "+answer:"");
+  $("hintText").style.whiteSpace="pre-line";
+  $("hintText").textContent=text;
+}
+function clearHint(){$("array").innerHTML="";$("groups").innerHTML="";$("hintText").textContent=""}
+function newQuestion(){
+  locked=false;hintUsed=false;finished=false;
+  const q=genQuestion(level);a=q.a;b=q.b;answer=q.answer;
+  $("question").innerHTML=a+' <span class="times">×</span> '+b+' = <span class="qmark">?</span>';
+  $("feedback").textContent="";$("speech").textContent="🤔 "+a+" × "+b+" = ?";
+  $("nextBtn").hidden=true;$("againBtn").hidden=true;$("nextBtn").textContent=T[lang].next;
+  clearHint();
+  $("answers").innerHTML="";
+  makeOptions(a,b,answer).forEach(v=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=v;btn.setAttribute("aria-label",v);btn.onclick=()=>choose(btn,v);$("answers").appendChild(btn)});
+  updateStats();
+}
+function burst(){
+  const box=$("confetti"),colors=["#facc15","#f472b6","#818cf8","#38bdf8","#4ade80","#fb923c"];
+  for(let i=0;i<70;i++){const d=document.createElement("i");d.className="confettiPiece";d.style.left=Math.random()*100+"vw";d.style.background=colors[i%colors.length];d.style.animationDelay=(Math.random()*.35)+"s";box.appendChild(d);setTimeout(()=>d.remove(),2300)}
+  const m=$("mascot");m.classList.remove("celebrate");void m.offsetWidth;m.classList.add("celebrate");
+  $("speech").textContent="⭐ "+T[lang].speech;
+}
+function choose(btn,v){
+  if(locked||finished)return;const t=T[lang];
+  if(v===answer){
+    locked=true;btn.classList.add("good");stars+=hintUsed?1:2;streak++;
+    $("question").innerHTML=a+' <span class="times">×</span> '+b+" = "+answer;
+    $("feedback").textContent=t.great+" "+a+" × "+b+" = "+answer;
+    if(hintUsed)showHint(true);
+    burst();
+    speakSeq([[t.correctVoice,NATIVE_TTS[lang]||accent],[a+" times "+b+" equals "+answer,accent]]);
+    if(mode==="timed"){updateStats();setTimeout(()=>{if(!finished)newQuestion()},750)}
+    else{round++;updateStats();$("nextBtn").hidden=false;if(round>=total)$("nextBtn").textContent=t.done}
+  }else{
+    btn.classList.add("bad");btn.disabled=true;streak=0;
+    $("speech").textContent="💪 "+t.try;$("feedback").textContent=t.try;
+    speakNative(t.tryVoice);updateStats();
+  }
+}
+function finishRound(){
+  finished=true;locked=true;
+  $("feedback").textContent=T[lang].done+" ⭐ "+stars;
+  $("speech").textContent="🏆 "+T[lang].done;
+  $("againBtn").hidden=false;$("nextBtn").hidden=true;updateStats();
+  speakNative(T[lang].finishVoice+" "+T[lang].score+": "+stars+".");
+}
+function start(){
+  clearInterval(timer);round=0;stars=0;streak=0;timeLeft=60;finished=false;
+  applyLang();newQuestion();
+  if(mode==="timed"){timer=setInterval(()=>{timeLeft--;updateStats();if(timeLeft<=0){clearInterval(timer);finishRound()}},1000)}
+}
+$("nextBtn").onclick=()=>{if(round>=total)finishRound();else newQuestion()};
+$("againBtn").onclick=start;
+$("hintBtn").onclick=()=>{if(finished)return;hintUsed=true;showHint(locked);speakNative(T[lang].hintVoice)};
+$("howBtn").onclick=()=>speakNative(T[lang].howVoice);
+$("listenBtn").onclick=()=>speak("What is "+a+" times "+b+"?");
+$("lang").onchange=e=>{lang=e.target.value;localStorage.setItem("ninalearn-lang",lang);applyLang();if(hintUsed)showHint(locked);speakNative(T[lang].howVoice)};
+$("accent").onchange=e=>{accent=e.target.value;localStorage.setItem("ninalearn-accent",accent);speak("What is "+a+" times "+b+"?")};
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+start();
+</script>
+</body></html>
