@@ -32,11 +32,72 @@ label{font-size:14px;font-weight:900;color:var(--muted);display:block;margin-bot
 .parents{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;font-size:17px}.parents h2{margin-top:0}.parents p,.parents li{color:#3d465c}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 34px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* --- Fun kid redesign --- */
+body{background:linear-gradient(160deg,#7dd3fc 0,#c4b5fd 38%,#fbcfe8 72%,#fde68a 115%);min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"✦  ●  ★  ▲  ✦  ●  ★  ♥  ✦  ●  ★  ▲  ✦  ●  ★  ♥  ✦  ●  ★  ▲";position:fixed;inset:70px -20px auto;color:rgba(255,255,255,.5);font-size:26px;letter-spacing:38px;line-height:2.6;pointer-events:none;z-index:0}
+header{position:relative;z-index:2;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:0;box-shadow:0 4px 20px rgba(80,50,160,.15)}
+.logo{background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);border-radius:14px;transform:rotate(-6deg);font-size:22px}
+main{position:relative;z-index:1;width:min(940px,100%)}
+.intro{color:#fff;text-shadow:0 2px 14px rgba(76,29,149,.35)}
+.intro h1{font-size:clamp(38px,7vw,58px);font-weight:950}
+.intro p{color:#fff;font-weight:700;font-size:clamp(17px,3vw,20px)}
+.eyebrow{background:#fff;color:#db2777;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.hero{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,26px)}
+.mascot{width:clamp(104px,22vw,168px);flex:0 0 auto;animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 12px 14px rgba(76,29,149,.3))}
+.mascot.celebrate{animation:jump .65s ease}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-2deg)}}
+@keyframes jump{35%{transform:translateY(-24px) rotate(5deg) scale(1.06)}70%{transform:translateY(3px)}}
+.speech{background:#fff;color:#6d28d9;border-radius:20px;padding:10px 16px;font-weight:950;font-size:clamp(16px,3vw,21px);box-shadow:0 8px 20px rgba(76,29,149,.22);position:relative;max-width:300px;text-shadow:none}
+.speech::before{content:"";position:absolute;left:-10px;top:50%;border:6px solid transparent;border-right:12px solid #fff;border-left:0}
+.game{background:rgba(255,255,255,.96);border:4px solid #fff;border-radius:34px;box-shadow:0 24px 55px rgba(76,29,149,.28);position:relative;overflow:hidden}
+.game::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:linear-gradient(90deg,#ef4444,#f59e0b,#facc15,#22c55e,#38bdf8,#8b5cf6,#ec4899)}
+select{border-color:#c4b5fd;background:#faf5ff;border-radius:16px}
+.groupLabel{color:#6d28d9;font-size:17px}
+.pill{border:3px solid #e9d5ff;background:#faf5ff;transition:transform .15s,box-shadow .15s}
+.pill:hover{transform:translateY(-3px) rotate(-1deg)}
+.pills .pill:nth-child(1).on{background:#22c55e;border-color:#16a34a}
+.pills .pill:nth-child(2).on{background:#38bdf8;border-color:#0284c7}
+.pills .pill:nth-child(3).on{background:#f59e0b;border-color:#d97706}
+.pills .pill:nth-child(4).on{background:#ec4899;border-color:#db2777}
+.pills .pill:nth-child(5).on{background:#8b5cf6;border-color:#7c3aed}
+.pill.on{color:#fff;box-shadow:0 8px 18px rgba(109,40,217,.3);transform:scale(1.04)}
+.stat{background:#fff7ed;color:#c2410c;border:2px solid #fed7aa}
+.stat:nth-child(2){background:#fefce8;color:#a16207;border-color:#fde68a}
+.stat:nth-child(3){background:#fdf2f8;color:#be185d;border-color:#fbcfe8}
+.progressWrap{position:relative;margin:22px 6px 6px}
+.progress{height:20px;background:#ede9fe;border:2px solid #ddd6fe}
+.progress i{background:repeating-linear-gradient(45deg,#22c55e 0 16px,#38bdf8 16px 32px,#f59e0b 32px 48px);border-radius:999px}
+.rocket{position:absolute;top:50%;left:0;transform:translate(-50%,-58%) rotate(38deg);font-size:34px;transition:left .45s;filter:drop-shadow(0 4px 5px rgba(0,0,0,.25));pointer-events:none}
+.questionWrap{background:linear-gradient(135deg,#eff6ff,#fdf4ff);border:3px dashed #c4b5fd;border-radius:28px;margin-top:18px;padding:8px 10px 14px;position:relative}
+.question{margin:14px 0 4px;color:#312e81}
+.question .qmark{color:#db2777;animation:pulse 1.2s infinite;display:inline-block}
+@keyframes pulse{50%{transform:scale(1.14) rotate(4deg)}}
+.answers{gap:16px}
+.answer{border:0;color:#fff;text-shadow:0 2px 5px rgba(0,0,0,.22);box-shadow:0 9px 0 rgba(0,0,0,.18),0 16px 26px rgba(76,29,149,.18);transition:transform .13s,box-shadow .13s}
+.answer:nth-child(1){background:linear-gradient(145deg,#fb7185,#e11d48)}
+.answer:nth-child(2){background:linear-gradient(145deg,#38bdf8,#2563eb)}
+.answer:nth-child(3){background:linear-gradient(145deg,#fbbf24,#f97316)}
+.answer:nth-child(4){background:linear-gradient(145deg,#34d399,#059669)}
+.answer:hover{transform:translateY(-5px) rotate(-1deg) scale(1.02)}
+.answer:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.answer.good{background:linear-gradient(145deg,#4ade80,#16a34a);color:#fff;border:4px solid #fef08a;animation:pop .5s}
+.answer.bad{background:linear-gradient(145deg,#cbd5e1,#94a3b8);color:#fff;opacity:.65}
+@keyframes pop{45%{transform:scale(1.13) rotate(2deg)}}
+.feedback{color:#6d28d9}
+.btn{background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 7px 0 #9d174d;border-radius:18px}
+.btn.secondary{background:#fff;color:#6d28d9;border:3px solid #ddd6fe;box-shadow:0 5px 0 #ddd6fe}
+.parents{border:0;border-radius:28px;box-shadow:0 16px 36px rgba(76,29,149,.18)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confettiPiece{position:absolute;top:-24px;width:12px;height:18px;border-radius:3px;animation:fall 1.7s ease-in forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.15}}
+@media(max-width:560px){.hero{flex-direction:column;gap:2px}.speech::before{left:50%;top:-14px;transform:translateX(-50%);border:6px solid transparent;border-bottom:12px solid #fff}.answers{grid-template-columns:repeat(2,1fr)}.answer{min-height:92px}}
+@media(min-width:700px) and (max-width:1100px){main{width:min(900px,100%)}.question{font-size:104px}}
 </style></head><body>
 <header><div class="nav"><a class="brand" href="../"><span class="logo">N</span>NinaLearn</a><nav><a href="../">All games</a></nav></div></header>
 <main>
 <div class="intro"><span class="eyebrow">BIG NUMBERS • NO ADS</span>
-<h1>➕ Addition Game</h1>
+<div class="hero"><svg class="mascot" id="mascot" viewBox="0 0 200 200" role="img" aria-label="Nina the owl mascot"><ellipse cx="100" cy="112" rx="68" ry="72" fill="#8b5cf6"/><ellipse cx="100" cy="132" rx="42" ry="46" fill="#ede9fe"/><path d="M38 58 L62 30 L76 62 ZM162 58 L138 30 L124 62 Z" fill="#7c3aed"/><circle cx="72" cy="94" r="27" fill="#fff"/><circle cx="128" cy="94" r="27" fill="#fff"/><circle cx="74" cy="96" r="12" fill="#1e1b4b"/><circle cx="126" cy="96" r="12" fill="#1e1b4b"/><circle cx="78" cy="91" r="4" fill="#fff"/><circle cx="130" cy="91" r="4" fill="#fff"/><path d="M88 116 L112 116 L100 132 Z" fill="#f59e0b"/><circle cx="48" cy="122" r="11" fill="#f9a8d4"/><circle cx="152" cy="122" r="11" fill="#f9a8d4"/><path d="M34 112 Q4 92 18 62 Q48 74 48 108Z" fill="#a78bfa"/><path d="M166 112 Q196 82 178 50 Q150 70 152 108Z" fill="#a78bfa"/><text x="100" y="158" text-anchor="middle" font-size="34" font-weight="900" fill="#db2777">1+2</text><ellipse cx="76" cy="188" rx="16" ry="7" fill="#f59e0b"/><ellipse cx="124" cy="188" rx="16" ry="7" fill="#f59e0b"/></svg><div><h1>➕ Addition Game</h1><div class="speech" id="speech">Hi! I’m Nina 🦉 Let’s add together!</div></div></div>
 <p id="introText">Add the numbers. Big, clear characters for young children, older eyes and brain training.</p></div>
 
 <section class="game" aria-label="Addition game">
@@ -51,11 +112,11 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 34px}
 <div class="groupLabel" id="modeLabel">Mode</div><div class="pills" id="modes"></div>
 
 <div class="topline"><span class="stat" id="roundStat"></span><span class="stat" id="starStat">⭐ 0</span><span class="stat" id="streakStat">🔥 0</span><span class="stat" id="timeStat" hidden>⏱️ 60</span></div>
-<div class="progress"><i id="bar"></i></div>
+<div class="progressWrap"><div class="progress"><i id="bar"></i></div><span class="rocket" id="rocket" aria-hidden="true">🚀</span></div>
 
-<div class="question" id="question" aria-live="polite"></div>
+<div class="questionWrap"><div class="question" id="question" aria-live="polite"></div>
 <div class="objects" id="objects" aria-hidden="true"></div>
-<div class="numline" id="numline" aria-hidden="true"></div>
+<div class="numline" id="numline" aria-hidden="true"></div></div>
 <div class="answers" id="answers"></div>
 <p class="feedback" id="feedback" aria-live="polite"></p>
 <div class="center">
@@ -79,7 +140,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 16px 34px}
 <li><strong>Challenge:</strong> larger two-digit sums to 200 for fast thinkers.</li>
 </ul>
 </section>
-</main>
+</main><div id="confetti" aria-hidden="true"></div>
 <footer>NinaLearn • Addition Game • ninatools.com</footer>
 
 <script>
@@ -114,8 +175,8 @@ function speak(text){speakSeq([[text,accent]])}
 function speakNative(text){speakSeq([[text,NATIVE_TTS[lang]||accent]])}
 function renderPills(){
  const t=T[lang];
- $("levels").innerHTML="";LEVELS.forEach(l=>{const btn=document.createElement("button");btn.className="pill"+(l===level?" on":"");btn.textContent=l.label[lang]||l.label.en;btn.onclick=()=>{level=l;start()};$("levels").appendChild(btn)});
- $("modes").innerHTML="";[["practice",t.practice],["timed",t.timed]].forEach(([id,label])=>{const btn=document.createElement("button");btn.className="pill"+(mode===id?" on":"");btn.textContent=label;btn.onclick=()=>{mode=id;start()};$("modes").appendChild(btn)});
+ $("levels").innerHTML="";LEVELS.forEach(l=>{const btn=document.createElement("button");btn.className="pill"+(l===level?" on":"");btn.textContent=["🌱 ","🍎 ","🚀 ","🏆 ","👑 "][LEVELS.indexOf(l)]+(l.label[lang]||l.label.en);btn.onclick=()=>{level=l;start()};$("levels").appendChild(btn)});
+ $("modes").innerHTML="";[["practice","🎈 "+t.practice],["timed","⏰ "+t.timed]].forEach(([id,label])=>{const btn=document.createElement("button");btn.className="pill"+(mode===id?" on":"");btn.textContent=label;btn.onclick=()=>{mode=id;start()};$("modes").appendChild(btn)});
 }
 function applyLang(){
  const t=T[lang];document.documentElement.lang=lang;
@@ -127,7 +188,7 @@ function updateStats(){
  const t=T[lang];
  $("roundStat").textContent=mode==="timed"?`${t.score} ${stars}`:`${t.round} ${Math.min(round+1,total)} / ${total}`;
  $("starStat").textContent="⭐ "+stars;$("streakStat").textContent="🔥 "+streak;
- $("bar").style.width=(mode==="timed"?(60-timeLeft)/60*100:round/total*100)+"%";
+ const pct=(mode==="timed"?(60-timeLeft)/60*100:round/total*100);$("bar").style.width=pct+"%";$("rocket").style.left=pct+"%";
  $("timeStat").hidden=mode!=="timed";$("timeStat").textContent="⏱️ "+timeLeft;
 }
 function showAids(withAnswer){
@@ -146,7 +207,7 @@ function newQuestion(){
  answer=rnd(level.min,level.max);a=rnd(Math.max(1,Math.floor(answer/4)),answer-1);b=answer-a;
  if(level.id==="l5"){a=rnd(35,120);b=rnd(35,120);answer=a+b}
  $("question").innerHTML=`${a} + ${b} = <span class="qmark">?</span>`;
- $("feedback").textContent="";$("nextBtn").hidden=true;$("againBtn").hidden=true;
+ $("feedback").textContent="";$("speech").textContent="🤔 "+a+" + "+b+" = ?";$("nextBtn").hidden=true;$("againBtn").hidden=true;
  showAids(false);
  const opts=new Set([answer]);const spread=answer<=10?3:answer<=20?5:12;
  while(opts.size<4){const d=answer+rnd(-spread,spread);if(d>=0&&d!==answer)opts.add(d)}
@@ -154,17 +215,18 @@ function newQuestion(){
  shuffle([...opts]).forEach(v=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=v;btn.setAttribute("aria-label",v);btn.onclick=()=>choose(btn,v);$("answers").appendChild(btn)});
  updateStats();
 }
+function burst(){const box=$("confetti");const colors=["#ef4444","#f59e0b","#facc15","#22c55e","#38bdf8","#8b5cf6","#ec4899"];for(let i=0;i<70;i++){const d=document.createElement("i");d.className="confettiPiece";d.style.left=Math.random()*100+"vw";d.style.background=colors[i%colors.length];d.style.animationDelay=(Math.random()*.35)+"s";d.style.transform=`rotate(${Math.random()*360}deg)`;box.appendChild(d);setTimeout(()=>d.remove(),2300)}const m=$("mascot");m.classList.remove("celebrate");void m.offsetWidth;m.classList.add("celebrate");$("speech").textContent="⭐ "+T[lang].great}
 function choose(btn,v){
  if(locked||finished)return;const t=T[lang];
  if(v===answer){
    locked=true;btn.classList.add("good");stars+=hintUsed?1:2;streak++;
    $("question").innerHTML=`${a} + ${b} = ${answer}`;
    $("feedback").textContent=`${t.great} ${a} + ${b} = ${answer}`;
-   showAids(true);speakSeq([[t.correctVoice,NATIVE_TTS[lang]||accent],[`${a} plus ${b} equals ${answer}`,accent]]);
+   showAids(true);burst();speakSeq([[t.correctVoice,NATIVE_TTS[lang]||accent],[`${a} plus ${b} equals ${answer}`,accent]]);
    if(mode==="timed"){updateStats();setTimeout(()=>{if(!finished)newQuestion()},650)}
    else{$("nextBtn").hidden=false;round++;updateStats();if(round>=total)$("nextBtn").textContent=t.done}
  }else{
-   btn.classList.add("bad");btn.disabled=true;streak=0;$("feedback").textContent=t.try;speakNative(t.tryVoice);updateStats();
+   btn.classList.add("bad");btn.disabled=true;streak=0;$("speech").textContent="💪 "+t.try;$("feedback").textContent=t.try;speakNative(t.tryVoice);updateStats();
  }
 }
 function finishRound(){finished=true;locked=true;$("feedback").textContent=`${T[lang].done} ⭐ ${stars}`;$("againBtn").hidden=false;$("nextBtn").hidden=true;speakNative(`${T[lang].finishVoice} ${T[lang].score}: ${stars}.`)}
