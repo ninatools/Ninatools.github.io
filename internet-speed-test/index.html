@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b18">
+  <meta name="theme-color" content="#050816">
   <meta name="description" content="Test your internet connection with NinaTools. Measure download speed, upload speed, ping and jitter for free using Cloudflare's global network.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://ninatools.com/internet-speed-test/">
@@ -15,104 +15,200 @@
   <title>Free Internet Speed Test – Download, Upload, Ping &amp; Jitter | NinaTools</title>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2973770254249032" crossorigin="anonymous"></script>
   <style>
-    :root{color-scheme:dark;--bg:#070a15;--surface:#0d1224;--surface2:#111a31;--line:#202b48;--ink:#f4f6ff;--muted:#9ba8c4;--purple:#765cff;--blue:#397dff;--cyan:#26e0d0;--green:#48d69a;--red:#ff6b7b}
+    :root{color-scheme:light;--bg:#f4f5fb;--surface:#fff;--ink:#17203a;--muted:#66738f;--line:#e3e7f2;--purple:#6d5ce7;--violet:#7c5cff;--blue:#2f7df6;--cyan:#18c8c0;--mint:#e7faf6;--navy:#0b1230;--navy2:#141d42;--green:#0c9a6c;--red:#d6455b;--amber:#b7791f}
     *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 50% -18%,#1b2450 0%,#0b1021 42%,var(--bg) 78%);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;min-height:100vh}
-    header{background:rgba(7,10,21,.82);border-bottom:1px solid rgba(126,148,204,.16);padding:15px 20px;backdrop-filter:blur(14px)}
-    .nav{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{font-size:23px;font-weight:850;letter-spacing:-.5px;background:linear-gradient(100deg,#a18bff,#54d8e9);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
-    nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#c3cbea;font-weight:650;text-decoration:none}nav a:hover{color:#fff}
-    main{width:min(980px,100%);margin:38px auto;padding:0 18px 56px}
-    .hero{text-align:center;margin:0 auto 26px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid rgba(118,92,255,.35);border-radius:999px;background:rgba(118,92,255,.12);color:#c5baff;font-size:12px;font-weight:850;letter-spacing:1.3px}
-    .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
-    h1{font-size:clamp(32px,5vw,48px);line-height:1.15;letter-spacing:-1.3px;margin:14px 0 9px}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(900px 420px at 50% -120px,#e7e2ff 0%,rgba(231,226,255,0) 62%),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6;min-height:100vh}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);padding:12px 20px;backdrop-filter:blur(14px)}
+    .nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.4px;color:var(--ink);text-decoration:none}
+    .brand:before{content:"N";display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#7c5cff,#5b8cff);color:#fff;font-size:20px;box-shadow:0 6px 16px rgba(109,92,231,.28)}
+    nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:#46536f;font-weight:650;text-decoration:none}nav a:hover{color:var(--purple)}
+    main{width:min(1040px,100%);margin:26px auto;padding:0 18px 56px}
+    .hero{text-align:center;margin:0 auto 20px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid #ddd5ff;border-radius:999px;background:#f0edff;color:#5b49c9;font-size:12px;font-weight:850;letter-spacing:1.25px}
+    .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(24,200,192,.16)}
+    .tool-title-row{display:flex;align-items:center;justify-content:center;gap:15px;margin:14px 0 8px;text-align:left}
+    .tool-title-icon{width:68px;height:68px;flex:0 0 68px;object-fit:contain;border-radius:17px;box-shadow:0 10px 24px rgba(23,32,58,.13)}
+    h1{font-size:clamp(34px,5vw,50px);line-height:1.08;letter-spacing:-1.5px;margin:0}
     .hero p{max-width:700px;margin:0 auto;color:var(--muted);font-size:16px}
-    .test-panel{position:relative;overflow:hidden;padding:clamp(18px,4vw,34px);border:1px solid rgba(117,143,207,.24);border-radius:26px;background:linear-gradient(145deg,rgba(17,26,51,.97),rgba(8,13,28,.98));box-shadow:0 24px 70px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.04)}
-    .test-panel:before{content:"";position:absolute;width:380px;height:250px;top:-180px;left:50%;transform:translateX(-50%);background:rgba(94,94,255,.22);filter:blur(85px);pointer-events:none}
-    .gauge-layout{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(270px,.95fr);align-items:center;gap:12px}
-    .gauge-side{min-width:0;text-align:center}
-    .gauge{display:block;width:min(100%,440px);height:auto;margin:0 auto;overflow:visible}
-    .gauge-track{fill:none;stroke:#1b2947;stroke-width:17;stroke-linecap:round}
-    .gauge-arc{fill:none;stroke:url(#gaugeGradient);stroke-width:17;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 7px rgba(60,202,255,.35));transition:stroke-dashoffset .35s ease}
-    .gauge-tick{stroke:#7081a8;stroke-width:2;opacity:.65}
-    .gauge-tick.major{stroke:#dbe5ff;stroke-width:3;opacity:.95}
-    .gauge-label{fill:#b8c5e2;font-size:13px;font-weight:650}
-    .needle{transform:none!important;stroke:#f2f7ff;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(67,205,255,.75));transition:x2 .35s ease,y2 .35s ease}
+    .trust-row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .trust-row span{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.82);color:#52607d;font-size:12.5px;font-weight:700}
+    .test-panel{position:relative;padding:clamp(14px,3vw,26px);border:1px solid var(--line);border-radius:28px;background:rgba(255,255,255,.96);box-shadow:0 22px 55px rgba(35,43,82,.11)}
+    .gauge-layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(300px,.96fr);gap:22px;align-items:stretch}
+    .gauge-side{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:18px 18px 20px;border-radius:23px;text-align:center;color:#fff;background:radial-gradient(420px 240px at 50% -40px,rgba(124,92,255,.55),rgba(124,92,255,0) 68%),linear-gradient(155deg,var(--navy2),var(--navy) 72%);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 16px 34px rgba(11,18,48,.2)}
+    .gauge-side:before{content:"";position:absolute;inset:auto -70px -120px;height:190px;background:radial-gradient(closest-side,rgba(24,200,192,.22),transparent);pointer-events:none}
+    .gauge{display:block;width:min(100%,450px);height:auto;margin:0 auto;overflow:visible}
+    .gauge-track{fill:none;stroke:#27335e;stroke-width:17;stroke-linecap:round}
+    .gauge-arc{fill:none;stroke:url(#gaugeGradient);stroke-width:17;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 7px rgba(60,202,255,.4));transition:stroke-dashoffset .35s ease}
+    .gauge-tick{stroke:#7f8fba;stroke-width:2;opacity:.62}
+    .gauge-tick.major{stroke:#e2e9ff;stroke-width:3;opacity:.95}
+    .gauge-label{fill:#c2cde9;font-size:13px;font-weight:700}
+    .needle{stroke:#fff;stroke-width:4.5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(67,205,255,.8));transition:x2 .35s ease,y2 .35s ease}
     .needle-hub{fill:#0c1530;stroke:#55d9e8;stroke-width:4}
-    .gauge-readout{margin-top:-10px;position:relative}
-    #currentValue{display:block;font-size:clamp(42px,7vw,65px);font-weight:900;line-height:1.05;letter-spacing:-2px;font-variant-numeric:tabular-nums;background:linear-gradient(100deg,#fff 10%,#a9dcff 60%,#70e8df);-webkit-background-clip:text;background-clip:text;color:transparent}
-    #currentUnit{display:block;margin-top:5px;color:#aab8d5;font-size:17px;font-weight:700}
-    #phase{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:999px;background:rgba(118,92,255,.16);color:#c4b8ff;font-size:12px;font-weight:850;letter-spacing:1.2px}
-    .right-side{min-width:0}
-    .speed-caption{font-size:13px;color:#91a1c3;font-weight:750;letter-spacing:1.1px;text-transform:uppercase;margin:0 0 12px}
-    .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .metric{min-width:0;padding:17px 15px;border:1px solid rgba(132,154,207,.2);border-radius:17px;background:linear-gradient(145deg,rgba(24,36,67,.88),rgba(13,20,39,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
-    .metric-label{display:flex;align-items:center;gap:8px;color:#aab8d2;font-size:13px;font-weight:750}
-    .metric-icon{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:8px;background:rgba(118,92,255,.15);color:#a998ff;font-size:15px}
-    .metric:nth-child(2) .metric-icon{background:rgba(38,224,208,.12);color:var(--cyan)}
-    .metric:nth-child(3) .metric-icon{background:rgba(57,125,255,.15);color:#79aaff}
-    .metric:nth-child(4) .metric-icon{background:rgba(255,174,88,.12);color:#ffbd75}
-    .metric-value{font-size:clamp(23px,3vw,31px);font-weight:850;line-height:1.25;margin-top:9px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:#f5f7ff}
-    .metric-unit{font-size:12px;color:#8e9dbb;font-weight:650}
-    .chart-card{position:relative;margin-top:22px;padding:14px 16px 9px;border:1px solid rgba(132,154,207,.17);border-radius:16px;background:rgba(5,10,24,.55)}
-    .chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#9eacc9;font-size:12px;font-weight:750}
-    .chart-legend{display:flex;gap:15px}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#6c7dff}.legend-dot.upload{background:#26e0d0}
-    #speedChart{display:block;width:100%;height:100px}
-    .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:23px}
-    button{min-height:49px;border:1px solid transparent;border-radius:12px;padding:12px 24px;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation;transition:transform .15s,filter .15s,background .15s}
+    .gauge-readout{position:relative;margin-top:-8px}
+    #currentValue{display:block;font-size:clamp(48px,7vw,68px);font-weight:900;line-height:1;letter-spacing:-2.4px;font-variant-numeric:tabular-nums;background:linear-gradient(100deg,#fff 5%,#b9e4ff 58%,#74eadf);-webkit-background-clip:text;background-clip:text;color:transparent}
+    #currentUnit{display:block;margin-top:4px;color:#aebadd;font-size:15px;font-weight:750;letter-spacing:.4px}
+    #phase{display:inline-block;margin-top:11px;padding:6px 13px;border:1px solid rgba(164,145,255,.35);border-radius:999px;background:rgba(124,92,255,.18);color:#d8d0ff;font-size:12px;font-weight:850;letter-spacing:1.25px}
+    .gauge-side[data-state="download"] #phase,.gauge-side[data-state="upload"] #phase{border-color:rgba(24,200,192,.45);background:rgba(24,200,192,.15);color:#a9f3ec}
+    .gauge-side[data-state="complete"] #phase{border-color:rgba(72,214,154,.45);background:rgba(72,214,154,.15);color:#a9efcd}
+    .gauge-side[data-state="error"] #phase{border-color:rgba(255,107,123,.5);background:rgba(255,107,123,.14);color:#ffc2ca}
+    .right-side{display:flex;flex-direction:column;min-width:0;padding:4px 2px}
+    .speed-caption{font-size:12.5px;color:#7a86a3;font-weight:850;letter-spacing:1.15px;text-transform:uppercase;margin:0 0 11px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px;padding:0;list-style:none}
+    .steps li{display:flex;align-items:center;gap:7px;min-width:0;padding:8px 9px;border:1px solid var(--line);border-radius:999px;background:#f8f9fd;color:#7a86a3;font-size:12.5px;font-weight:750;white-space:nowrap}
+    .steps li i{display:grid;place-items:center;width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:#e8ebf5;color:#687696;font-style:normal;font-size:11px}
+    .steps li.active{border-color:#c9bfff;background:#f0edff;color:#513fc0}.steps li.active i{background:var(--purple);color:#fff;box-shadow:0 0 0 4px rgba(109,92,231,.14)}
+    .steps li.done{border-color:#bfe9d8;background:var(--mint);color:#087653}.steps li.done i{background:var(--green);color:#fff}
+    .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .metric{min-width:0;padding:16px 15px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(155deg,#fff,#f8f9fe);transition:border-color .2s,box-shadow .2s,transform .2s}
+    .metric.active{border-color:#b9aaff;box-shadow:0 10px 24px rgba(109,92,231,.13);transform:translateY(-1px)}
+    .metric-label{display:flex;align-items:center;gap:8px;color:#66738f;font-size:13px;font-weight:800}
+    .metric-icon{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#efecff;color:var(--purple);font-size:16px}
+    .metric:nth-child(2) .metric-icon{background:#e2f8f5;color:#079b93}
+    .metric:nth-child(3) .metric-icon{background:#e8f1ff;color:#2f6fd6}
+    .metric:nth-child(4) .metric-icon{background:#fff3df;color:#b7791f}
+    .metric-value{font-size:clamp(25px,3vw,32px);font-weight:880;line-height:1.22;margin-top:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--ink)}
+    .metric-unit{font-size:12px;color:#8a96b1;font-weight:700}
+    .result-summary{display:none;margin-top:12px;padding:12px 14px;border:1px solid #bfe9d8;border-radius:15px;background:var(--mint);color:#075f43;font-size:14px}
+    .result-summary.show{display:block}.result-summary strong{color:#064d37}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    button{min-height:52px;border:1px solid transparent;border-radius:14px;padding:12px 22px;font:inherit;font-weight:850;cursor:pointer;touch-action:manipulation;transition:transform .15s,filter .15s,background .15s,box-shadow .15s}
     button:active:not(:disabled){transform:translateY(1px)}
-    button:disabled{opacity:.42;cursor:not-allowed}
-    .primary{color:#fff;background:linear-gradient(105deg,#6954ec,#367eea);box-shadow:0 8px 24px rgba(91,91,235,.27)}.primary:hover:not(:disabled){filter:brightness(1.12)}
-    .secondary{color:#d4dafa;background:#1a2542;border-color:#2b3a60}.secondary:hover:not(:disabled){background:#233253}
-    .copy{color:#c9c0ff;background:rgba(118,92,255,.15);border-color:rgba(118,92,255,.22)}
-    #status{min-height:25px;margin:14px 0 0;text-align:center;color:#a4b1cc;font-size:14px}
-    #status.success{color:#68e0ae}#status.error{color:#ff8793}
-    .notice{position:relative;margin:18px 0 0;padding:13px 15px;border:1px solid rgba(132,154,207,.13);border-radius:12px;background:rgba(8,13,28,.58);color:#98a7c4;font-size:12px}
-    .notice strong{color:#d4def5}
-    .content{margin-top:20px;padding:25px 26px;border:1px solid rgba(117,143,207,.18);border-radius:20px;background:#0d1325}
-    h2{font-size:22px;line-height:1.3;margin:0 0 12px;color:#f0f3ff}h3{font-size:16px;margin:18px 0 5px;color:#dfe6fb}
-    .content p,.content li{color:#a3afc9}.content p:last-child{margin-bottom:0}
-    .content a{color:#a99aff;font-weight:650}
-    footer{text-align:center;padding:24px 16px;color:#8290ad;font-size:14px}
-    footer a{color:#a99aff;margin:0 7px;text-decoration:none}
-    button:focus-visible,a:focus-visible{outline:3px solid #8e80ff;outline-offset:3px}
-    @media(max-width:720px){main{margin-top:26px}.gauge-layout{grid-template-columns:1fr;gap:4px}.gauge{width:min(100%,390px)}.gauge-side{max-width:440px;margin:auto}.right-side{width:100%;max-width:600px;margin:0 auto}.speed-caption{text-align:center;margin-top:2px}.metric{padding:15px 13px}.chart-card{margin-top:17px}}
-    @media(max-width:480px){header{padding:13px 16px}.nav{align-items:center}nav{gap:13px}nav a{font-size:13px}.brand{font-size:21px}main{padding:0 12px 40px}.hero p{font-size:14px}.test-panel{padding:16px 12px;border-radius:21px}.gauge{width:min(100%,340px)}.gauge-readout{margin-top:-8px}#currentValue{font-size:53px}.metrics{gap:9px}.metric{padding:13px 11px;border-radius:14px}.metric-label{font-size:12px}.metric-value{font-size:25px}.actions{gap:9px}.actions button{flex:1 1 125px;padding:11px 14px}.content{padding:20px 17px}}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    .primary{flex:1 1 190px;color:#fff;background:linear-gradient(105deg,#6d5ce7,#2f7df6);box-shadow:0 12px 26px rgba(80,92,231,.3);font-size:16px}
+    .primary:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 14px 30px rgba(80,92,231,.36)}
+    .copy{color:#513fc0;background:#f0edff;border-color:#ddd5ff}.copy:hover:not(:disabled){background:#e6e0ff}
+    #status{min-height:24px;margin:11px 0 0;color:#66738f;font-size:13.5px}
+    #status.success{color:var(--green);font-weight:700}#status.error{color:var(--red);font-weight:700}
+    .chart-card{position:relative;margin-top:20px;padding:14px 16px 9px;border:1px solid var(--line);border-radius:18px;background:#fbfcff}
+    .chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#66738f;font-size:12px;font-weight:800;letter-spacing:.7px}
+    .chart-legend{display:flex;gap:15px;letter-spacing:0}.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#6c7dff}.legend-dot.upload{background:#18c8c0}
+    #speedChart{display:block;width:100%;height:104px}
+    .chart-empty{position:absolute;left:0;right:0;top:58px;text-align:center;color:#9aa6bf;font-size:13px;pointer-events:none}
+    .chart-empty[hidden]{display:none}
+    .notice{margin:16px 0 0;padding:12px 14px;border:1px solid #e8e2ff;border-radius:14px;background:#faf9ff;color:#66738f;font-size:12.5px}
+    .notice strong{color:#46536f}
+    .content{margin-top:20px;padding:26px 28px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 12px 32px rgba(35,43,82,.06)}
+    h2{font-size:22px;line-height:1.3;margin:0 0 12px;color:var(--ink)}h3{font-size:16px;margin:18px 0 5px;color:#2b3757}
+    .content p,.content li{color:#5d6a86}.content p:last-child{margin-bottom:0}
+    .content a{color:var(--purple);font-weight:700}
+    footer{text-align:center;padding:24px 16px;color:#7a86a3;font-size:14px}
+    footer a{color:var(--purple);margin:0 7px;text-decoration:none}
+    button:focus-visible,a:focus-visible{outline:3px solid #9a8cff;outline-offset:3px}
+    @media(max-width:760px){
+      main{margin-top:20px}.gauge-layout{grid-template-columns:1fr;gap:16px}
+      .gauge-side{padding:14px 12px 18px}.gauge{width:min(100%,400px)}
+      .right-side{padding:0}.actions{order:-1;margin:0 0 14px}.actions .primary{flex:1 1 100%;min-height:56px;font-size:17px}.actions .copy{flex:1 1 100%}
+      #status{order:-1;margin:0 0 12px;text-align:center}.speed-caption{text-align:center}
+    }
+    @media(max-width:480px){
+      header{padding:11px 14px}nav{gap:13px}nav a{font-size:13px}.brand{font-size:20px}.brand:before{width:33px;height:33px}
+      main{padding:0 12px 42px}.hero p{font-size:14.5px}.tool-title-row{gap:11px}.tool-title-icon{width:52px;height:52px;flex-basis:52px;border-radius:14px}
+      h1{font-size:28px;letter-spacing:-1px}.trust-row{gap:6px}.trust-row span{padding:5px 9px;font-size:11.5px}.test-panel{padding:12px;border-radius:23px}.gauge{width:min(100%,345px)}#currentValue{font-size:54px}
+      .metrics{gap:9px}.metric{padding:13px 11px;border-radius:15px}.metric-label{font-size:12px}.metric-value{font-size:25px}
+      .steps li{justify-content:center;padding:7px 5px;font-size:11.5px}.steps li i{width:18px;height:18px;flex-basis:18px}
+      .content{padding:20px 17px}.chart-head{align-items:flex-start}.chart-legend{gap:9px}
+    }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-  </style>
-<style>.tool-title-row{display:flex;align-items:center;gap:16px;margin:0 0 12px}.tool-title-row h1{margin:0}.tool-title-icon{width:92px;height:92px;flex:0 0 92px;object-fit:contain;border-radius:18px;box-shadow:0 8px 22px rgba(80,60,180,.14)}@media(max-width:560px){.tool-title-row{gap:12px}.tool-title-icon{width:72px;height:72px;flex-basis:72px;border-radius:14px}}</style></head>
+
+    /* Reference-inspired dark premium layout, original NinaTools branding */
+    main{width:min(1120px,100%);margin-top:20px}
+    .test-panel{overflow:hidden;padding:clamp(22px,4vw,42px);border-color:#26315f;border-radius:32px;color:#fff;background:radial-gradient(620px 360px at 82% 18%,rgba(38,224,208,.16),transparent 64%),radial-gradient(560px 380px at 8% 0%,rgba(124,92,255,.28),transparent 62%),linear-gradient(145deg,#0a1130 0%,#050816 58%,#07102b 100%);box-shadow:0 28px 70px rgba(5,8,22,.28),inset 0 1px 0 rgba(255,255,255,.08)}
+    .test-panel:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(124,145,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(124,145,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 78%);pointer-events:none}
+    .gauge-layout{position:relative;grid-template-columns:minmax(300px,1fr) minmax(330px,.94fr);grid-template-areas:"intro gauge" "controls gauge";gap:8px 36px;align-items:center}
+    .intro-side{grid-area:intro;min-width:0;padding:4px 0 10px}
+    .panel-brand{font-size:20px;font-weight:900;letter-spacing:-.4px;color:#fff}.panel-brand .tools{color:#55d9e8}.panel-brand .dotcom{color:#9a8cff}
+    .intro-side .eyebrow{margin-top:22px;border-color:rgba(154,140,255,.38);background:rgba(124,92,255,.16);color:#cfc7ff}
+    .intro-side .tool-title-row{justify-content:flex-start;margin:16px 0 12px}
+    .intro-side .tool-title-icon{width:58px;height:58px;flex-basis:58px;border-radius:15px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 14px 30px rgba(0,0,0,.28)}
+    .intro-side h1{font-size:clamp(44px,5.2vw,64px);letter-spacing:-2.2px;color:#fff}
+    .intro-side p{max-width:520px;margin:0;color:#aebadd;font-size:16.5px}
+    .intro-side .trust-row{justify-content:flex-start;margin-top:16px}
+    .intro-side .trust-row span{border-color:rgba(154,170,220,.24);background:rgba(255,255,255,.055);color:#c6d2ef}
+    .gauge-side{grid-area:gauge;align-self:start;margin-top:58px;overflow:visible;padding:0;background:transparent;box-shadow:none}
+    .gauge-side:before{inset:12% 8%;height:auto;border-radius:50%;background:radial-gradient(closest-side,rgba(38,124,255,.24),rgba(38,224,208,.08) 58%,transparent 72%);filter:blur(4px)}
+    .gauge{position:relative;width:min(100%,475px)}
+    .gauge-track{stroke:#1a2550;stroke-width:18}
+    .gauge-arc{stroke-width:18;filter:drop-shadow(0 0 10px rgba(38,224,208,.55))}
+    .gauge-label{fill:#dbe6ff;font-size:13px}
+    .needle{stroke:#bffcff;stroke-width:4}
+    .gauge-readout{position:absolute;left:0;right:0;top:59%;margin:0;pointer-events:none}
+    #currentValue{font-size:clamp(52px,6vw,70px)}
+    #phase{margin-top:9px}
+    .right-side{grid-area:controls;padding:8px 0 0}
+    .speed-caption{color:#8fa0c7}
+    .steps li{border-color:rgba(154,170,220,.22);background:rgba(255,255,255,.045);color:#93a4c9}
+    .steps li i{background:rgba(255,255,255,.09);color:#aebadd}
+    .steps li.active{border-color:rgba(154,140,255,.55);background:rgba(124,92,255,.18);color:#e2dcff}
+    .steps li.done{border-color:rgba(72,214,154,.42);background:rgba(72,214,154,.12);color:#a9efcd}
+    .metric{border-color:rgba(154,170,220,.2);background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+    .metric.active{border-color:rgba(85,217,232,.62);box-shadow:0 0 0 1px rgba(85,217,232,.18),0 14px 30px rgba(0,0,0,.2)}
+    .metric-label{color:#aebadd}.metric-value{color:#fff}.metric-unit{color:#8494ba}
+    .metric-icon{background:rgba(124,92,255,.2);color:#bdb2ff}
+    .metric:nth-child(2) .metric-icon{background:rgba(24,200,192,.16);color:#63e6da}
+    .metric:nth-child(3) .metric-icon{background:rgba(47,125,246,.18);color:#8fc0ff}
+    .metric:nth-child(4) .metric-icon{background:rgba(255,190,92,.14);color:#ffd08a}
+    .result-summary{border-color:rgba(72,214,154,.42);background:rgba(72,214,154,.12);color:#c9f5df}.result-summary strong{color:#fff}
+    .primary{background:linear-gradient(105deg,#6d5ce7,#2f7df6 55%,#12b8ad);box-shadow:0 14px 32px rgba(47,125,246,.34)}
+    .copy{color:#d8d0ff;background:rgba(124,92,255,.14);border-color:rgba(154,140,255,.4)}.copy:hover:not(:disabled){background:rgba(124,92,255,.24)}
+    #status{color:#93a4c9}#status.success{color:#5ee0ae}#status.error{color:#ff8b9b}
+    .chart-card{position:relative;margin-top:24px;padding:15px 16px 8px;border-color:rgba(96,125,255,.24);border-radius:20px;background:linear-gradient(180deg,rgba(20,32,82,.52),rgba(5,10,32,.32));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+    .chart-head{color:#8fa0c7}.chart-empty{color:#7182aa}
+    .notice{position:relative;border-color:rgba(154,170,220,.2);background:rgba(255,255,255,.045);color:#93a4c9}.notice strong{color:#dbe6ff}
+    @media(max-width:700px){
+      main{margin-top:14px}.test-panel{padding:22px 18px;border-radius:26px}
+      .gauge-layout{grid-template-columns:1fr;grid-template-areas:"intro" "gauge" "controls";gap:6px}
+      .intro-side{text-align:left;padding-bottom:2px}.intro-side .eyebrow{margin-top:18px}
+      .intro-side h1{font-size:42px}.gauge-side{margin-top:0}.gauge{width:min(100%,430px)}
+      .right-side{padding-top:2px}.actions{order:-1;margin:0 0 14px}.actions .primary{flex:1 1 100%;min-height:56px;font-size:17px}.actions .copy{flex:1 1 100%}
+      #status{order:-1;margin:0 0 12px;text-align:center}.speed-caption{text-align:center}
+    }
+    @media(max-width:480px){
+      main{padding:0 12px 42px}.test-panel{padding:20px 15px}
+      .panel-brand{font-size:18px}.intro-side .tool-title-icon{width:48px;height:48px;flex-basis:48px;border-radius:13px}
+      .intro-side h1{font-size:36px;letter-spacing:-1.4px}.intro-side p{font-size:14.5px}
+      .gauge{width:min(100%,355px)}#currentValue{font-size:52px}.gauge-readout{top:58%}
+      .metric{padding:13px 11px}.chart-card{padding-inline:12px}
+    }
+
+</style>
+</head>
 <body>
 <header><div class="nav">
   <a class="brand" href="/">NinaTools</a>
   <nav aria-label="Main navigation"><a href="/">Home</a><a href="/tools/">All Tools</a></nav>
 </div></header>
 <main>
-  <section class="hero">
-    <span class="eyebrow">FREE INTERNET TOOL</span>
-    <div class="tool-title-row" style="justify-content:center;text-align:left"><img class="tool-title-icon" src="data:image/webp;base64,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" alt="" width="256" height="256"><h1>Internet Speed Test</h1></div>
-    <p>Check your connection with a live speedometer. Measure download, upload, ping and jitter in one simple test.</p>
-  </section>
-
   <section class="test-panel" aria-label="Internet speed test">
     <div class="gauge-layout">
-      <div class="gauge-side">
-        <svg class="gauge" viewBox="0 0 400 245" role="img" aria-labelledby="gaugeTitle gaugeDesc">
+      <div class="intro-side">
+    <div class="panel-brand">Nina<span class="tools">Tools</span><span class="dotcom">.com</span></div>
+    <span class="eyebrow">FREE INTERNET TOOL</span>
+    <div class="tool-title-row"><img class="tool-title-icon" src="data:image/webp;base64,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" alt="" width="256" height="256"><h1>Internet Speed Test</h1></div>
+    <p>Check your internet speed with a live speedometer. Measure download, upload, ping and jitter in one simple test.</p>
+    <div class="trust-row" aria-label="Test features"><span>Cloudflare network</span><span>No sign-up</span><span>Download · Upload · Ping · Jitter</span></div>
+      </div>
+      <div class="gauge-side" id="gaugeSide" data-state="ready">
+        <svg class="gauge" viewBox="0 0 400 380" role="img" aria-labelledby="gaugeTitle gaugeDesc">
           <title id="gaugeTitle">Internet speedometer</title>
           <desc id="gaugeDesc">A live speedometer showing the measured download speed in megabits per second.</desc>
           <defs>
             <linearGradient id="gaugeGradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#765cff"/><stop offset="52%" stop-color="#397dff"/><stop offset="100%" stop-color="#26e0d0"/></linearGradient>
           </defs>
-          <path class="gauge-track" d="M 54 190 A 146 146 0 0 1 346 190"/>
-          <path class="gauge-arc" id="gaugeArc" pathLength="100" d="M 54 190 A 146 146 0 0 1 346 190"/>
+          <path class="gauge-track" d="M 96.8 303.2 A 146 146 0 1 1 303.2 303.2"/>
+          <path class="gauge-arc" id="gaugeArc" pathLength="100" d="M 96.8 303.2 A 146 146 0 1 1 303.2 303.2"/>
           <g id="gaugeTicks"></g>
-          <text class="gauge-label" x="48" y="215">0</text>
-          <text class="gauge-label" x="30" y="157">50</text>
-          <text class="gauge-label" x="75" y="85">100</text>
-          <text class="gauge-label" x="185" y="35" text-anchor="middle">250</text>
-          <text class="gauge-label" x="304" y="85" text-anchor="middle">500</text>
-          <text class="gauge-label" x="350" y="157" text-anchor="middle">750+</text>
-          <line class="needle" id="needle" x1="200" y1="190" x2="200" y2="62"/>
-          <circle class="needle-hub" cx="200" cy="190" r="10"/>
+          <text class="gauge-label" x="76" y="334" text-anchor="middle">0</text>
+          <text class="gauge-label" x="27" y="223" text-anchor="middle">10</text>
+          <text class="gauge-label" x="42" y="116" text-anchor="middle">50</text>
+          <text class="gauge-label" x="126" y="40" text-anchor="middle">100</text>
+          <text class="gauge-label" x="254" y="40" text-anchor="middle">250</text>
+          <text class="gauge-label" x="340" y="116" text-anchor="middle">500</text>
+          <text class="gauge-label" x="366" y="223" text-anchor="middle">750</text>
+          <text class="gauge-label" x="324" y="334" text-anchor="middle">1000</text>
+          <line class="needle" id="needle" x1="200" y1="200" x2="120.8" y2="279.2"/>
+          <circle class="needle-hub" cx="200" cy="200" r="10"/>
         </svg>
         <div class="gauge-readout">
           <span id="currentValue">—</span>
@@ -122,24 +218,31 @@
       </div>
       <div class="right-side">
         <p class="speed-caption">Your connection results</p>
+        <ol class="steps" aria-label="Test progress">
+          <li id="stepPing"><i>1</i>Ping</li>
+          <li id="stepDownload"><i>2</i>Download</li>
+          <li id="stepUpload"><i>3</i>Upload</li>
+        </ol>
         <div class="metrics" aria-live="polite">
-          <div class="metric"><div class="metric-label"><span class="metric-icon">↓</span> Download</div><div class="metric-value" id="downloadValue">—</div><div class="metric-unit">Mbps</div></div>
-          <div class="metric"><div class="metric-label"><span class="metric-icon">↑</span> Upload</div><div class="metric-value" id="uploadValue">—</div><div class="metric-unit">Mbps</div></div>
-          <div class="metric"><div class="metric-label"><span class="metric-icon">◷</span> Ping</div><div class="metric-value" id="pingValue">—</div><div class="metric-unit">ms</div></div>
-          <div class="metric"><div class="metric-label"><span class="metric-icon">⌁</span> Jitter</div><div class="metric-value" id="jitterValue">—</div><div class="metric-unit">ms</div></div>
+          <div class="metric" id="metricDownload"><div class="metric-label"><span class="metric-icon">↓</span> Download</div><div class="metric-value" id="downloadValue">—</div><div class="metric-unit">Mbps</div></div>
+          <div class="metric" id="metricUpload"><div class="metric-label"><span class="metric-icon">↑</span> Upload</div><div class="metric-value" id="uploadValue">—</div><div class="metric-unit">Mbps</div></div>
+          <div class="metric" id="metricPing"><div class="metric-label"><span class="metric-icon">◷</span> Ping</div><div class="metric-value" id="pingValue">—</div><div class="metric-unit">ms</div></div>
+          <div class="metric" id="metricJitter"><div class="metric-label"><span class="metric-icon">⌁</span> Jitter</div><div class="metric-value" id="jitterValue">—</div><div class="metric-unit">ms</div></div>
         </div>
+        <div class="result-summary" id="resultSummary" aria-live="polite"></div>
+        <div class="actions">
+          <button class="primary" id="startButton" type="button">▶&nbsp; Start Test</button>
+          <button class="copy" id="copyButton" type="button" disabled>Copy Results</button>
+        </div>
+        <p id="status" role="status" aria-live="polite">Ready. Close other downloads for a more consistent result.</p>
       </div>
     </div>
 
     <div class="chart-card">
-      <div class="chart-head"><span>LIVE SPEED GRAPH</span><span class="chart-legend"><span><i class="legend-dot"></i>Download</span><span><i class="legend-dot upload"></i>Upload</span></span></div>
-      <canvas id="speedChart" height="100" aria-label="Graph of measured download and upload speed during the test"></canvas>
+      <div class="chart-head"><span>LIVE SPEED WAVEFORM</span><span class="chart-legend"><span><i class="legend-dot"></i>Download</span><span><i class="legend-dot upload"></i>Upload</span></span></div>
+      <canvas id="speedChart" height="104" aria-label="Graph of measured download and upload speed during the test"></canvas>
+      <div class="chart-empty" id="chartEmpty">Your live speed waveform will appear here during the test.</div>
     </div>
-    <div class="actions">
-      <button class="primary" id="startButton" type="button">Start Test</button>
-      <button class="copy" id="copyButton" type="button" disabled>Copy Results</button>
-    </div>
-    <p id="status" role="status" aria-live="polite">Ready. Close other downloads for a more consistent result.</p>
     <div class="notice"><strong>Data use:</strong> A test transfers data to Cloudflare's network. The amount varies with your connection and test progress. Cloudflare says completed measurement results are collected to calculate aggregated internet-quality insights. Avoid repeated tests on a limited mobile-data plan.</div>
   </section>
 
@@ -186,6 +289,11 @@ const gaugeArc = document.getElementById('gaugeArc');
 const needle = document.getElementById('needle');
 const chart = document.getElementById('speedChart');
 const chartCtx = chart.getContext('2d');
+const gaugeSide = document.getElementById('gaugeSide');
+const chartEmpty = document.getElementById('chartEmpty');
+const resultSummary = document.getElementById('resultSummary');
+const stepEls = { Latency: document.getElementById('stepPing'), Download: document.getElementById('stepDownload'), Upload: document.getElementById('stepUpload') };
+const metricEls = { Download: document.getElementById('metricDownload'), Upload: document.getElementById('metricUpload'), Latency: document.getElementById('metricPing') };
 const fields = {
   download: document.getElementById('downloadValue'),
   upload: document.getElementById('uploadValue'),
@@ -204,6 +312,19 @@ function setStatus(message, type = '') {
   statusEl.textContent = message;
   statusEl.className = type;
 }
+function setPhaseUI(state, label) {
+  phaseEl.textContent = label;
+  gaugeSide.dataset.state = state.toLowerCase();
+  const order = ['Latency', 'Download', 'Upload'];
+  const activeIndex = order.indexOf(state);
+  order.forEach((key, index) => {
+    stepEls[key].classList.toggle('active', index === activeIndex);
+    stepEls[key].classList.toggle('done', state === 'Complete' || (activeIndex > -1 && index < activeIndex));
+    stepEls[key].querySelector('i').textContent = (state === 'Complete' || (activeIndex > -1 && index < activeIndex)) ? '✓' : String(index + 1);
+  });
+  Object.entries(metricEls).forEach(([key, el]) => el.classList.toggle('active', key === state));
+  if (state === 'Latency') metricEls.Latency.classList.add('active');
+}
 function asNumber(value) {
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
@@ -213,53 +334,43 @@ function format(value, digits = 1) {
 }
 function gaugePosition(value) {
   const speed = Math.max(0, Math.min(1000, Number(value) || 0));
-  // Explicit SVG coordinates are calibrated to the visible tick marks on this dial.
-  const ticks = [
-    { value: 0, x: 54, y: 190 },
-    { value: 50, x: 60, y: 145 },
-    { value: 100, x: 95, y: 85 },
-    { value: 250, x: 200, y: 44 },
-    { value: 500, x: 305, y: 85 },
-    { value: 750, x: 340, y: 145 },
-    { value: 1000, x: 346, y: 190 }
-  ];
-  let lower = ticks[0];
-  let upper = ticks[ticks.length - 1];
+  const ticks = [0, 10, 50, 100, 250, 500, 750, 1000];
+  let segment = ticks.length - 2;
   for (let i = 1; i < ticks.length; i++) {
-    if (speed <= ticks[i].value) {
-      lower = ticks[i - 1];
-      upper = ticks[i];
-      break;
-    }
+    if (speed <= ticks[i]) { segment = i - 1; break; }
   }
-  const fraction = (speed - lower.value) / (upper.value - lower.value || 1);
-  const x = lower.x + fraction * (upper.x - lower.x);
-  const y = lower.y + fraction * (upper.y - lower.y);
-  const angle = Math.atan2(y - 190, x - 200) * 180 / Math.PI;
-  const normalizedAngle = angle < 0 ? angle + 360 : angle;
-  return { x, y, progress: Math.max(0, Math.min(1, (normalizedAngle - 180) / 180)) };
+  const fraction = (speed - ticks[segment]) / (ticks[segment + 1] - ticks[segment] || 1);
+  const progress = (segment + fraction) / (ticks.length - 1);
+  const angle = (135 + progress * 270) * Math.PI / 180;
+  return {
+    x: 200 + Math.cos(angle) * 112,
+    y: 200 + Math.sin(angle) * 112,
+    tickX: 200 + Math.cos(angle) * 146,
+    tickY: 200 + Math.sin(angle) * 146,
+    progress
+  };
 }
 function setGauge(value) {
   const position = gaugePosition(value);
-  // Remove any transform that may remain from a cached stylesheet, then set the real SVG endpoint.
   needle.style.setProperty('transform', 'none', 'important');
   needle.setAttribute('x1', '200');
-  needle.setAttribute('y1', '190');
+  needle.setAttribute('y1', '200');
   needle.setAttribute('x2', position.x.toFixed(2));
   needle.setAttribute('y2', position.y.toFixed(2));
   gaugeArc.style.strokeDasharray = '100';
   gaugeArc.style.strokeDashoffset = String(100 - position.progress * 100);
 }
 function drawChart() {
+  chartEmpty.hidden = downloadHistory.length + uploadHistory.length > 0;
   const rect = chart.getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const width = Math.max(1, rect.width);
-  const height = 100;
+  const height = 104;
   chart.width = Math.round(width * dpr);
   chart.height = Math.round(height * dpr);
   chartCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   chartCtx.clearRect(0, 0, width, height);
-  chartCtx.strokeStyle = 'rgba(137,157,202,.13)';
+  chartCtx.strokeStyle = 'rgba(148,163,255,.13)';
   chartCtx.lineWidth = 1;
   for (let y = 18; y < height; y += 25) {
     chartCtx.beginPath(); chartCtx.moveTo(0, y); chartCtx.lineTo(width, y); chartCtx.stroke();
@@ -268,7 +379,7 @@ function drawChart() {
   function plot(values, color, fill) {
     if (!values.length) return;
     const points = values.map((v, i) => ({
-      x: values.length === 1 ? width : (i / (MAX_HISTORY - 1)) * width,
+      x: values.length === 1 ? width : (i / (values.length - 1)) * width,
       y: height - 8 - (Math.min(v, maxValue) / maxValue) * (height - 20)
     }));
     if (points.length === 1) points.push({x:width,y:points[0].y});
@@ -293,8 +404,8 @@ function drawChart() {
     chartCtx.stroke();
     chartCtx.shadowBlur = 0;
   }
-  plot(downloadHistory,'#7185ff','rgba(105,120,255,.22)');
-  plot(uploadHistory,'#26e0d0','rgba(38,224,208,.16)');
+  plot(downloadHistory,'#6c7dff','rgba(108,125,255,.30)');
+  plot(uploadHistory,'#19d3c5','rgba(25,211,197,.24)');
 }
 function addHistory(download, upload) {
   if (download !== null && currentPhase === 'Download') {
@@ -333,16 +444,33 @@ function resetResults() {
   downloadHistory = [];
   uploadHistory = [];
   copyButton.disabled = true;
+  resultSummary.className = 'result-summary';
+  resultSummary.textContent = '';
   drawChart();
 }
 function finish(results) {
   readResults(results);
   currentPhase = 'Complete';
-  phaseEl.textContent = 'COMPLETE';
+  setPhaseUI('Complete', 'COMPLETE');
   currentValueEl.textContent = fields.download.textContent === '—' ? '✓' : fields.download.textContent;
   // The main speedometer always represents the final download result, not the last upload sample.
   setGauge(Number(fields.download.textContent) || 0);
   startButton.disabled = false;
+  startButton.innerHTML = '↻&nbsp; Test Again';
+  const downMbps = Number(fields.download.textContent);
+  const pingMs = Number(fields.ping.textContent);
+  let summary = '';
+  if (Number.isFinite(downMbps) && fields.download.textContent !== '—') {
+    if (downMbps >= 100) summary = '<strong>Fast connection.</strong> Comfortably above the roughly 25 Mbps guide for one 4K stream.';
+    else if (downMbps >= 25) summary = '<strong>Good connection.</strong> Around or above the roughly 25 Mbps guide for one 4K stream.';
+    else if (downMbps >= 10) summary = '<strong>Basic connection.</strong> Fine for browsing, email and HD streaming on one screen.';
+    else summary = '<strong>Slow connection.</strong> Browsing may work, but streaming and downloads could struggle.';
+    if (Number.isFinite(pingMs) && fields.ping.textContent !== '—') {
+      summary += pingMs <= 30 ? ' Ping looks responsive for calls and gaming.' : pingMs <= 80 ? ' Ping is usable, though fast-paced gaming may feel less responsive.' : ' Ping is high, so calls and gaming may feel delayed.';
+    }
+    resultSummary.innerHTML = summary;
+    resultSummary.className = 'result-summary show';
+  }
   const lines = [
     'NinaTools Internet Speed Test',
     'Download: ' + fields.download.textContent + ' Mbps',
@@ -359,9 +487,10 @@ async function startTest() {
   if (engine?.isRunning) return;
   resetResults();
   currentPhase = 'Latency';
-  phaseEl.textContent = 'CONNECTING';
+  setPhaseUI('Latency', 'CONNECTING');
   currentValueEl.textContent = '…';
   startButton.disabled = true;
+  startButton.textContent = 'Testing…';
   testStartedAt = Date.now();
   setStatus('Connecting to Cloudflare and measuring your connection…');
   try {
@@ -385,13 +514,13 @@ async function startTest() {
     engine.onResultsChange = info => {
       if (info?.type === 'download') {
         currentPhase = 'Download';
-        phaseEl.textContent = 'DOWNLOAD';
+        setPhaseUI('Download', 'DOWNLOAD');
       } else if (info?.type === 'upload') {
         currentPhase = 'Upload';
-        phaseEl.textContent = 'UPLOAD';
+        setPhaseUI('Upload', 'UPLOAD');
       } else if (info?.type === 'latency') {
         currentPhase = 'Latency';
-        phaseEl.textContent = 'PING';
+        setPhaseUI('Latency', 'PING');
       }
       readResults(engine.results);
     };
@@ -401,14 +530,15 @@ async function startTest() {
     };
     engine.onFinish = results => finish(results);
     engine.play();
-    phaseEl.textContent = 'PING';
+    setPhaseUI('Latency', 'PING');
     currentPhase = 'Latency';
     setStatus('Testing your internet connection. This may take a little while…');
   } catch (error) {
     console.error('Speed test could not start:', error);
     engine = null;
     startButton.disabled = false;
-      phaseEl.textContent = 'NOT AVAILABLE';
+    startButton.innerHTML = '▶&nbsp; Start Test';
+    setPhaseUI('Error', 'NOT AVAILABLE');
     currentValueEl.textContent = '—';
     setStatus('The speed-test service could not be loaded. Please check your connection and try again.', 'error');
   }
@@ -428,6 +558,24 @@ if ('ResizeObserver' in window) {
 } else {
   window.addEventListener('resize', drawChart);
 }
+(function buildTicks() {
+  const group = document.getElementById('gaugeTicks');
+  const major = new Set([0, 10, 50, 100, 250, 500, 750, 1000]);
+  [0,5,10,25,50,75,100,175,250,375,500,625,750,875,1000].forEach(value => {
+    const pos = gaugePosition(value);
+    const dx = pos.tickX - 200, dy = pos.tickY - 200;
+    const len = Math.hypot(dx, dy) || 1;
+    const inner = major.has(value) ? 14 : 9;
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', (pos.tickX - dx / len * inner).toFixed(1));
+    line.setAttribute('y1', (pos.tickY - dy / len * inner).toFixed(1));
+    line.setAttribute('x2', pos.tickX.toFixed(1));
+    line.setAttribute('y2', pos.tickY.toFixed(1));
+    line.setAttribute('class', major.has(value) ? 'gauge-tick major' : 'gauge-tick');
+    group.appendChild(line);
+  });
+})();
+setGauge(0);
 drawChart();
 </script>
 
