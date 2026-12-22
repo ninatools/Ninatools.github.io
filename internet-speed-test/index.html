@@ -127,7 +127,7 @@
     .intro-side .trust-row{justify-content:flex-start;margin-top:16px}
     .intro-side .trust-row span{border-color:rgba(154,170,220,.24);background:rgba(255,255,255,.055);color:#c6d2ef}
     .gauge-side{grid-area:gauge;align-self:start;margin-top:58px;overflow:visible;padding:0;background:transparent;box-shadow:none}
-    .gauge-side:before{inset:12% 8%;height:auto;border-radius:50%;background:radial-gradient(closest-side,rgba(38,124,255,.24),rgba(38,224,208,.08) 58%,transparent 72%);filter:blur(4px)}
+    .gauge-side:before{inset:12% 8%;height:auto;border-radius:50%;background:radial-gradient(closest-side,rgba(124,92,255,.14),rgba(56,189,248,.045) 58%,transparent 72%);filter:blur(4px)}
     .gauge{position:relative;width:min(100%,475px)}
     .gauge-track{stroke:#1a2550;stroke-width:18}
     .gauge-arc{stroke-width:18;filter:drop-shadow(0 0 10px rgba(38,224,208,.55))}
@@ -168,9 +168,29 @@
       main{padding:0 12px 42px}.test-panel{padding:20px 15px}
       .panel-brand{font-size:18px}.intro-side .tool-title-icon{width:48px;height:48px;flex-basis:48px;border-radius:13px}
       .intro-side h1{font-size:36px;letter-spacing:-1.4px}.intro-side p{font-size:14.5px}
-      .gauge{width:min(100%,355px)}#currentValue{font-size:52px}.gauge-readout{top:58%}
+      .gauge{width:min(100%,355px)}#currentValue{font-size:48px}.gauge-readout{top:58%}
       .metric{padding:13px 11px}.chart-card{padding-inline:12px}
     }
+
+
+    /* Gauge v4: thinner rim, softer glow */
+    .gauge-side{margin-top:18px}
+    .gauge{width:min(100%,500px);filter:drop-shadow(0 10px 22px rgba(0,0,0,.26))}
+    .gauge-face{fill:url(#gaugeFace);stroke:rgba(120,170,255,.12);stroke-width:1.2}
+    .gauge-track{stroke:url(#gaugeGradient);stroke-width:21;stroke-linecap:butt;opacity:.94;filter:drop-shadow(0 0 6px rgba(99,102,241,.26)) drop-shadow(0 0 14px rgba(56,189,248,.13))}
+    .gauge-arc{stroke:#93c5fd;stroke-width:21;stroke-linecap:butt;opacity:.24;filter:drop-shadow(0 0 7px rgba(96,165,250,.38))}
+    .gauge-tick{stroke:#9db8e8;stroke-width:2.4;opacity:.75;stroke-linecap:round}
+    .gauge-tick.major{stroke:#fff;stroke-width:4;opacity:1}
+    .gauge-label{fill:#fff;font-size:19px;font-weight:800;letter-spacing:-.4px}
+    .needle{fill:url(#needleGradient);stroke:none;filter:drop-shadow(0 0 4px rgba(120,230,255,.55)) drop-shadow(0 0 10px rgba(47,125,246,.32));transition:points .35s ease}
+    .needle-hub{fill:#07102b;stroke:#7dd3fc;stroke-width:4;filter:drop-shadow(0 0 4px rgba(125,211,252,.4))}
+    .gauge-readout{top:59%}
+    #currentValue{font-size:clamp(54px,5.8vw,68px);font-weight:900;letter-spacing:-2.5px;text-shadow:0 0 14px rgba(120,200,255,.22)}
+    #currentUnit{display:block;margin-top:-8px;font-size:19px;color:#aebadd}
+    #phase{margin-top:10px}
+    .gauge-wave{display:block;width:100%;height:46px;margin-top:48px;opacity:.9}
+    @media(max-width:700px){.gauge{width:min(100%,440px)}.gauge-readout{top:58.5%}}
+    @media(max-width:480px){.gauge{width:min(100%,370px)}#currentValue{font-size:48px}.gauge-label{font-size:19px}}
 
 </style>
 </head>
@@ -190,26 +210,30 @@
     <div class="trust-row" aria-label="Test features"><span>Cloudflare network</span><span>No sign-up</span><span>Download · Upload · Ping · Jitter</span></div>
       </div>
       <div class="gauge-side" id="gaugeSide" data-state="ready">
-        <svg class="gauge" viewBox="0 0 400 380" role="img" aria-labelledby="gaugeTitle gaugeDesc">
+        <svg class="gauge" viewBox="0 0 400 400" role="img" aria-labelledby="gaugeTitle gaugeDesc">
           <title id="gaugeTitle">Internet speedometer</title>
           <desc id="gaugeDesc">A live speedometer showing the measured download speed in megabits per second.</desc>
           <defs>
-            <linearGradient id="gaugeGradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#765cff"/><stop offset="52%" stop-color="#397dff"/><stop offset="100%" stop-color="#26e0d0"/></linearGradient>
+            <linearGradient id="gaugeGradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c3aed"/><stop offset="34%" stop-color="#625cff"/><stop offset="68%" stop-color="#2f7dff"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+            <radialGradient id="gaugeFace" cx="50%" cy="42%" r="68%"><stop offset="0%" stop-color="#0b173f"/><stop offset="72%" stop-color="#050b24"/><stop offset="100%" stop-color="#03061a"/></radialGradient>
+            <linearGradient id="needleGradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="55%" stop-color="#4f7cff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient>
           </defs>
-          <path class="gauge-track" d="M 96.8 303.2 A 146 146 0 1 1 303.2 303.2"/>
-          <path class="gauge-arc" id="gaugeArc" pathLength="100" d="M 96.8 303.2 A 146 146 0 1 1 303.2 303.2"/>
+          <circle class="gauge-face" cx="200" cy="195" r="138"/><circle cx="200" cy="195" r="139" fill="none" stroke="rgba(0,0,0,.48)" stroke-width="2.5"/><circle cx="200" cy="195" r="162" fill="none" stroke="rgba(140,220,255,.14)" stroke-width="1.5"/>
+          <path class="gauge-track" d="M 93.9 301.1 A 150 150 0 1 1 306.1 301.1"/>
+          <path class="gauge-arc" id="gaugeArc" pathLength="100" d="M 93.9 301.1 A 150 150 0 1 1 306.1 301.1"/>
           <g id="gaugeTicks"></g>
-          <text class="gauge-label" x="76" y="334" text-anchor="middle">0</text>
-          <text class="gauge-label" x="27" y="223" text-anchor="middle">10</text>
-          <text class="gauge-label" x="42" y="116" text-anchor="middle">50</text>
-          <text class="gauge-label" x="126" y="40" text-anchor="middle">100</text>
-          <text class="gauge-label" x="254" y="40" text-anchor="middle">250</text>
-          <text class="gauge-label" x="340" y="116" text-anchor="middle">500</text>
-          <text class="gauge-label" x="366" y="223" text-anchor="middle">750</text>
-          <text class="gauge-label" x="324" y="334" text-anchor="middle">1000</text>
-          <line class="needle" id="needle" x1="200" y1="200" x2="120.8" y2="279.2"/>
-          <circle class="needle-hub" cx="200" cy="200" r="10"/>
+          <text class="gauge-label" x="118" y="262" text-anchor="middle">0</text>
+          <text class="gauge-label" x="92.7" y="212.1" text-anchor="middle">10</text>
+          <text class="gauge-label" x="108.6" y="142.5" text-anchor="middle">50</text>
+          <text class="gauge-label" x="164.3" y="98.1" text-anchor="middle">100</text>
+          <text class="gauge-label" x="235.7" y="98.1" text-anchor="middle">250</text>
+          <text class="gauge-label" x="291.4" y="142.5" text-anchor="middle">500</text>
+          <text class="gauge-label" x="307.3" y="212.1" text-anchor="middle">750</text>
+          <text class="gauge-label" x="282" y="262" text-anchor="middle">1000</text>
+          <polygon class="needle" id="needle" points="116.5,278.5 205,200 195,190"/>
+          <circle class="needle-hub" cx="200" cy="195" r="14"/>
         </svg>
+        <svg class="gauge-wave" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f7dff" stop-opacity=".38"/><stop offset="100%" stop-color="#2f7dff" stop-opacity="0"/></linearGradient></defs><path d="M0 34 L28 30 L48 36 L72 24 L96 31 L120 18 L145 27 L170 15 L196 25 L220 12 L246 22 L272 10 L298 20 L324 9 L350 17 L376 8 L400 14 L400 46 L0 46 Z" fill="url(#waveFill)"/><path d="M0 34 L28 30 L48 36 L72 24 L96 31 L120 18 L145 27 L170 15 L196 25 L220 12 L246 22 L272 10 L298 20 L324 9 L350 17 L376 8 L400 14" fill="none" stroke="#4d8dff" stroke-width="2.5" stroke-linejoin="round"/></svg>
         <div class="gauge-readout">
           <span id="currentValue">—</span>
           <span id="currentUnit">Mbps</span>
@@ -343,20 +367,19 @@ function gaugePosition(value) {
   const progress = (segment + fraction) / (ticks.length - 1);
   const angle = (135 + progress * 270) * Math.PI / 180;
   return {
-    x: 200 + Math.cos(angle) * 112,
-    y: 200 + Math.sin(angle) * 112,
-    tickX: 200 + Math.cos(angle) * 146,
-    tickY: 200 + Math.sin(angle) * 146,
+    x: 200 + Math.cos(angle) * 122,
+    y: 195 + Math.sin(angle) * 122,
+    tickX: 200 + Math.cos(angle) * 140,
+    tickY: 195 + Math.sin(angle) * 140,
     progress
   };
 }
 function setGauge(value) {
   const position = gaugePosition(value);
-  needle.style.setProperty('transform', 'none', 'important');
-  needle.setAttribute('x1', '200');
-  needle.setAttribute('y1', '200');
-  needle.setAttribute('x2', position.x.toFixed(2));
-  needle.setAttribute('y2', position.y.toFixed(2));
+  const dx = position.x - 200, dy = position.y - 195;
+  const len = Math.hypot(dx, dy) || 1;
+  const px = -dy / len * 7, py = dx / len * 7;
+  needle.setAttribute('points', `${position.x.toFixed(2)},${position.y.toFixed(2)} ${(200 + px).toFixed(2)},${(195 + py).toFixed(2)} ${(200 - px).toFixed(2)},${(195 - py).toFixed(2)}`);
   gaugeArc.style.strokeDasharray = '100';
   gaugeArc.style.strokeDashoffset = String(100 - position.progress * 100);
 }
@@ -563,9 +586,9 @@ if ('ResizeObserver' in window) {
   const major = new Set([0, 10, 50, 100, 250, 500, 750, 1000]);
   [0,5,10,25,50,75,100,175,250,375,500,625,750,875,1000].forEach(value => {
     const pos = gaugePosition(value);
-    const dx = pos.tickX - 200, dy = pos.tickY - 200;
+    const dx = pos.tickX - 200, dy = pos.tickY - 195;
     const len = Math.hypot(dx, dy) || 1;
-    const inner = major.has(value) ? 14 : 9;
+    const inner = major.has(value) ? 17 : 10;
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
     line.setAttribute('x1', (pos.tickX - dx / len * inner).toFixed(1));
     line.setAttribute('y1', (pos.tickY - dy / len * inner).toFixed(1));
