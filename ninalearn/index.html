@@ -254,5 +254,5 @@ document.querySelectorAll('[data-nl-wrap]').forEach(w=>{const show=(f==='all'||w
 document.querySelectorAll('[data-nl-group].tax-group').forEach(g=>{const any=[...document.querySelectorAll('[data-nl-wrap="'+g.dataset.nlGroup+'"]')].some(w=>w.style.display!=='none');g.style.display=any?'':'none';});
 st.textContent=n?('Showing '+n+' of 17 games.'):'No game matches — try “maths”, “listen” or clear the search.';}
 document.querySelectorAll('[data-nl-filter]').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.nlFilter;document.querySelectorAll('[data-nl-filter]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));run();}));
-q.addEventListener('input',run);})();</script></body>
+q.addEventListener('input',run);})();</script><script src="../assets/favorites.js" defer></script></body>
 </html>

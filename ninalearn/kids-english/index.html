@@ -84,15 +84,15 @@
     </div>
     <div id="playArea">
       <div class="question">
-        <div class="picture" id="picture" role="img" aria-label="Picture clue">🐶</div>
+        <div class="picture" id="picture-static" role="img" aria-label="Picture clue">🐶</div>
         <p class="prompt">What is this?</p>
         <p class="hint">Choose the correct English word.</p>
-        <button class="speak" id="speakButton" type="button">🔊 Hear the word</button>
-        <div class="answers" id="answers">
+        <button class="speak" id="speakButton-static" type="button">🔊 Hear the word</button>
+        <div class="answers" id="answers-static">
           <button class="answer" type="button">Dog</button><button class="answer" type="button">Cat</button><button class="answer" type="button">Bird</button><button class="answer" type="button">Fish</button>
         </div>
-        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
-        <div class="next-row"><button class="next" id="nextButton" type="button" disabled>Next question →</button></div>
+        <p class="feedback" id="feedback-static" role="status" aria-live="polite"></p>
+        <div class="next-row"><button class="next" id="nextButton-static" type="button" disabled>Next question →</button></div>
       </div>
     </div>
   </section>
@@ -457,5 +457,5 @@
 </script>
 <script src="/ninalearn/assets/language-system.js" defer></script>
 <script src="/ninalearn/assets/description-i18n.js" defer></script><!-- Cloudflare Web Analytics -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"80b34a467198469e92e3636312d38b9f"}'></script></body>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"80b34a467198469e92e3636312d38b9f"}'></script><script src="../../assets/favorites.js" defer></script></body>
 </html>
