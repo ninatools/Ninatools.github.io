@@ -111,7 +111,7 @@ input[type=range]{accent-color:#6d5ce7}
 <script>
 (() => {
  const input=document.getElementById('files'), convertBtn=document.getElementById('convert'), clearBtn=document.getElementById('clear'), status=document.getElementById('status'), results=document.getElementById('results');
- document.getElementById('year').textContent=new Date().getFullYear();
+ const yearEl=document.getElementById('year');if(yearEl)yearEl.textContent=new Date().getFullYear();
  const safeName=name=>name.replace(/\.(heic|heif)$/i,'').replace(/[\\/:*?"<>|]/g,'_')||'converted-photo';
  convertBtn.addEventListener('click',async()=>{
   const files=Array.from(input.files||[]);
