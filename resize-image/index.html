@@ -182,7 +182,8 @@ input[type=range]{accent-color:#6d5ce7}
   let originalFile = null;
   let ratio = 1;
 
-  $("year").textContent = new Date().getFullYear();
+  const yearEl = $("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
   qualityInput.addEventListener("input", () => {
     qualityValue.value = qualityInput.value + "%";
     qualityValue.textContent = qualityInput.value + "%";

@@ -388,7 +388,8 @@ footer { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
   const generateButton = document.getElementById("generate");
   const copyButton = document.getElementById("copy");
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   function setLength(value) {
     const parsed = Number.parseInt(value, 10);

@@ -610,8 +610,8 @@ input[type=range]{accent-color:#6d5ce7}
   let items = [];
   let isConvertingAll = false;
 
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   function formatBytes(bytes) {
     if (!Number.isFinite(bytes) || bytes < 0) return "";

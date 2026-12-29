@@ -120,7 +120,7 @@ input[type=range]{accent-color:#6d5ce7}
 <script>
 (() => {
  const input=document.getElementById('files'), quality=document.getElementById('quality'), qualityValue=document.getElementById('qualityValue'), compressBtn=document.getElementById('compress'), clearBtn=document.getElementById('clear'), status=document.getElementById('status'), results=document.getElementById('results');
- document.getElementById('year').textContent=new Date().getFullYear();
+ const yearEl=document.getElementById('year');if(yearEl)yearEl.textContent=new Date().getFullYear();
  quality.addEventListener('input',()=>qualityValue.value=quality.value+'%');
  const safeName=name=>name.replace(/\.(jpe?g)$/i,'').replace(/[\\/:*?"<>|]/g,'_')||'compressed-image';
  function compressImage(file,q){
